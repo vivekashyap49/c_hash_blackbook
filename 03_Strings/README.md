@@ -1,14 +1,56 @@
 # 03 — Strings
 
-Source: DSA BLACKBOOK.pdf, pages 28–35, questions 53–64 (12 questions).
+Source: `DSA BLACKBOOK.pdf`, questions 53–64 (12 questions).
 
-Planned solutions:
-- Reverse a string and palindrome check
-- Largest odd number in a string
-- Longest common prefix
-- Isomorphic strings, rotation and anagram checks
-- Frequency sorting
-- Sliding-window substring problems
-- Minimum window substring and count of substrings containing a, b and c
+## Coding style
 
-Status: solutions not started. Follow source question order.
+- Every question is a separate, complete C# console program.
+- Each file has its own `Main()`; compile/run one question file at a time.
+- Input is read from standard input using `Console.ReadLine()`.
+- No sample values are hardcoded and no unnecessary prompts are printed.
+- Comments explain the important steps and time/space complexity.
+- The solutions use beginner-friendly loops, conditions, arrays, dictionaries and sliding windows.
+
+## Completed questions
+
+| File | Problem |
+|---|---|
+| Q53 | Reverse a String |
+| Q54 | Palindrome Check |
+| Q55 | Largest Odd Number in a String |
+| Q56 | Longest Common Prefix |
+| Q57 | Isomorphic Strings |
+| Q58 | Rotate String |
+| Q59 | Valid Anagram |
+| Q60 | Sort Characters by Frequency |
+| Q61 | Longest Substring Without Repeating Characters |
+| Q62 | Longest Substring With At Most K Distinct Characters |
+| Q63 | Minimum Window Substring |
+| Q64 | Number of Substrings Containing All Three Characters (a, b, c) |
+
+## Input formats
+
+- Q53, Q54, Q55, Q60, Q61 and Q64: one string on the first line.
+- Q56: number of strings `n`, followed by `n` words. Words may be separated by spaces or new lines.
+- Q57, Q58 and Q59: first string on one line and second string on the next line.
+- Q62 and Q63: string `s` on the first line; integer `k` (Q62) or string `t` (Q63) on the second line.
+
+## Running one question
+
+Copy only the selected file's code into `Program.cs` in a .NET console project and run:
+
+```bash
+dotnet run
+```
+
+Do not compile all 12 files together because each file intentionally contains its own `Main()`.
+
+## Important implementation notes
+
+- Q53: C# strings are immutable. The program converts the input to a `char[]` and reverses that array in place. The reversal uses O(1) extra space; converting the input string to a character array requires O(n) memory.
+- Q54: The check is case-sensitive and compares the exact input. It does not remove spaces or punctuation.
+- Q55: The number is never converted to `int` or `long`, so very large numeric strings are supported. If no odd digit exists, the program prints an empty line.
+- Q57: Both forward and reverse mappings are checked so two source characters cannot map to the same target character.
+- Q60: Characters are sorted by decreasing frequency. Equal-frequency characters are sorted in ascending character order. Output is shown as a bracketed list.
+- Q63: Character frequencies are respected, so repeated characters in `t` must also appear the required number of times in the selected window.
+- Q64: The input must contain only `a`, `b` and `c`. A `long` stores the answer because the substring count can exceed the range of `int`.
