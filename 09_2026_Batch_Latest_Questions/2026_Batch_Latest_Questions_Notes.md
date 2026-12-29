@@ -65,7 +65,7 @@ S - Pi + (Pi - D) = S - D
 
 The item price cancels out. Therefore, the new total is the same regardless of which item receives the discount.
 
-**Conclusion:** Every item is an optimal choice. The solution chooses the first item (1-based index 1).
+**Conclusion:** Every item is an optimal choice. The solution chooses the first item (1-based index 1) and prints the chosen index followed by the minimum total cost. For prices 50, 100, 150, the output is `1 250`.
 
 ### Euclidean Algorithm for GCD
 
