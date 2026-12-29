@@ -11,7 +11,7 @@ Beginner-friendly, standalone C# console solutions for the questions in the atta
 - 06_Doubly_Linked_List/ — 12 questions (completed)
 - 07_Stack_and_Queue/ — 11 questions (completed)
 - 08_Greedy/ — 6 questions (3 Blackbook + 3 extra; completed)
-- 09_2026_Batch_Latest_Questions/
+- 09_2026_Batch_Latest_Questions/ — 7 questions (completed)
 - DSA BLACKBOOK.pdf — original source PDF (upload pending)
 
 ## Run one solution at a time
@@ -42,5 +42,5 @@ Do not compile every question file together because each file intentionally has 
 - [x] Doubly Linked List — 12/12 programs added
 - [x] Stack and Queue — 11/11 programs added
 - [x] Greedy — 6/6 programs added
-- [ ] 2026 Batch Latest Questions
+- [x] 2026 Batch Latest Questions — 7/7 programs added
 - [ ] Original PDF upload
