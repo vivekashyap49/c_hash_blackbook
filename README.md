@@ -5,7 +5,7 @@ Beginner-friendly, standalone C# console solutions for the questions in the atta
 ## Folder structure
 - 01_Maths/ — 16 questions (completed)
 - 02_Arrays/ — 36 questions (completed)
-- 03_Strings/
+- 03_Strings/ — 12 questions (completed)
 - 04_Story_Based_PYQs/
 - 05_Singly_Linked_List/
 - 06_Doubly_Linked_List/
@@ -36,7 +36,7 @@ Do not compile every question file together because each file intentionally has 
 ## Progress
 - [x] Maths — 16/16 programs added
 - [x] Arrays — 36/36 programs added
-- [ ] Strings
+- [x] Strings — 12/12 programs added
 - [ ] Story-Based PYQs
 - [ ] Singly Linked List
 - [ ] Doubly Linked List
