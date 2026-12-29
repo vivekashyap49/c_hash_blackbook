@@ -5,8 +5,7 @@
 // It is applied to exactly one item.
 //
 // Important observation:
-// The total after discount is always:
-// sum of all prices - GCD of all prices.
+// New total = sum of all prices - GCD of all prices.
 // Therefore, every item is an equally good choice.
 // This program chooses the first item (1-based index) as one optimal answer.
 //
@@ -14,16 +13,17 @@
 // n
 // p1 p2 ... pn
 //
-// Output: One optimal 1-based item index.
+// Output:
+// selectedItemIndex minimumTotalCost
 //
 // Example:
 // Input:
 // 3
 // 50 100 150
 // Output:
-// 1
+// 1 250
 //
-// Minimum total cost in this example = 300 - 50 = 250.
+// Any index from 1 to n is optimal; the program chooses index 1.
 
 using System;
 
@@ -76,9 +76,8 @@ class Program
         // All items give the same minimum total. Choose the first item.
         int selectedItemIndex = 1;
 
-        Console.WriteLine(selectedItemIndex);
+        Console.WriteLine(selectedItemIndex + " " + minimumTotalCost);
 
-        // Minimum total cost (for explanation): {minimumTotalCost}
         // Time Complexity: O(n * log(maxPrice))
         // Extra Space: O(n) for input tokens; O(1) auxiliary space.
     }
