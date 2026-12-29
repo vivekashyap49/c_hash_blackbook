@@ -122,9 +122,9 @@ try {
                 $outputLines = @($inputLines | & dotnet $dllPath 2>&1)
                 $runExitCode = $LASTEXITCODE
 
-                $actualOutput = ($outputLines | ForEach-Object { "$_" }) -join [Environment]::NewLine
+                $actualOutput = ($outputLines | ForEach-Object { "$_" }) -join [char]10
                 $actualOutput = $actualOutput.Trim()
-                $expectedOutput = [string]$test.expectedOutput
+                $expectedOutput = [regex]::Replace([string]$test.expectedOutput, '\r\n?', [string][char]10)
 
                 if ($runExitCode -eq 0 -and $actualOutput -ceq $expectedOutput) {
                     $status = "PASS"
