@@ -55,10 +55,10 @@ Input:
 
 Output:
 ```text
-1
+1 250
 ```
 
-The output is the selected item index (1-based). All items are equally optimal because the total after applying the discount is always:
+The output contains the selected item index (1-based), followed by the minimum total cost. All items are equally optimal because the total after applying the discount is always:
 
 ```text
 minimum total = sum of prices - GCD of all prices
