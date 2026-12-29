@@ -13,6 +13,20 @@
 using System;
 using System.Collections.Generic;
 
+class State
+{
+    public int Node;
+    public int Parent;
+    public long PathSum;
+
+    public State(int node, int parent, long pathSum)
+    {
+        Node = node;
+        Parent = parent;
+        PathSum = pathSum;
+    }
+}
+
 class Program
 {
     static string[] tokens = new string[0];
@@ -84,13 +98,12 @@ class Program
             return;
         }
 
-        // Each stack item stores: current node, parent node, path sum.
-        Stack<Tuple<int, int, long>> stack =
-            new Stack<Tuple<int, int, long>>();
+        // Each stack item stores the current node, its parent and path sum.
+        Stack<State> stack = new Stack<State>();
 
         bool[] visited = new bool[n + 1];
 
-        stack.Push(Tuple.Create(1, 0, values[1]));
+        stack.Push(new State(1, 0, values[1]));
         visited[1] = true;
 
         int visitedCount = 0;
@@ -98,11 +111,11 @@ class Program
 
         while (stack.Count > 0)
         {
-            Tuple<int, int, long> state = stack.Pop();
+            State state = stack.Pop();
 
-            int node = state.Item1;
-            int parent = state.Item2;
-            long pathSum = state.Item3;
+            int node = state.Node;
+            int parent = state.Parent;
+            long pathSum = state.PathSum;
 
             visitedCount++;
 
@@ -120,7 +133,7 @@ class Program
 
                 long newPathSum = pathSum + values[nextNode];
 
-                stack.Push(Tuple.Create(nextNode, node, newPathSum));
+                stack.Push(new State(nextNode, node, newPathSum));
             }
 
             // A node with no unvisited child is a leaf in this traversal.
