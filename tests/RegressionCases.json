@@ -611,6 +611,180 @@
       "file": "02_Arrays/Q48_Merge_Two_Sorted_Arrays.cs",
       "input": "3 3\n1 4 7\n2 3 6\n",
       "expectedOutput": "1 2 3 4 6 7"
+    },
+    {
+      "name": "Create and traverse a singly linked list",
+      "file": "05_Singly_Linked_List/Q01_Create_and_Traverse.cs",
+      "input": "4\n10 20 30 40\n",
+      "expectedOutput": "10 20 30 40"
+    },
+    {
+      "name": "Insert a node at the head",
+      "file": "05_Singly_Linked_List/Q02_Insert_at_Head.cs",
+      "input": "3\n10 20 30\n5\n",
+      "expectedOutput": "5 10 20 30"
+    },
+    {
+      "name": "Insert a node at the tail of an empty list",
+      "file": "05_Singly_Linked_List/Q03_Insert_at_Tail.cs",
+      "input": "0\n7\n",
+      "expectedOutput": "7"
+    },
+    {
+      "name": "Insert at a middle 1-based position",
+      "file": "05_Singly_Linked_List/Q04_Insert_at_Kth_Position.cs",
+      "input": "3\n10 20 30\n2 99\n",
+      "expectedOutput": "10 99 20 30"
+    },
+    {
+      "name": "Delete the only node in a singly linked list",
+      "file": "05_Singly_Linked_List/Q05_Delete_Head.cs",
+      "input": "1\n42\n",
+      "expectedOutput": "EMPTY"
+    },
+    {
+      "name": "Delete tail node",
+      "file": "05_Singly_Linked_List/Q06_Delete_Tail.cs",
+      "input": "4\n1 2 3 4\n",
+      "expectedOutput": "1 2 3"
+    },
+    {
+      "name": "Delete the last node by 1-based position",
+      "file": "05_Singly_Linked_List/Q07_Delete_Kth_Node.cs",
+      "input": "4\n1 2 3 4\n4\n",
+      "expectedOutput": "1 2 3"
+    },
+    {
+      "name": "Delete only the first occurrence of a repeated value",
+      "file": "05_Singly_Linked_List/Q08_Delete_First_Node_With_Value_X.cs",
+      "input": "5\n1 2 2 3 2\n2\n",
+      "expectedOutput": "1 2 3 2"
+    },
+    {
+      "name": "Reverse a singly linked list",
+      "file": "05_Singly_Linked_List/Q09_Reverse_Linked_List.cs",
+      "input": "5\n1 2 3 4 5\n",
+      "expectedOutput": "5 4 3 2 1"
+    },
+    {
+      "name": "Find second middle node for even list length",
+      "file": "05_Singly_Linked_List/Q10_Find_Middle_Node.cs",
+      "input": "4\n10 20 30 40\n",
+      "expectedOutput": "30"
+    },
+    {
+      "name": "Delete second middle node for even list length",
+      "file": "05_Singly_Linked_List/Q11_Delete_Middle_Node.cs",
+      "input": "4\n1 2 3 4\n",
+      "expectedOutput": "1 2 4"
+    },
+    {
+      "name": "Find intersection by shared node identity",
+      "file": "05_Singly_Linked_List/Q13_Intersection_of_Two_Linked_Lists.cs",
+      "input": "2 3 2\n1 2\n3 4 5\n8 9\n",
+      "expectedOutput": "8"
+    },
+    {
+      "name": "Detect a cycle in a linked list",
+      "file": "05_Singly_Linked_List/Q14_Detect_Cycle_in_Linked_List.cs",
+      "input": "4\n10 20 30 40\n1\n",
+      "expectedOutput": "true"
+    },
+    {
+      "name": "Find the zero-based cycle entry index",
+      "file": "05_Singly_Linked_List/Q15_Find_Cycle_Starting_Node.cs",
+      "input": "5\n10 20 30 40 50\n2\n",
+      "expectedOutput": "2"
+    },
+    {
+      "name": "Find cycle length",
+      "file": "05_Singly_Linked_List/Q16_Find_Length_of_Cycle.cs",
+      "input": "5\n10 20 30 40 50\n2\n",
+      "expectedOutput": "3"
+    },
+    {
+      "name": "Remove duplicates from a sorted singly linked list",
+      "file": "05_Singly_Linked_List/Q18_Remove_Duplicates_from_Sorted_List.cs",
+      "input": "8\n1 1 2 3 3 3 4 4\n",
+      "expectedOutput": "1 2 3 4"
+    },
+    {
+      "name": "Merge two sorted singly linked lists",
+      "file": "05_Singly_Linked_List/Q19_Merge_Two_Sorted_Linked_Lists.cs",
+      "input": "3\n1 3 5\n4\n2 3 6 8\n",
+      "expectedOutput": "1 2 3 3 5 6 8"
+    },
+    {
+      "name": "Find second node from end",
+      "file": "05_Singly_Linked_List/Q20_Kth_Node_from_End.cs",
+      "input": "5\n10 20 30 40 50\n2\n",
+      "expectedOutput": "40"
+    },
+    {
+      "name": "Create doubly linked list and traverse both directions",
+      "file": "06_Doubly_Linked_List/Q01_Create_and_Traverse_DLL.cs",
+      "input": "3\n1 2 3\n",
+      "expectedOutput": "Forward: 1 2 3\nBackward: 3 2 1"
+    },
+    {
+      "name": "Delete first matching node and reconnect both links",
+      "file": "06_Doubly_Linked_List/Q02_Delete_First_Node_With_Value_X.cs",
+      "input": "4\n1 2 2 3\n2\n",
+      "expectedOutput": "1 2 3"
+    },
+    {
+      "name": "Insert into the middle of a doubly linked list",
+      "file": "06_Doubly_Linked_List/Q03_Insert_at_Kth_Position.cs",
+      "input": "3\n1 2 4\n3 9\n",
+      "expectedOutput": "1 2 9 4"
+    },
+    {
+      "name": "Convert array to doubly linked list",
+      "file": "06_Doubly_Linked_List/Q04_Convert_Array_to_DLL.cs",
+      "input": "3\n5 10 15\n",
+      "expectedOutput": "Forward: 5 10 15\nBackward: 15 10 5"
+    },
+    {
+      "name": "Delete the only node from a doubly linked list",
+      "file": "06_Doubly_Linked_List/Q05_Delete_Head.cs",
+      "input": "1\n42\n",
+      "expectedOutput": "EMPTY"
+    },
+    {
+      "name": "Delete tail from a doubly linked list",
+      "file": "06_Doubly_Linked_List/Q06_Delete_Tail.cs",
+      "input": "4\n1 2 3 4\n",
+      "expectedOutput": "1 2 3"
+    },
+    {
+      "name": "Delete a middle node from a doubly linked list",
+      "file": "06_Doubly_Linked_List/Q07_Delete_Kth_Element.cs",
+      "input": "3\n1 2 3\n2\n",
+      "expectedOutput": "1 3"
+    },
+    {
+      "name": "Insert before the head of a doubly linked list",
+      "file": "06_Doubly_Linked_List/Q08_Insert_Before_Head.cs",
+      "input": "2\n10 20\n5\n",
+      "expectedOutput": "5 10 20"
+    },
+    {
+      "name": "Insert a node immediately before the tail",
+      "file": "06_Doubly_Linked_List/Q09_Insert_Before_Tail.cs",
+      "input": "3\n1 2 3\n99\n",
+      "expectedOutput": "1 2 99 3"
+    },
+    {
+      "name": "Reverse a doubly linked list in place",
+      "file": "06_Doubly_Linked_List/Q10_Reverse_Doubly_Linked_List.cs",
+      "input": "4\n1 2 3 4\n",
+      "expectedOutput": "4 3 2 1"
+    },
+    {
+      "name": "Remove duplicates while preserving previous links in a doubly linked list",
+      "file": "06_Doubly_Linked_List/Q12_Remove_Duplicates_From_Sorted_DLL.cs",
+      "input": "6\n1 1 2 2 2 3\n",
+      "expectedOutput": "1 2 3"
     }
   ]
 }
