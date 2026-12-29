@@ -1,0 +1,196 @@
+{
+  "tests": [
+    {
+      "name": "Pascal triangle BigInteger overflow",
+      "file": "02_Arrays/Q37_Pascals_Triangle_Value.cs",
+      "input": "68\n34\n",
+      "expectedOutput": "14226520737620288370"
+    },
+    {
+      "name": "Longest subarray with negative values",
+      "file": "02_Arrays/Q50_Longest_Subarray_With_Sum_K.cs",
+      "input": "5\n1 -1 5 -2 3\n3\n",
+      "expectedOutput": "4"
+    },
+    {
+      "name": "Count zero-sum subarrays with negative values",
+      "file": "02_Arrays/Q51_Count_Subarrays_With_Sum_K.cs",
+      "input": "3\n1 -1 0\n0\n",
+      "expectedOutput": "3"
+    },
+    {
+      "name": "Maximum card points when all scores are negative",
+      "file": "02_Arrays/Q52_Maximum_Points_From_Cards.cs",
+      "input": "5\n-1 -2 -3 -4 -5\n2\n",
+      "expectedOutput": "-3"
+    },
+    {
+      "name": "Minimum window substring",
+      "file": "03_Strings/Q63_Minimum_Window_Substring.cs",
+      "input": "ADOBECODEBANC\nABC\n",
+      "expectedOutput": "BANC"
+    },
+    {
+      "name": "Substrings containing a, b and c",
+      "file": "03_Strings/Q64_Number_of_Substrings_Containing_a_b_c.cs",
+      "input": "abcba\n",
+      "expectedOutput": "5"
+    },
+    {
+      "name": "Count Sundays from Monday across 13 days",
+      "file": "04_Story_Based_PYQs/Q12_Count_Sundays_in_N_Days.cs",
+      "input": "mon\n13\n",
+      "expectedOutput": "2"
+    },
+    {
+      "name": "Split string into three palindromes",
+      "file": "04_Story_Based_PYQs/Q14_Split_String_into_Three_Palindromes.cs",
+      "input": "nayannamantenet\n",
+      "expectedOutput": "nayan\nnaman\ntenet"
+    },
+    {
+      "name": "Subset sum count across multiple test cases",
+      "file": "04_Story_Based_PYQs/Q24_Count_Subsets_With_Given_Sum.cs",
+      "input": "2\n6\n2 3 5 6 8 10\n10\n5\n1 2 3 4 5\n10\n",
+      "expectedOutput": "3\n3"
+    },
+    {
+      "name": "Fake palindrome substrings",
+      "file": "04_Story_Based_PYQs/Q27_Count_Fake_Palindrome_Substrings.cs",
+      "input": "ABAB\n",
+      "expectedOutput": "7"
+    },
+    {
+      "name": "Maximum root-to-leaf sum not divisible by K",
+      "file": "04_Story_Based_PYQs/Q28_Maximum_Root_to_Leaf_Sum_Not_Divisible_by_K.cs",
+      "input": "7\n3 4 8 2 1 6 10\n1 2\n1 3\n2 4\n2 5\n3 6\n3 7\n5\n",
+      "expectedOutput": "21"
+    },
+    {
+      "name": "Palindrome linked list",
+      "file": "05_Singly_Linked_List/Q12_Check_Palindrome_Linked_List.cs",
+      "input": "4\n1 2 2 1\n",
+      "expectedOutput": "true"
+    },
+    {
+      "name": "Remove cycle from linked list",
+      "file": "05_Singly_Linked_List/Q17_Remove_Cycle_from_Linked_List.cs",
+      "input": "3\n1 2 3\n1\n",
+      "expectedOutput": "1 2 3"
+    },
+    {
+      "name": "Find unique pairs in sorted doubly linked list",
+      "file": "06_Doubly_Linked_List/Q11_Find_Pairs_With_Given_Sum.cs",
+      "input": "5\n1 2 3 4 5\n6\n",
+      "expectedOutput": "1 5\n2 4"
+    },
+    {
+      "name": "Circular queue wrap-around",
+      "file": "07_Stack_and_Queue/Q06_Implement_Circular_Queue_Using_Array.cs",
+      "input": "2\n7\nENQUEUE 1\nENQUEUE 2\nDEQUEUE\nENQUEUE 3\nDISPLAY\nDEQUEUE\nDEQUEUE\n",
+      "expectedOutput": "ENQUEUED\nENQUEUED\n1\nENQUEUED\n2 3\n2\n3"
+    },
+    {
+      "name": "Jump Game unreachable last index",
+      "file": "08_Greedy/Q03_Jump_Game_I.cs",
+      "input": "5\n3 2 1 0 4\n",
+      "expectedOutput": "false"
+    },
+    {
+      "name": "Fractional knapsack sample",
+      "file": "08_Greedy/Q05_Fractional_Knapsack.cs",
+      "input": "3 50\n10 60\n20 100\n30 120\n",
+      "expectedOutput": "240.00"
+    },
+    {
+      "name": "GCD discount optimization",
+      "file": "09_2026_Batch_Latest_Questions/Q02_GCD_Discount_Optimization.cs",
+      "input": "3\n50 100 150\n",
+      "expectedOutput": "1 250"
+    },
+    {
+      "name": "Matrix maximum position and Manhattan moves",
+      "file": "09_2026_Batch_Latest_Questions/Q04_Matrix_Maximum_Position_Minimum_Swaps.cs",
+      "input": "3 3\n10 5 7\n11 6 1\n4 3 2\n",
+      "expectedOutput": "1 (1,0)"
+    },
+    {
+      "name": "Encoding a word",
+      "file": "09_2026_Batch_Latest_Questions/Q06_Encoding_Decoding.cs",
+      "input": "hello\n",
+      "expectedOutput": "28 25 212 212 15"
+    },
+    {
+      "name": "Encrypt string using selected key character",
+      "file": "09_2026_Batch_Latest_Questions/Q07_String_Encryption_Using_Key_Character.cs",
+      "input": "4\nA U T Y\nT\nCAT\n",
+      "expectedOutput": "Key: 20\nEncrypted: 23 21 40"
+    },
+    {
+      "name": "GCD handles long.MinValue",
+      "file": "01_Maths/Q12_GCD.cs",
+      "input": "-9223372036854775808 0\n",
+      "expectedOutput": "9223372036854775808"
+    },
+    {
+      "name": "LCM of int boundary values",
+      "file": "01_Maths/Q13_LCM.cs",
+      "input": "-2147483648 2147483647\n",
+      "expectedOutput": "4611686016279904256"
+    },
+    {
+      "name": "Repeating and missing number",
+      "file": "02_Arrays/Q46_Repeating_And_Missing_Number.cs",
+      "input": "5\n3 5 4 1 1\n",
+      "expectedOutput": "1 2"
+    },
+    {
+      "name": "Two sum with integer boundary values",
+      "file": "02_Arrays/Q39_Two_Sum.cs",
+      "input": "4\n2147483647 -2147483648 0 1\n-1\n",
+      "expectedOutput": "0 1"
+    },
+    {
+      "name": "Two majority elements greater than n/3",
+      "file": "02_Arrays/Q45_Majority_Element_II.cs",
+      "input": "6\n1 1 1 2 2 2\n",
+      "expectedOutput": "1 2"
+    },
+    {
+      "name": "Longest consecutive sequence at int boundaries",
+      "file": "02_Arrays/Q49_Longest_Consecutive_Sequence.cs",
+      "input": "5\n-2147483648 -2147483647 2147483647 2147483646 0\n",
+      "expectedOutput": "2"
+    },
+    {
+      "name": "Next permutation",
+      "file": "02_Arrays/Q43_Next_Permutation.cs",
+      "input": "3\n1 2 3\n",
+      "expectedOutput": "1 3 2"
+    },
+    {
+      "name": "Maximum product subarray",
+      "file": "02_Arrays/Q47_Maximum_Product_Subarray.cs",
+      "input": "3\n-2 3 -4\n",
+      "expectedOutput": "24"
+    },
+    {
+      "name": "Sunday count and start-day sample are not confused",
+      "file": "04_Story_Based_PYQs/Q17_Washing_Machine_Time_Estimate.cs",
+      "input": "2000\n",
+      "expectedOutput": "Time Estimated: 25 minutes"
+    },
+    {
+      "name": "Doctor income sample",
+      "file": "04_Story_Based_PYQs/Q18_Doctor_Daily_Income.cs",
+      "input": "20\n30\n40\n50\n2\n3\n14\n\n",
+      "expectedOutput": "Total Income 2100 INR"
+    },
+    {
+      "name": "Monkeys remaining with documented input order",
+      "file": "04_Story_Based_PYQs/Q09_Monkeys_Remaining_on_Tree_Validated.cs",
+      "input": "20 2 3 12 12\n",
+      "expectedOutput": "Number of Monkeys left on the Tree:10"
+    }
+  ]
+}
