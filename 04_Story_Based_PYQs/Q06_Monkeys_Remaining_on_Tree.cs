@@ -1,6 +1,7 @@
 // Q06 - Monkeys Remaining on the Tree
 // Input order from Q06 statement:
 // n m p k j
+// Values may be separated by spaces or new lines.
 // n = total monkeys, m = bananas, p = peanuts,
 // k = bananas eaten by one monkey, j = peanuts eaten by one monkey.
 //
@@ -12,25 +13,34 @@ using System;
 
 class Program
 {
-    static void Main()
-    {
-        string[] input = (Console.ReadLine() ?? "").Split(
-            new char[] { ' ', '\t' },
-            StringSplitOptions.RemoveEmptyEntries);
+    static string[] tokens = new string[0];
+    static int tokenIndex = 0;
 
-        if (input.Length != 5)
+    static string ReadToken()
+    {
+        while (tokenIndex >= tokens.Length)
         {
-            Console.WriteLine("INVALID INPUT");
-            return;
+            string line = Console.ReadLine();
+            if (line == null)
+                return "";
+
+            tokens = line.Split(new char[] { ' ', '\t' },
+                StringSplitOptions.RemoveEmptyEntries);
+            tokenIndex = 0;
         }
 
+        return tokens[tokenIndex++];
+    }
+
+    static void Main()
+    {
         long monkeys, bananas, peanuts, bananasPerMonkey, peanutsPerMonkey;
 
-        if (!long.TryParse(input[0], out monkeys) ||
-            !long.TryParse(input[1], out bananas) ||
-            !long.TryParse(input[2], out peanuts) ||
-            !long.TryParse(input[3], out bananasPerMonkey) ||
-            !long.TryParse(input[4], out peanutsPerMonkey) ||
+        if (!long.TryParse(ReadToken(), out monkeys) ||
+            !long.TryParse(ReadToken(), out bananas) ||
+            !long.TryParse(ReadToken(), out peanuts) ||
+            !long.TryParse(ReadToken(), out bananasPerMonkey) ||
+            !long.TryParse(ReadToken(), out peanutsPerMonkey) ||
             monkeys < 0 || bananas < 0 || peanuts < 0 ||
             bananasPerMonkey <= 0 || peanutsPerMonkey <= 0)
         {
@@ -54,6 +64,6 @@ class Program
         Console.WriteLine(monkeys - monkeysEating);
 
         // Time Complexity: O(1)
-        // Extra Space: O(1)
+        // Extra Space: O(1), excluding the small input-token buffer.
     }
 }
