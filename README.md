@@ -7,7 +7,7 @@ Beginner-friendly, standalone C# console solutions for the questions in the atta
 - 02_Arrays/ — 36 questions (completed)
 - 03_Strings/ — 12 questions (completed)
 - 04_Story_Based_PYQs/ — 28 questions (completed)
-- 05_Singly_Linked_List/
+- 05_Singly_Linked_List/ — 20 questions (completed)
 - 06_Doubly_Linked_List/
 - 07_Stack_and_Queue/
 - 08_Greedy/
@@ -38,7 +38,7 @@ Do not compile every question file together because each file intentionally has 
 - [x] Arrays — 36/36 programs added
 - [x] Strings — 12/12 programs added
 - [x] Story-Based PYQs — 28/28 programs added
-- [ ] Singly Linked List
+- [x] Singly Linked List — 20/20 programs added
 - [ ] Doubly Linked List
 - [ ] Stack and Queue
 - [ ] Greedy
