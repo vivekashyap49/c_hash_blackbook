@@ -52,13 +52,14 @@ Do not compile every question file together because each file intentionally has 
 - [x] Every inspected file contains a `Main()` entry point.
 - [x] Every inspected file contains standard-input and console-output calls.
 - [x] No common unfinished markers such as `TODO`, `NotImplementedException`, or `your code here` were detected.
-- [x] All 148 C# source files compiled successfully, one at a time, using the .NET 11 SDK in [GitHub Actions run #17](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52605691377). Result: 148 passed, 0 failed.
-- [x] All 148 C# source files have at least one end-to-end input/output regression case; all 148 passed in [GitHub Actions run #17](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52605691377).
-- [ ] Add multiple edge cases, boundary tests, and randomized/property-based checks for every algorithm. One passing case per file is baseline coverage, not a complete correctness proof.
+- [x] All 148 C# source files compiled successfully, one at a time, using the .NET 11 SDK in [GitHub Actions run #19](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52608015109). Result: 148 passed, 0 failed.
+- [x] All 148 C# source files have at least one end-to-end input/output regression case; all 148 passed in [GitHub Actions run #19](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52608015109).
+- [x] The regression suite now contains 213 cases: 148 baseline cases (one per source file) plus 65 additional boundary and edge-case tests. All 213 passed in [GitHub Actions run #19](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52608015109).
+- [ ] Continue adding randomized/property-based tests, stress tests, and problem-specific boundary cases. Passing a finite set of regression cases is not a complete correctness proof.
 - [x] Began algorithm-level review of Maths, Arrays, Strings, Story-Based PYQs, Singly/Doubly Linked Lists, Stack/Queue and Greedy and 2026 latest-question solutions. Fixed Q37 Pascal's Triangle overflow by using `BigInteger`; the change passed the 148-file CI compilation.
 - [ ] Original `DSA BLACKBOOK.pdf` upload remains pending. The 2.3 MB source PDF is available in the ChatGPT conversation, but the connected GitHub write route available here does not provide a direct binary-file upload operation.
 
-**Audit scope:** Structural inspection, individual compilation, and one runtime regression case per source file are complete. Broader edge-case, stress, and randomized testing remains pending.
+**Audit scope:** Structural inspection, individual compilation, and 213 runtime regression cases are complete. Every source file has at least one passing case; broader randomized and stress testing remains pending.
 
 ## Run regression tests on Windows
 
