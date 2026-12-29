@@ -1,6 +1,7 @@
 // Q09 - Monkeys Remaining on the Tree (Validated Version)
 // IMPORTANT: Q09 explicitly specifies this input order:
 // n k j m p
+// Values may be separated by spaces or new lines.
 // n = total monkeys, k = bananas per monkey, j = peanuts per monkey,
 // m = total bananas, p = total peanuts.
 //
@@ -11,25 +12,34 @@ using System;
 
 class Program
 {
-    static void Main()
-    {
-        string[] input = (Console.ReadLine() ?? "").Split(
-            new char[] { ' ', '\t' },
-            StringSplitOptions.RemoveEmptyEntries);
+    static string[] tokens = new string[0];
+    static int tokenIndex = 0;
 
-        if (input.Length != 5)
+    static string ReadToken()
+    {
+        while (tokenIndex >= tokens.Length)
         {
-            Console.WriteLine("INVALID INPUT");
-            return;
+            string line = Console.ReadLine();
+            if (line == null)
+                return "";
+
+            tokens = line.Split(new char[] { ' ', '\t' },
+                StringSplitOptions.RemoveEmptyEntries);
+            tokenIndex = 0;
         }
 
+        return tokens[tokenIndex++];
+    }
+
+    static void Main()
+    {
         long monkeys, bananasPerMonkey, peanutsPerMonkey, bananas, peanuts;
 
-        if (!long.TryParse(input[0], out monkeys) ||
-            !long.TryParse(input[1], out bananasPerMonkey) ||
-            !long.TryParse(input[2], out peanutsPerMonkey) ||
-            !long.TryParse(input[3], out bananas) ||
-            !long.TryParse(input[4], out peanuts) ||
+        if (!long.TryParse(ReadToken(), out monkeys) ||
+            !long.TryParse(ReadToken(), out bananasPerMonkey) ||
+            !long.TryParse(ReadToken(), out peanutsPerMonkey) ||
+            !long.TryParse(ReadToken(), out bananas) ||
+            !long.TryParse(ReadToken(), out peanuts) ||
             monkeys <= 0 || bananasPerMonkey <= 0 || peanutsPerMonkey <= 0 ||
             bananas < 0 || peanuts < 0)
         {
@@ -54,6 +64,6 @@ class Program
         Console.WriteLine("Number of Monkeys left on the Tree:" + monkeysRemaining);
 
         // Time Complexity: O(1)
-        // Extra Space: O(1)
+        // Extra Space: O(1), excluding the small input-token buffer.
     }
 }
