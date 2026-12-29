@@ -6,7 +6,7 @@ Beginner-friendly, standalone C# console solutions for the questions in the atta
 - 01_Maths/ — 16 questions (completed)
 - 02_Arrays/ — 36 questions (completed)
 - 03_Strings/ — 12 questions (completed)
-- 04_Story_Based_PYQs/
+- 04_Story_Based_PYQs/ — 28 questions (completed)
 - 05_Singly_Linked_List/
 - 06_Doubly_Linked_List/
 - 07_Stack_and_Queue/
@@ -15,29 +15,29 @@ Beginner-friendly, standalone C# console solutions for the questions in the atta
 - DSA BLACKBOOK.pdf — original source PDF (upload pending)
 
 ## Run one solution at a time
-Every question file has its own Main method. Run only the selected file.
+Every question file has its own Main method. With a .NET 10+ SDK, run one file:
 
-    dotnet run --file 01_Maths/Q01_Count_Digits.cs
+    dotnet run --file 04_Story_Based_PYQs/Q01_Count_Star_Hash_Difference.cs
 
-Or use the C# compiler:
+Or copy only the selected question's code into Program.cs in a console project and run:
 
-    csc 01_Maths/Q01_Count_Digits.cs
-    Q01_Count_Digits.exe
+    dotnet run
 
 Do not compile every question file together because each file intentionally has its own entry point.
 
 ## Coding conventions
 - Input is read from standard input using Console.ReadLine().
 - Output is written to standard output. No decorative prompts are printed, keeping solutions suitable for online judges and TCS NQT-style practice.
-- Each solution contains comments explaining the logic and complexity.
+- Every solution is a complete, independent C# program.
+- Code is beginner-friendly and includes comments explaining the logic and time/space complexity.
 - Inputs are validated where practical.
-- The PDF problem statements and examples are the primary reference. Ambiguous or incomplete statements are documented instead of silently changed.
+- The PDF problem statements and examples are the primary reference. Ambiguous or incomplete statements are documented in the relevant folder README.
 
 ## Progress
 - [x] Maths — 16/16 programs added
 - [x] Arrays — 36/36 programs added
 - [x] Strings — 12/12 programs added
-- [ ] Story-Based PYQs
+- [x] Story-Based PYQs — 28/28 programs added
 - [ ] Singly Linked List
 - [ ] Doubly Linked List
 - [ ] Stack and Queue
