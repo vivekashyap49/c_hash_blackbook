@@ -874,7 +874,7 @@
       "name": "Longest palindromic substring chooses earliest maximum on a tie",
       "file": "09_2026_Batch_Latest_Questions/Q01_Longest_Palindromic_Substring.cs",
       "input": "babad\n",
-      "expectedOutput": "aba"
+      "expectedOutput": "bab"
     },
     {
       "name": "Construct a three-digit number with perfect-square digit-square sum",
