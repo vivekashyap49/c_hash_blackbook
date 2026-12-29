@@ -845,6 +845,48 @@
       "file": "07_Stack_and_Queue/Q11_Implement_Stack_Using_Two_Queues.cs",
       "input": "7\nPUSH 1\nPUSH 2\nTOP\nPOP\nDISPLAY\nPOP\nPOP\n",
       "expectedOutput": "PUSHED\nPUSHED\n2\n2\n1\n1\nEMPTY"
+    },
+    {
+      "name": "Assign cookies to maximize satisfied children",
+      "file": "08_Greedy/Q01_Assign_Cookies.cs",
+      "input": "3 2\n1 2 3\n1 1\n",
+      "expectedOutput": "1"
+    },
+    {
+      "name": "Lemonade change with a valid sequence",
+      "file": "08_Greedy/Q02_Lemonade_Change.cs",
+      "input": "5\n5 5 5 10 20\n",
+      "expectedOutput": "true"
+    },
+    {
+      "name": "Activity selection chooses maximum non-overlapping set",
+      "file": "08_Greedy/Q04_Activity_Selection.cs",
+      "input": "4\n1 2\n3 4\n0 6\n5 7\n",
+      "expectedOutput": "3"
+    },
+    {
+      "name": "Job sequencing maximizes profit before deadlines",
+      "file": "08_Greedy/Q06_Job_Sequencing_With_Deadlines.cs",
+      "input": "4\n4 20\n1 10\n1 40\n1 30\n",
+      "expectedOutput": "2 60"
+    },
+    {
+      "name": "Longest palindromic substring chooses earliest maximum on a tie",
+      "file": "09_2026_Batch_Latest_Questions/Q01_Longest_Palindromic_Substring.cs",
+      "input": "babad\n",
+      "expectedOutput": "aba"
+    },
+    {
+      "name": "Construct a three-digit number with perfect-square digit-square sum",
+      "file": "09_2026_Batch_Latest_Questions/Q03_Perfect_Square_Digit_Sum_Number.cs",
+      "input": "3\n",
+      "expectedOutput": "100"
+    },
+    {
+      "name": "Circular neighbours are distinct when circle has two kriyas",
+      "file": "09_2026_Batch_Latest_Questions/Q05_Circular_Array_Vanished_Kriyas.cs",
+      "input": "2 1\n",
+      "expectedOutput": "1"
     }
   ]
 }
