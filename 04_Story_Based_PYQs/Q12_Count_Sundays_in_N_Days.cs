@@ -55,9 +55,11 @@ class Program
         int daysUntilSunday = (7 - startingIndex) % 7;
         int sundayCount = 0;
 
-        if (daysUntilSunday < numberOfDays)
+        // The Blackbook sample (mon, 13 -> 2) treats the starting day
+        // as day 0 and includes day N in the counting range.
+        if (daysUntilSunday <= numberOfDays)
         {
-            sundayCount = 1 + (numberOfDays - 1 - daysUntilSunday) / 7;
+            sundayCount = 1 + (numberOfDays - daysUntilSunday) / 7;
         }
 
         Console.WriteLine(sundayCount);
