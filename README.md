@@ -53,11 +53,23 @@ Do not compile every question file together because each file intentionally has 
 - [x] Every inspected file contains standard-input and console-output calls.
 - [x] No common unfinished markers such as `TODO`, `NotImplementedException`, or `your code here` were detected.
 - [x] All 148 C# source files compiled successfully, one at a time, using the .NET 11 SDK in [GitHub Actions run #5](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52600171013). Result: 148 passed, 0 failed.
-- [ ] Execute sample cases and edge cases for every algorithm. Compilation confirms syntax/type correctness but does not prove algorithmic correctness.
+- [x] 32 representative sample and edge-case regression tests passed in [GitHub Actions run #10](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52601828576).
+- [ ] Expand runtime regression coverage to every algorithm. The current 32 cases are representative, not a complete correctness proof.
 - [x] Began algorithm-level review of Maths, Arrays, Strings, Story-Based PYQs, Singly/Doubly Linked Lists, Stack/Queue and Greedy solutions. Fixed Q37 Pascal's Triangle overflow by using `BigInteger`; the change passed the 148-file CI compilation.
 - [ ] Original `DSA BLACKBOOK.pdf` upload remains pending. The 2.3 MB source PDF is available in the ChatGPT conversation, but the connected GitHub write route available here does not provide a direct binary-file upload operation.
 
 **Audit scope:** Structural inspection and individual compilation are complete. Algorithm-level sample and edge-case execution is still pending.
+
+## Run regression tests on Windows
+
+The test cases are stored in `tests/RegressionCases.json`. Run them with:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\scripts\Run-Regression-Tests.ps1
+```
+
+The script compiles each selected source file, runs its input, compares the output with the expected result, and creates `regression-results.csv`.
 
 ## Compile every solution on Windows
 
