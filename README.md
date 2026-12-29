@@ -3,8 +3,8 @@
 Beginner-friendly, standalone C# console solutions for the questions in the attached DSA Blackbook.
 
 ## Folder structure
-- 01_Maths/ — 16 questions
-- 02_Arrays/
+- 01_Maths/ — 16 questions (completed)
+- 02_Arrays/ — 36 questions (completed)
 - 03_Strings/
 - 04_Story_Based_PYQs/
 - 05_Singly_Linked_List/
@@ -31,11 +31,11 @@ Do not compile every question file together because each file intentionally has 
 - Output is written to standard output. No decorative prompts are printed, keeping solutions suitable for online judges and TCS NQT-style practice.
 - Each solution contains comments explaining the logic and complexity.
 - Inputs are validated where practical.
-- The PDF problem statements and examples are the primary reference. Ambiguous or incomplete statements will be documented instead of silently changed.
+- The PDF problem statements and examples are the primary reference. Ambiguous or incomplete statements are documented instead of silently changed.
 
 ## Progress
 - [x] Maths — 16/16 programs added
-- [ ] Arrays
+- [x] Arrays — 36/36 programs added
 - [ ] Strings
 - [ ] Story-Based PYQs
 - [ ] Singly Linked List
