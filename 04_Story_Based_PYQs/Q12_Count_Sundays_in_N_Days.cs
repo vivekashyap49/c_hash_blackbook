@@ -21,16 +21,20 @@ class Program
 
         startDay = startDay.Trim().ToLowerInvariant();
 
-        string[] dayNames = {
+        string[] shortDayNames = {
             "sun", "mon", "tue", "wed", "thu", "fri", "sat"
+        };
+
+        string[] fullDayNames = {
+            "sunday", "monday", "tuesday", "wednesday",
+            "thursday", "friday", "saturday"
         };
 
         int startingIndex = -1;
 
-        for (int i = 0; i < dayNames.Length; i++)
+        for (int i = 0; i < shortDayNames.Length; i++)
         {
-            if (startDay == dayNames[i] ||
-                startDay == dayNames[i] + "day")
+            if (startDay == shortDayNames[i] || startDay == fullDayNames[i])
             {
                 startingIndex = i;
                 break;
