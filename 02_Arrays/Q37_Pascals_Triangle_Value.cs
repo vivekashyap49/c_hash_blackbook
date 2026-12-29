@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Numerics;
 
 class Program
 {
@@ -61,12 +62,13 @@ class Program
         if (k > n - k)
             k = n - k;
 
-        long answer = 1;
+        BigInteger answer = BigInteger.One;
 
         for (int i = 1; i <= k; i++)
             answer = answer * (n - k + i) / i;
 
-        // Time: O(min(c - 1, r - c)). Extra space: O(1).
+        // Time: O(min(c - 1, r - c)) BigInteger operations.
+        // Space: O(number of digits in the exact result).
         Console.WriteLine(answer);
     }
 }
