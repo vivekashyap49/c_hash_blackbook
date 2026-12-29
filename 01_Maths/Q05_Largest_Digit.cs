@@ -3,34 +3,37 @@ using System;
 class Program
 {
     // Q5. Find the largest digit in an integer.
-    // Input: one integer n. Output: largest digit.
+    // Input: one 32-bit integer n. Output: largest digit.
     static void Main()
     {
         string? input = Console.ReadLine();
 
-        if (!long.TryParse(input, out long n))
+        if (!int.TryParse(input, out int n))
         {
             Console.WriteLine("Invalid input");
             return;
         }
 
-        string number = n.ToString();
+        long remaining = Math.Abs((long)n);
         int largestDigit = 0;
-        int start = number[0] == '-' ? 1 : 0;
 
-        for (int i = start; i < number.Length; i++)
+        // Do-while also processes n = 0.
+        do
         {
-            int digit = number[i] - '0';
+            int digit = (int)(remaining % 10);
 
             if (digit > largestDigit)
             {
                 largestDigit = digit;
             }
+
+            remaining = remaining / 10;
         }
+        while (remaining > 0);
 
         Console.WriteLine(largestDigit);
     }
 }
 
 // Time: O(d), where d is the number of digits.
-// Space: O(d) for the string representation.
+// Space: O(1).

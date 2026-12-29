@@ -3,43 +3,38 @@ using System;
 class Program
 {
     // Q4. Check whether an integer reads the same forward and backward.
-    // Input: one integer n. Output: true or false.
+    // Input: one 32-bit integer n. Output: true or false.
     static void Main()
     {
         string? input = Console.ReadLine();
 
-        if (!long.TryParse(input, out long n))
+        if (!int.TryParse(input, out int n))
         {
             Console.WriteLine("Invalid input");
             return;
         }
 
+        // Negative numbers are not palindromes.
         if (n < 0)
         {
             Console.WriteLine("false");
             return;
         }
 
-        string number = n.ToString();
-        int left = 0;
-        int right = number.Length - 1;
-        bool isPalindrome = true;
+        long original = n;
+        long remaining = n;
+        long reversed = 0;
 
-        while (left < right)
+        while (remaining > 0)
         {
-            if (number[left] != number[right])
-            {
-                isPalindrome = false;
-                break;
-            }
-
-            left++;
-            right--;
+            long digit = remaining % 10;
+            reversed = reversed * 10 + digit;
+            remaining = remaining / 10;
         }
 
-        Console.WriteLine(isPalindrome ? "true" : "false");
+        Console.WriteLine(original == reversed ? "true" : "false");
     }
 }
 
 // Time: O(d), where d is the number of digits.
-// Space: O(d) for the string representation.
+// Space: O(1).

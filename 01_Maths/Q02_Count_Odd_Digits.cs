@@ -3,29 +3,30 @@ using System;
 class Program
 {
     // Q2. Count odd digits in an integer.
-    // Input: one integer n. Output: count of odd digits.
+    // Input: one 32-bit integer n. Output: count of odd digits.
     static void Main()
     {
         string? input = Console.ReadLine();
 
-        if (!long.TryParse(input, out long n))
+        if (!int.TryParse(input, out int n))
         {
             Console.WriteLine("Invalid input");
             return;
         }
 
-        string number = n.ToString();
+        long remaining = Math.Abs((long)n);
         int oddCount = 0;
-        int start = number[0] == '-' ? 1 : 0;
 
-        for (int i = start; i < number.Length; i++)
+        while (remaining > 0)
         {
-            int digit = number[i] - '0';
+            long digit = remaining % 10;
 
             if (digit % 2 != 0)
             {
                 oddCount++;
             }
+
+            remaining = remaining / 10;
         }
 
         Console.WriteLine(oddCount);
@@ -33,4 +34,4 @@ class Program
 }
 
 // Time: O(d), where d is the number of digits.
-// Space: O(d) for the string representation.
+// Space: O(1).

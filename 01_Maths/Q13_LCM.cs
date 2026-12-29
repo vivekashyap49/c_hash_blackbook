@@ -1,16 +1,16 @@
 using System;
+using System.Collections.Generic;
 
 class Program
 {
     // Q13. Find the Least Common Multiple of two integers.
-    // Input: two 32-bit integers, one per line. Output: non-negative LCM.
+    // Input: two 32-bit integers, same line or separate lines.
+    // Output: non-negative LCM.
+    static Queue<string> tokens = new Queue<string>();
+
     static void Main()
     {
-        string? firstInput = Console.ReadLine();
-        string? secondInput = Console.ReadLine();
-
-        if (!int.TryParse(firstInput, out int a) ||
-            !int.TryParse(secondInput, out int b))
+        if (!TryReadInt(out int a) || !TryReadInt(out int b))
         {
             Console.WriteLine("Invalid input");
             return;
@@ -40,7 +40,33 @@ class Program
 
         Console.WriteLine(lcm);
     }
+
+    static bool TryReadInt(out int value)
+    {
+        while (tokens.Count == 0)
+        {
+            string? line = Console.ReadLine();
+
+            if (line == null)
+            {
+                value = 0;
+                return false;
+            }
+
+            string[] parts = line.Split(
+                new char[] { ' ', '\t' },
+                StringSplitOptions.RemoveEmptyEntries
+            );
+
+            for (int i = 0; i < parts.Length; i++)
+            {
+                tokens.Enqueue(parts[i]);
+            }
+        }
+
+        return int.TryParse(tokens.Dequeue(), out value);
+    }
 }
 
 // Time: O(log(min(a, b))).
-// Space: O(1).
+// Space: O(1), excluding the small input-token queue.

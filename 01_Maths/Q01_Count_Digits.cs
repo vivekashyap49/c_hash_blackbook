@@ -3,25 +3,32 @@ using System;
 class Program
 {
     // Q1. Count the digits in an integer.
-    // Input: one integer n. Output: number of digits.
+    // Input: one 32-bit integer n. Output: number of digits.
     static void Main()
     {
         string? input = Console.ReadLine();
 
-        if (!long.TryParse(input, out long n))
+        if (!int.TryParse(input, out int n))
         {
             Console.WriteLine("Invalid input");
             return;
         }
 
-        // ToString also handles long.MinValue safely.
-        string number = n.ToString();
-        int start = number[0] == '-' ? 1 : 0;
-        int digitCount = number.Length - start;
+        // Convert to long before taking the absolute value.
+        long remaining = Math.Abs((long)n);
+        int digitCount = 0;
+
+        // Do-while is used because zero also has one digit.
+        do
+        {
+            digitCount++;
+            remaining = remaining / 10;
+        }
+        while (remaining > 0);
 
         Console.WriteLine(digitCount);
     }
 }
 
 // Time: O(d), where d is the number of digits.
-// Space: O(d) for the string representation.
+// Space: O(1).
