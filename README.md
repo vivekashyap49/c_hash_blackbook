@@ -52,8 +52,8 @@ Do not compile every question file together because each file intentionally has 
 - [x] Every inspected file contains a `Main()` entry point.
 - [x] Every inspected file contains standard-input and console-output calls.
 - [x] No common unfinished markers such as `TODO`, `NotImplementedException`, or `your code here` were detected.
-- [x] All 148 C# source files compiled successfully, one at a time, using the .NET 11 SDK in [GitHub Actions run #10](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52601828576). Result: 148 passed, 0 failed.
-- [x] 32 representative sample and edge-case regression tests passed in [GitHub Actions run #10](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52601828576).
+- [x] All 148 C# source files compiled successfully, one at a time, using the .NET 11 SDK in [GitHub Actions run #12](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52603276827). Result: 148 passed, 0 failed.
+- [x] 76 representative sample and edge-case regression tests passed in [GitHub Actions run #12](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52603276827).
 - [ ] Expand runtime regression coverage to every algorithm. The current 32 cases are representative, not a complete correctness proof.
 - [x] Began algorithm-level review of Maths, Arrays, Strings, Story-Based PYQs, Singly/Doubly Linked Lists, Stack/Queue and Greedy and 2026 latest-question solutions. Fixed Q37 Pascal's Triangle overflow by using `BigInteger`; the change passed the 148-file CI compilation.
 - [ ] Original `DSA BLACKBOOK.pdf` upload remains pending. The 2.3 MB source PDF is available in the ChatGPT conversation, but the connected GitHub write route available here does not provide a direct binary-file upload operation.
