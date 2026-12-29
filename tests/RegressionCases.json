@@ -175,7 +175,7 @@
       "expectedOutput": "24"
     },
     {
-      "name": "Sunday count and start-day sample are not confused",
+      "name": "Washing machine 2000-gram threshold",
       "file": "04_Story_Based_PYQs/Q17_Washing_Machine_Time_Estimate.cs",
       "input": "2000\n",
       "expectedOutput": "Time Estimated: 25 minutes"
