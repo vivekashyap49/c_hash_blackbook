@@ -74,7 +74,7 @@ class Program
 
         Console.WriteLine(prefix);
 
-        // Time Complexity: O(n * m), where m is the length of the first string.
+        // Time Complexity: O(n * m + m * m) in the worst case, including prefix copies.
         // Extra Space: O(n * m) for storing the input strings.
     }
 }
