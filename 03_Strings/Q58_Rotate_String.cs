@@ -35,7 +35,7 @@ class Program
 
         Console.WriteLine(canRotate ? "true" : "false");
 
-        // Time Complexity: O(n) expected for the search in common implementations.
+        // Time Complexity: O(n^2) worst case for a straightforward substring search.
         // Extra Space: O(n) for creating s + s.
     }
 }
