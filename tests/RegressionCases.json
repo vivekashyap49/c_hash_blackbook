@@ -1277,6 +1277,54 @@
       "file": "09_2026_Batch_Latest_Questions/Q03_Perfect_Square_Digit_Sum_Number.cs",
       "input": "1\n",
       "expectedOutput": "1"
+    },
+    {
+      "name": "GCD discount with a single item",
+      "file": "09_2026_Batch_Latest_Questions/Q02_GCD_Discount_Optimization.cs",
+      "input": "1\n7\n",
+      "expectedOutput": "1 0"
+    },
+    {
+      "name": "Matrix maximum tie selects first row-major position",
+      "file": "09_2026_Batch_Latest_Questions/Q04_Matrix_Maximum_Position_Minimum_Swaps.cs",
+      "input": "2 3\n9 9 1\n9 2 3\n",
+      "expectedOutput": "2 (0,0)"
+    },
+    {
+      "name": "Circular neighbours vanish for a three-kriya circle",
+      "file": "09_2026_Batch_Latest_Questions/Q05_Circular_Array_Vanished_Kriyas.cs",
+      "input": "3 2\n",
+      "expectedOutput": "2"
+    },
+    {
+      "name": "Encode a three-letter word using the numeric prefix rule",
+      "file": "09_2026_Batch_Latest_Questions/Q06_Encoding_Decoding.cs",
+      "input": "abc\n",
+      "expectedOutput": "22 23 3"
+    },
+    {
+      "name": "Decode the numeric encoding back to lowercase letters",
+      "file": "09_2026_Batch_Latest_Questions/Q06_Encoding_Decoding.cs",
+      "input": "28 25 212 212 15\n",
+      "expectedOutput": "hello"
+    },
+    {
+      "name": "Reject a decoded token missing the required prefix",
+      "file": "09_2026_Batch_Latest_Questions/Q06_Encoding_Decoding.cs",
+      "input": "8 5\n",
+      "expectedOutput": "INVALID INPUT"
+    },
+    {
+      "name": "Encrypt using the first alphabetic key character",
+      "file": "09_2026_Batch_Latest_Questions/Q07_String_Encryption_Using_Key_Character.cs",
+      "input": "3\nA B C\nA\nABC\n",
+      "expectedOutput": "Key: 1\nEncrypted: 2 3 4"
+    },
+    {
+      "name": "Reject an encryption key not present in the supplied character list",
+      "file": "09_2026_Batch_Latest_Questions/Q07_String_Encryption_Using_Key_Character.cs",
+      "input": "3\nA B C\nD\nABC\n",
+      "expectedOutput": "INVALID INPUT"
     }
   ]
 }
