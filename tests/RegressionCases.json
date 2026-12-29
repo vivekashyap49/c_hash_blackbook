@@ -455,6 +455,162 @@
       "file": "04_Story_Based_PYQs/Q26_Count_Derangements_Book_Exchange.cs",
       "input": "4\n",
       "expectedOutput": "9"
+    },
+    {
+      "name": "Array sum uses long for large integer values",
+      "file": "02_Arrays/Q17_Sum_of_Array_Elements.cs",
+      "input": "3\n2147483647 2147483647 2147483647\n",
+      "expectedOutput": "6442450941"
+    },
+    {
+      "name": "Count odd negative and positive values",
+      "file": "02_Arrays/Q18_Count_Odd_Numbers.cs",
+      "input": "5\n-1 -2 -3 4 5\n",
+      "expectedOutput": "3"
+    },
+    {
+      "name": "Sorted array permits duplicate adjacent values",
+      "file": "02_Arrays/Q19_Check_Array_Sorted.cs",
+      "input": "6\n-3 -1 -1 0 4 4\n",
+      "expectedOutput": "True"
+    },
+    {
+      "name": "Reverse an array",
+      "file": "02_Arrays/Q20_Reverse_Array.cs",
+      "input": "5\n1 2 3 4 5\n",
+      "expectedOutput": "5 4 3 2 1"
+    },
+    {
+      "name": "Highest frequency tie chooses smaller value",
+      "file": "02_Arrays/Q21_Highest_Occurring_Element.cs",
+      "input": "6\n4 4 5 5 6 7\n",
+      "expectedOutput": "4"
+    },
+    {
+      "name": "Second-highest frequency level",
+      "file": "02_Arrays/Q22_Second_Highest_Occurring_Element.cs",
+      "input": "6\n4 4 5 5 6 7\n",
+      "expectedOutput": "6"
+    },
+    {
+      "name": "Linear search returns first matching index",
+      "file": "02_Arrays/Q23_Linear_Search.cs",
+      "input": "5\n7 4 9 4 2\n4\n",
+      "expectedOutput": "1"
+    },
+    {
+      "name": "Largest element in an all-negative array",
+      "file": "02_Arrays/Q24_Largest_Element.cs",
+      "input": "4\n-8 -3 -12 -5\n",
+      "expectedOutput": "-3"
+    },
+    {
+      "name": "Second largest distinct value with negative numbers",
+      "file": "02_Arrays/Q25_Second_Largest_Element.cs",
+      "input": "4\n-5 -1 -1 -3\n",
+      "expectedOutput": "-3"
+    },
+    {
+      "name": "Maximum consecutive ones",
+      "file": "02_Arrays/Q26_Maximum_Consecutive_Ones.cs",
+      "input": "9\n1 1 0 1 1 1 0 1 1\n",
+      "expectedOutput": "3"
+    },
+    {
+      "name": "Left rotate by one",
+      "file": "02_Arrays/Q27_Left_Rotate_By_One.cs",
+      "input": "5\n1 2 3 4 5\n",
+      "expectedOutput": "2 3 4 5 1"
+    },
+    {
+      "name": "Left rotate by k greater than array length",
+      "file": "02_Arrays/Q28_Left_Rotate_By_K.cs",
+      "input": "5\n1 2 3 4 5\n7\n",
+      "expectedOutput": "3 4 5 1 2"
+    },
+    {
+      "name": "Move zeros to end while preserving non-zero order",
+      "file": "02_Arrays/Q29_Move_Zeros_To_End.cs",
+      "input": "7\n0 1 0 3 12 0 5\n",
+      "expectedOutput": "1 3 12 5 0 0 0"
+    },
+    {
+      "name": "Remove duplicates from sorted array and return unique count",
+      "file": "02_Arrays/Q30_Remove_Duplicates_From_Sorted_Array.cs",
+      "input": "8\n1 1 2 2 2 3 4 4\n",
+      "expectedOutput": "4"
+    },
+    {
+      "name": "Find missing number when zero is included in range",
+      "file": "02_Arrays/Q31_Find_Missing_Number.cs",
+      "input": "5\n0 1 2 4 5\n",
+      "expectedOutput": "3"
+    },
+    {
+      "name": "Union of sorted arrays removes duplicates",
+      "file": "02_Arrays/Q32_Union_Of_Two_Sorted_Arrays.cs",
+      "input": "5\n1 1 2 4 5\n5\n1 2 2 3 5\n",
+      "expectedOutput": "1 2 3 4 5"
+    },
+    {
+      "name": "Intersection of sorted arrays preserves minimum duplicate count",
+      "file": "02_Arrays/Q33_Intersection_Of_Two_Sorted_Arrays.cs",
+      "input": "5\n1 1 2 2 3\n5\n1 2 2 2 4\n",
+      "expectedOutput": "1 2 2"
+    },
+    {
+      "name": "Leaders require strict greater-than on the right",
+      "file": "02_Arrays/Q34_Leaders_In_Array.cs",
+      "input": "6\n16 17 4 3 5 2\n",
+      "expectedOutput": "17 5 2"
+    },
+    {
+      "name": "Rearrange equal positive and negative values alternately",
+      "file": "02_Arrays/Q35_Rearrange_Array_By_Sign.cs",
+      "input": "6\n-1 2 -3 4 -5 6\n",
+      "expectedOutput": "2 -1 4 -3 6 -5"
+    },
+    {
+      "name": "Spiral traversal of a rectangular matrix",
+      "file": "02_Arrays/Q36_Spiral_Matrix.cs",
+      "input": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n",
+      "expectedOutput": "1 2 3 4 8 12 11 10 9 5 6 7"
+    },
+    {
+      "name": "Rotate a 3 by 3 matrix clockwise",
+      "file": "02_Arrays/Q38_Rotate_Matrix_90_Degrees.cs",
+      "input": "3\n1 2 3\n4 5 6\n7 8 9\n",
+      "expectedOutput": "7 4 1\n8 5 2\n9 6 3"
+    },
+    {
+      "name": "Three sum returns unique sorted triplets",
+      "file": "02_Arrays/Q40_Three_Sum.cs",
+      "input": "6\n-1 0 1 2 -1 -4\n",
+      "expectedOutput": "-1 -1 2\n-1 0 1"
+    },
+    {
+      "name": "Dutch National Flag sort",
+      "file": "02_Arrays/Q41_Sort_Zero_One_Two.cs",
+      "input": "7\n2 0 2 1 1 0 0\n",
+      "expectedOutput": "0 0 0 1 1 2 2"
+    },
+    {
+      "name": "Kadane handles an array containing only negative values",
+      "file": "02_Arrays/Q42_Kadanes_Algorithm.cs",
+      "input": "6\n-8 -3 -6 -2 -5 -4\n",
+      "expectedOutput": "-2"
+    },
+    {
+      "name": "Boyer-Moore majority element",
+      "file": "02_Arrays/Q44_Majority_Element_I.cs",
+      "input": "5\n3 3 4 2 3\n",
+      "expectedOutput": "3"
+    },
+    {
+      "name": "Merge two sorted arrays with duplicate values",
+      "file": "02_Arrays/Q48_Merge_Two_Sorted_Arrays.cs",
+      "input": "3 3\n1 4 7\n2 3 6\n",
+      "expectedOutput": "1 2 3 4 6 7"
     }
   ]
 }
