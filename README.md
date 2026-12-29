@@ -56,3 +56,22 @@ Do not compile every question file together because each file intentionally has 
 - [ ] Original `DSA BLACKBOOK.pdf` upload remains pending. The 2.3 MB source PDF is available in the ChatGPT conversation, but the connected GitHub write route available here does not provide a direct binary-file upload operation.
 
 **Audit scope:** This is a structural source audit, not a full code review or test-suite result. Individual algorithms still need sample and edge-case execution with a C# compiler.
+
+## Compile every solution on Windows
+
+A PowerShell verification script is available at `scripts/Verify-All-Solutions.ps1`. It compiles each `.cs` file separately, because every question intentionally has its own `Main()`.
+
+From the repository root in PowerShell:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\scripts\Verify-All-Solutions.ps1
+```
+
+The script targets `.NET 11` by default, matching the SDK version previously used for this repository. If a different target framework is installed, pass it explicitly:
+
+```powershell
+.\scripts\Verify-All-Solutions.ps1 -TargetFramework net10.0
+```
+
+It creates a `verification-results.csv` report in the repository root and removes its temporary build folder after completion. The script performs compilation only; it does not execute programs or validate their sample outputs.
