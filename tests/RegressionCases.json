@@ -191,6 +191,270 @@
       "file": "04_Story_Based_PYQs/Q09_Monkeys_Remaining_on_Tree_Validated.cs",
       "input": "20 2 3 12 12\n",
       "expectedOutput": "Number of Monkeys left on the Tree:10"
+    },
+    {
+      "name": "Count digits including zero",
+      "file": "01_Maths/Q01_Count_Digits.cs",
+      "input": "0\n",
+      "expectedOutput": "1"
+    },
+    {
+      "name": "Count odd digits",
+      "file": "01_Maths/Q02_Count_Odd_Digits.cs",
+      "input": "123456789\n",
+      "expectedOutput": "5"
+    },
+    {
+      "name": "Reverse a negative number and remove trailing zeroes",
+      "file": "01_Maths/Q03_Reverse_Number.cs",
+      "input": "-1200\n",
+      "expectedOutput": "-21"
+    },
+    {
+      "name": "Palindrome integer",
+      "file": "01_Maths/Q04_Palindrome_Number.cs",
+      "input": "1221\n",
+      "expectedOutput": "true"
+    },
+    {
+      "name": "Largest digit",
+      "file": "01_Maths/Q05_Largest_Digit.cs",
+      "input": "90807\n",
+      "expectedOutput": "9"
+    },
+    {
+      "name": "List divisors in ascending order",
+      "file": "01_Maths/Q06_Divisors.cs",
+      "input": "36\n",
+      "expectedOutput": "[1, 2, 3, 4, 6, 9, 12, 18, 36]"
+    },
+    {
+      "name": "Factorial using BigInteger",
+      "file": "01_Maths/Q07_Factorial.cs",
+      "input": "20\n",
+      "expectedOutput": "2432902008176640000"
+    },
+    {
+      "name": "Armstrong number",
+      "file": "01_Maths/Q08_Armstrong_Number.cs",
+      "input": "153\n",
+      "expectedOutput": "true"
+    },
+    {
+      "name": "Perfect number",
+      "file": "01_Maths/Q09_Perfect_Number.cs",
+      "input": "28\n",
+      "expectedOutput": "true"
+    },
+    {
+      "name": "One is not prime",
+      "file": "01_Maths/Q10_Prime_Number.cs",
+      "input": "1\n",
+      "expectedOutput": "false"
+    },
+    {
+      "name": "Count primes through ten",
+      "file": "01_Maths/Q11_Count_Primes_Till_N.cs",
+      "input": "10\n",
+      "expectedOutput": "4"
+    },
+    {
+      "name": "Print primes through ten",
+      "file": "01_Maths/Q14_Print_Primes_Till_N.cs",
+      "input": "10\n",
+      "expectedOutput": "[2, 3, 5, 7]"
+    },
+    {
+      "name": "Prime factorization of several values",
+      "file": "01_Maths/Q15_Prime_Factorisation_Queries.cs",
+      "input": "3\n2 3 12\n",
+      "expectedOutput": "2 -> [2]\n3 -> [3]\n12 -> [2, 2, 3]"
+    },
+    {
+      "name": "Prime counts across inclusive ranges",
+      "file": "01_Maths/Q16_Count_Primes_In_Ranges.cs",
+      "input": "3\n1 10\n10 20\n1 1\n",
+      "expectedOutput": "4\n4\n0"
+    },
+    {
+      "name": "Reverse string",
+      "file": "03_Strings/Q53_Reverse_a_String.cs",
+      "input": "hello\n",
+      "expectedOutput": "olleh"
+    },
+    {
+      "name": "Palindrome string",
+      "file": "03_Strings/Q54_Palindrome_Check.cs",
+      "input": "hannah\n",
+      "expectedOutput": "true"
+    },
+    {
+      "name": "Largest odd substring removes leading zeroes",
+      "file": "03_Strings/Q55_Largest_Odd_Number_in_String.cs",
+      "input": "0214638\n",
+      "expectedOutput": "21463"
+    },
+    {
+      "name": "Longest common prefix",
+      "file": "03_Strings/Q56_Longest_Common_Prefix.cs",
+      "input": "4\nflowers flow fly flight\n",
+      "expectedOutput": "fl"
+    },
+    {
+      "name": "Isomorphic strings",
+      "file": "03_Strings/Q57_Isomorphic_Strings.cs",
+      "input": "egg\nadd\n",
+      "expectedOutput": "true"
+    },
+    {
+      "name": "Rotated string",
+      "file": "03_Strings/Q58_Rotate_String.cs",
+      "input": "abcde\ncdeab\n",
+      "expectedOutput": "true"
+    },
+    {
+      "name": "Valid anagram",
+      "file": "03_Strings/Q59_Valid_Anagram.cs",
+      "input": "anagram\nnagaram\n",
+      "expectedOutput": "true"
+    },
+    {
+      "name": "Sort unique characters by frequency",
+      "file": "03_Strings/Q60_Sort_Characters_by_Frequency.cs",
+      "input": "tree\n",
+      "expectedOutput": "[e, r, t]"
+    },
+    {
+      "name": "Longest substring without repeating characters",
+      "file": "03_Strings/Q61_Longest_Substring_Without_Repeating_Characters.cs",
+      "input": "abcddabac\n",
+      "expectedOutput": "4"
+    },
+    {
+      "name": "Longest substring with at most two distinct characters",
+      "file": "03_Strings/Q62_Longest_Substring_At_Most_K_Distinct.cs",
+      "input": "aaabbcc\n2\n",
+      "expectedOutput": "5"
+    },
+    {
+      "name": "Star and hash count difference",
+      "file": "04_Story_Based_PYQs/Q01_Count_Star_Hash_Difference.cs",
+      "input": "****###\n",
+      "expectedOutput": "1"
+    },
+    {
+      "name": "Count record-high elements",
+      "file": "04_Story_Based_PYQs/Q02_Count_Elements_Greater_Than_All_Previous.cs",
+      "input": "5\n7 4 8 2 9\n",
+      "expectedOutput": "3"
+    },
+    {
+      "name": "First balloon color with odd frequency",
+      "file": "04_Story_Based_PYQs/Q03_First_Balloon_Color_With_Odd_Frequency.cs",
+      "input": "7\nr g b b g y y\n",
+      "expectedOutput": "r"
+    },
+    {
+      "name": "Merge two sorted arrays",
+      "file": "04_Story_Based_PYQs/Q04_Merge_Two_Sorted_Arrays.cs",
+      "input": "3 3\n1 3 5\n2 4 6\n",
+      "expectedOutput": "1 2 3 4 5 6"
+    },
+    {
+      "name": "Maximum guests present on cruise",
+      "file": "04_Story_Based_PYQs/Q05_Maximum_Guests_on_Cruise.cs",
+      "input": "5\n7 0 5 1 3\n1 2 1 3 4\n",
+      "expectedOutput": "8"
+    },
+    {
+      "name": "Monkey food calculation with original input order",
+      "file": "04_Story_Based_PYQs/Q06_Monkeys_Remaining_on_Tree.cs",
+      "input": "20 12 12 2 3\n",
+      "expectedOutput": "10"
+    },
+    {
+      "name": "Caesar cipher shifts letters and preserves spaces",
+      "file": "04_Story_Based_PYQs/Q07_Caesar_Cipher_Letters_and_Digits.cs",
+      "input": "All the best\n1\n",
+      "expectedOutput": "Bmm uif cftu"
+    },
+    {
+      "name": "Stable character ordering by integer keys",
+      "file": "04_Story_Based_PYQs/Q08_Sort_Characters_According_to_Integer_Array.cs",
+      "input": "3\n3 1 2\nG E K\n",
+      "expectedOutput": "E K G"
+    },
+    {
+      "name": "Sort risk levels zero one and two",
+      "file": "04_Story_Based_PYQs/Q10_Sort_Risk_Levels_0_1_2.cs",
+      "input": "7\n1 0 2 0 1 0 2\n",
+      "expectedOutput": "0 0 0 1 1 2 2"
+    },
+    {
+      "name": "Best single stock transaction",
+      "file": "04_Story_Based_PYQs/Q11_Best_Time_to_Buy_and_Sell_Stock.cs",
+      "input": "6\n7 1 5 3 6 4\n",
+      "expectedOutput": "5"
+    },
+    {
+      "name": "Longest successive sequence",
+      "file": "04_Story_Based_PYQs/Q13_Longest_Consecutive_Sequence.cs",
+      "input": "6\n5 8 3 2 1 4\n",
+      "expectedOutput": "5"
+    },
+    {
+      "name": "Two-wheeler and four-wheeler calculation",
+      "file": "04_Story_Based_PYQs/Q15_Two_Wheelers_and_Four_Wheelers.cs",
+      "input": "200\n540\n",
+      "expectedOutput": "TW =130 FW=70"
+    },
+    {
+      "name": "Row with maximum full parking spaces",
+      "file": "04_Story_Based_PYQs/Q16_Row_with_Maximum_Parking_Spaces_Full.cs",
+      "input": "3 3\n0 1 0\n1 1 0\n1 1 1\n",
+      "expectedOutput": "3"
+    },
+    {
+      "name": "Toggle all bits of the number",
+      "file": "04_Story_Based_PYQs/Q19_Toggle_All_Bits_of_Number.cs",
+      "input": "10\n",
+      "expectedOutput": "5"
+    },
+    {
+      "name": "Product of item-code digits",
+      "file": "04_Story_Based_PYQs/Q20_Product_of_Digits_of_Item_Code.cs",
+      "input": "1234\n",
+      "expectedOutput": "24"
+    },
+    {
+      "name": "Maximum aqua curtains includes final partial box",
+      "file": "04_Story_Based_PYQs/Q21_Maximum_Aqua_Curtains_in_a_Box.cs",
+      "input": "bbbaaababa\n3\n",
+      "expectedOutput": "3"
+    },
+    {
+      "name": "Round-table arrangements follow blackbook sample convention",
+      "file": "04_Story_Based_PYQs/Q22_Round_Table_Seating_With_Indian_Leaders_Together.cs",
+      "input": "4\n",
+      "expectedOutput": "12"
+    },
+    {
+      "name": "Special array alternates parity",
+      "file": "04_Story_Based_PYQs/Q23_Check_Special_Array_Alternating_Parity.cs",
+      "input": "4\n2 1 4 3\n",
+      "expectedOutput": "true"
+    },
+    {
+      "name": "Count handshakes",
+      "file": "04_Story_Based_PYQs/Q25_Count_Handshakes.cs",
+      "input": "2\n1\n2\n",
+      "expectedOutput": "0\n1"
+    },
+    {
+      "name": "Count derangements",
+      "file": "04_Story_Based_PYQs/Q26_Count_Derangements_Book_Exchange.cs",
+      "input": "4\n",
+      "expectedOutput": "9"
     }
   ]
 }
