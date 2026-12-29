@@ -120,8 +120,7 @@ class Program
 
                 long newPathSum = pathSum + values[nextNode];
 
-                stack.Push(Tuple.Create(node: nextNode,
-                    item2: node, item3: newPathSum));
+                stack.Push(Tuple.Create(nextNode, node, newPathSum));
             }
 
             // A node with no unvisited child is a leaf in this traversal.
