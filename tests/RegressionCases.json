@@ -887,6 +887,174 @@
       "file": "09_2026_Batch_Latest_Questions/Q05_Circular_Array_Vanished_Kriyas.cs",
       "input": "2 1\n",
       "expectedOutput": "1"
+    },
+    {
+      "name": "Detect an unsorted adjacent pair",
+      "file": "02_Arrays/Q19_Check_Array_Sorted.cs",
+      "input": "4\n1 3 2 4\n",
+      "expectedOutput": "False"
+    },
+    {
+      "name": "Second highest frequency is absent when every value is identical",
+      "file": "02_Arrays/Q22_Second_Highest_Occurring_Element.cs",
+      "input": "4\n5 5 5 5\n",
+      "expectedOutput": "-1"
+    },
+    {
+      "name": "Second largest distinct element is absent",
+      "file": "02_Arrays/Q25_Second_Largest_Element.cs",
+      "input": "3\n7 7 7\n",
+      "expectedOutput": "-1"
+    },
+    {
+      "name": "Maximum consecutive ones when every value is one",
+      "file": "02_Arrays/Q26_Maximum_Consecutive_Ones.cs",
+      "input": "4\n1 1 1 1\n",
+      "expectedOutput": "4"
+    },
+    {
+      "name": "Left rotation by a multiple of array length leaves array unchanged",
+      "file": "02_Arrays/Q28_Left_Rotate_By_K.cs",
+      "input": "5\n1 2 3 4 5\n10\n",
+      "expectedOutput": "1 2 3 4 5"
+    },
+    {
+      "name": "Remove duplicates from an empty sorted array",
+      "file": "02_Arrays/Q30_Remove_Duplicates_From_Sorted_Array.cs",
+      "input": "0\n",
+      "expectedOutput": "0"
+    },
+    {
+      "name": "Union of two empty sorted arrays",
+      "file": "02_Arrays/Q32_Union_Of_Two_Sorted_Arrays.cs",
+      "input": "0\n0\n",
+      "expectedOutput": ""
+    },
+    {
+      "name": "Intersection is empty when sorted arrays share no values",
+      "file": "02_Arrays/Q33_Intersection_Of_Two_Sorted_Arrays.cs",
+      "input": "2\n1 3\n2\n4 5\n",
+      "expectedOutput": ""
+    },
+    {
+      "name": "Clockwise rotation of a one-cell matrix",
+      "file": "02_Arrays/Q38_Rotate_Matrix_90_Degrees.cs",
+      "input": "1\n9\n",
+      "expectedOutput": "9"
+    },
+    {
+      "name": "Two sum safely reports when no pair exists",
+      "file": "02_Arrays/Q39_Two_Sum.cs",
+      "input": "3\n1 2 3\n7\n",
+      "expectedOutput": "-1 -1"
+    },
+    {
+      "name": "Three sum prints no triplets when none sum to zero",
+      "file": "02_Arrays/Q40_Three_Sum.cs",
+      "input": "4\n1 2 3 4\n",
+      "expectedOutput": ""
+    },
+    {
+      "name": "Dutch National Flag with repeated values",
+      "file": "02_Arrays/Q41_Sort_Zero_One_Two.cs",
+      "input": "5\n2 0 1 0 2\n",
+      "expectedOutput": "0 0 1 2 2"
+    },
+    {
+      "name": "Next permutation wraps descending sequence to ascending",
+      "file": "02_Arrays/Q43_Next_Permutation.cs",
+      "input": "3\n3 2 1\n",
+      "expectedOutput": "1 2 3"
+    },
+    {
+      "name": "Majority Element II returns an empty result when no value exceeds n/3",
+      "file": "02_Arrays/Q45_Majority_Element_II.cs",
+      "input": "6\n1 2 3 4 5 6\n",
+      "expectedOutput": ""
+    },
+    {
+      "name": "Maximum product subarray handles zero between negative values",
+      "file": "02_Arrays/Q47_Maximum_Product_Subarray.cs",
+      "input": "3\n-2 0 -1\n",
+      "expectedOutput": "0"
+    },
+    {
+      "name": "Longest zero-sum subarray with negative values",
+      "file": "02_Arrays/Q50_Longest_Subarray_With_Sum_K.cs",
+      "input": "5\n1 -1 5 -2 3\n0\n",
+      "expectedOutput": "2"
+    },
+    {
+      "name": "Count all zero-sum subarrays in an all-zero array",
+      "file": "02_Arrays/Q51_Count_Subarrays_With_Sum_K.cs",
+      "input": "4\n0 0 0 0\n0\n",
+      "expectedOutput": "10"
+    },
+    {
+      "name": "Maximum card points when choosing zero cards",
+      "file": "02_Arrays/Q52_Maximum_Points_From_Cards.cs",
+      "input": "5\n1 2 3 4 5\n0\n",
+      "expectedOutput": "0"
+    },
+    {
+      "name": "Largest odd number is empty when every digit is even",
+      "file": "03_Strings/Q55_Largest_Odd_Number_in_String.cs",
+      "input": "24680\n",
+      "expectedOutput": ""
+    },
+    {
+      "name": "Longest common prefix is empty for unrelated words",
+      "file": "03_Strings/Q56_Longest_Common_Prefix.cs",
+      "input": "3\ndog racecar car\n",
+      "expectedOutput": ""
+    },
+    {
+      "name": "Isomorphic strings reject conflicting character mappings",
+      "file": "03_Strings/Q57_Isomorphic_Strings.cs",
+      "input": "foo\nbar\n",
+      "expectedOutput": "false"
+    },
+    {
+      "name": "String rotation rejects a non-rotation with equal length",
+      "file": "03_Strings/Q58_Rotate_String.cs",
+      "input": "abc\nacb\n",
+      "expectedOutput": "false"
+    },
+    {
+      "name": "Anagram check rejects unequal character frequencies",
+      "file": "03_Strings/Q59_Valid_Anagram.cs",
+      "input": "aab\nabb\n",
+      "expectedOutput": "false"
+    },
+    {
+      "name": "Frequency sorting breaks ties alphabetically",
+      "file": "03_Strings/Q60_Sort_Characters_by_Frequency.cs",
+      "input": "bbaa\n",
+      "expectedOutput": "[a, b]"
+    },
+    {
+      "name": "Longest non-repeating substring in a repeated-character string",
+      "file": "03_Strings/Q61_Longest_Substring_Without_Repeating_Characters.cs",
+      "input": "aaaa\n",
+      "expectedOutput": "1"
+    },
+    {
+      "name": "At most zero distinct characters yields an empty window",
+      "file": "03_Strings/Q62_Longest_Substring_At_Most_K_Distinct.cs",
+      "input": "abc\n0\n",
+      "expectedOutput": "0"
+    },
+    {
+      "name": "Minimum window must include repeated required characters",
+      "file": "03_Strings/Q63_Minimum_Window_Substring.cs",
+      "input": "aaabcbc\naabc\n",
+      "expectedOutput": "aabc"
+    },
+    {
+      "name": "Count substrings containing a, b and c in grouped runs",
+      "file": "03_Strings/Q64_Number_of_Substrings_Containing_a_b_c.cs",
+      "input": "aaabbbccc\n",
+      "expectedOutput": "9"
     }
   ]
 }
