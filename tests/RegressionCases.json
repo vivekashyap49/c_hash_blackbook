@@ -1055,6 +1055,228 @@
       "file": "03_Strings/Q64_Number_of_Substrings_Containing_a_b_c.cs",
       "input": "aaabbbccc\n",
       "expectedOutput": "9"
+    },
+    {
+      "name": "Insert at head of an empty singly linked list",
+      "file": "05_Singly_Linked_List/Q02_Insert_at_Head.cs",
+      "input": "0\n7\n",
+      "expectedOutput": "7"
+    },
+    {
+      "name": "Insert at the tail position n plus one",
+      "file": "05_Singly_Linked_List/Q04_Insert_at_Kth_Position.cs",
+      "input": "2\n10 20\n3 30\n",
+      "expectedOutput": "10 20 30"
+    },
+    {
+      "name": "Delete head from an empty singly linked list",
+      "file": "05_Singly_Linked_List/Q05_Delete_Head.cs",
+      "input": "0\n",
+      "expectedOutput": "EMPTY"
+    },
+    {
+      "name": "Delete tail from a one-node singly linked list",
+      "file": "05_Singly_Linked_List/Q06_Delete_Tail.cs",
+      "input": "1\n42\n",
+      "expectedOutput": "EMPTY"
+    },
+    {
+      "name": "Delete the only node by position",
+      "file": "05_Singly_Linked_List/Q07_Delete_Kth_Node.cs",
+      "input": "1\n42\n1\n",
+      "expectedOutput": "EMPTY"
+    },
+    {
+      "name": "Leave singly linked list unchanged when target is absent",
+      "file": "05_Singly_Linked_List/Q08_Delete_First_Node_With_Value_X.cs",
+      "input": "3\n1 2 3\n9\n",
+      "expectedOutput": "1 2 3"
+    },
+    {
+      "name": "Reverse an empty singly linked list",
+      "file": "05_Singly_Linked_List/Q09_Reverse_Linked_List.cs",
+      "input": "0\n",
+      "expectedOutput": "EMPTY"
+    },
+    {
+      "name": "Find middle of an empty singly linked list",
+      "file": "05_Singly_Linked_List/Q10_Find_Middle_Node.cs",
+      "input": "0\n",
+      "expectedOutput": "EMPTY"
+    },
+    {
+      "name": "Deleting the middle of a one-node list produces an empty list",
+      "file": "05_Singly_Linked_List/Q11_Delete_Middle_Node.cs",
+      "input": "1\n99\n",
+      "expectedOutput": "EMPTY"
+    },
+    {
+      "name": "Equal values in separate lists are not an intersection",
+      "file": "05_Singly_Linked_List/Q13_Intersection_of_Two_Linked_Lists.cs",
+      "input": "1 1 0\n7\n7\n",
+      "expectedOutput": "NO INTERSECTION"
+    },
+    {
+      "name": "Cycle detection returns false for an acyclic list",
+      "file": "05_Singly_Linked_List/Q14_Detect_Cycle_in_Linked_List.cs",
+      "input": "3\n1 2 3\n-1\n",
+      "expectedOutput": "false"
+    },
+    {
+      "name": "Cycle entry search reports no cycle",
+      "file": "05_Singly_Linked_List/Q15_Find_Cycle_Starting_Node.cs",
+      "input": "3\n1 2 3\n-1\n",
+      "expectedOutput": "NO CYCLE"
+    },
+    {
+      "name": "Cycle length is zero for an acyclic list",
+      "file": "05_Singly_Linked_List/Q16_Find_Length_of_Cycle.cs",
+      "input": "3\n1 2 3\n-1\n",
+      "expectedOutput": "0"
+    },
+    {
+      "name": "Remove repeated copies of a single sorted value",
+      "file": "05_Singly_Linked_List/Q18_Remove_Duplicates_from_Sorted_List.cs",
+      "input": "5\n7 7 7 7 7\n",
+      "expectedOutput": "7"
+    },
+    {
+      "name": "Merge an empty list with a non-empty sorted list",
+      "file": "05_Singly_Linked_List/Q19_Merge_Two_Sorted_Linked_Lists.cs",
+      "input": "0\n3\n1 2 3\n",
+      "expectedOutput": "1 2 3"
+    },
+    {
+      "name": "Reject zero as an invalid kth-from-end position",
+      "file": "05_Singly_Linked_List/Q20_Kth_Node_from_End.cs",
+      "input": "3\n1 2 3\n0\n",
+      "expectedOutput": "INVALID POSITION"
+    },
+    {
+      "name": "Create an empty doubly linked list in both directions",
+      "file": "06_Doubly_Linked_List/Q01_Create_and_Traverse_DLL.cs",
+      "input": "0\n",
+      "expectedOutput": "Forward: EMPTY\nBackward: EMPTY"
+    },
+    {
+      "name": "Delete the head of a doubly linked list and repair Prev",
+      "file": "06_Doubly_Linked_List/Q02_Delete_First_Node_With_Value_X.cs",
+      "input": "3\n1 2 3\n1\n",
+      "expectedOutput": "2 3"
+    },
+    {
+      "name": "Insert at the tail position in a doubly linked list",
+      "file": "06_Doubly_Linked_List/Q03_Insert_at_Kth_Position.cs",
+      "input": "2\n1 2\n3 9\n",
+      "expectedOutput": "1 2 9"
+    },
+    {
+      "name": "Delete head from an empty doubly linked list",
+      "file": "06_Doubly_Linked_List/Q05_Delete_Head.cs",
+      "input": "0\n",
+      "expectedOutput": "EMPTY"
+    },
+    {
+      "name": "Delete the only node from a doubly linked list",
+      "file": "06_Doubly_Linked_List/Q06_Delete_Tail.cs",
+      "input": "1\n42\n",
+      "expectedOutput": "EMPTY"
+    },
+    {
+      "name": "Delete head node from a doubly linked list by position",
+      "file": "06_Doubly_Linked_List/Q07_Delete_Kth_Element.cs",
+      "input": "3\n1 2 3\n1\n",
+      "expectedOutput": "2 3"
+    },
+    {
+      "name": "Insert before head of an empty doubly linked list",
+      "file": "06_Doubly_Linked_List/Q08_Insert_Before_Head.cs",
+      "input": "0\n7\n",
+      "expectedOutput": "7"
+    },
+    {
+      "name": "Insert before tail when the doubly linked list has one node",
+      "file": "06_Doubly_Linked_List/Q09_Insert_Before_Tail.cs",
+      "input": "1\n10\n99\n",
+      "expectedOutput": "99 10"
+    },
+    {
+      "name": "Reverse an empty doubly linked list",
+      "file": "06_Doubly_Linked_List/Q10_Reverse_Doubly_Linked_List.cs",
+      "input": "0\n",
+      "expectedOutput": "EMPTY"
+    },
+    {
+      "name": "Remove duplicates from a doubly linked list with one distinct value",
+      "file": "06_Doubly_Linked_List/Q12_Remove_Duplicates_From_Sorted_DLL.cs",
+      "input": "4\n7 7 7 7\n",
+      "expectedOutput": "7"
+    },
+    {
+      "name": "Zero-capacity array stack rejects push and remains empty",
+      "file": "07_Stack_and_Queue/Q05_Implement_Stack_Using_Array.cs",
+      "input": "0\n3\nPUSH 1\nPOP\nPEEK\n",
+      "expectedOutput": "OVERFLOW\nEMPTY\nEMPTY"
+    },
+    {
+      "name": "Queue using two stacks handles empty operations",
+      "file": "07_Stack_and_Queue/Q07_Implement_Queue_Using_Two_Stacks.cs",
+      "input": "4\nDEQUEUE\nFRONT\nENQUEUE 5\nDISPLAY\n",
+      "expectedOutput": "EMPTY\nEMPTY\nENQUEUED\n5"
+    },
+    {
+      "name": "Min stack reports empty for pop, top and minimum",
+      "file": "07_Stack_and_Queue/Q08_Implement_Min_Stack.cs",
+      "input": "3\nPOP\nTOP\nGETMIN\n",
+      "expectedOutput": "EMPTY\nEMPTY\nEMPTY"
+    },
+    {
+      "name": "Stack using two queues handles empty operations",
+      "file": "07_Stack_and_Queue/Q11_Implement_Stack_Using_Two_Queues.cs",
+      "input": "3\nPOP\nTOP\nDISPLAY\n",
+      "expectedOutput": "EMPTY\nEMPTY\nEMPTY"
+    },
+    {
+      "name": "Assign cookies when there are no cookies",
+      "file": "08_Greedy/Q01_Assign_Cookies.cs",
+      "input": "2 0\n1 2\n",
+      "expectedOutput": "0"
+    },
+    {
+      "name": "Lemonade change fails when the first customer needs change",
+      "file": "08_Greedy/Q02_Lemonade_Change.cs",
+      "input": "1\n10\n",
+      "expectedOutput": "false"
+    },
+    {
+      "name": "Activity selection handles an empty activity set",
+      "file": "08_Greedy/Q04_Activity_Selection.cs",
+      "input": "0\n",
+      "expectedOutput": "0"
+    },
+    {
+      "name": "Job sequencing skips jobs with zero deadlines",
+      "file": "08_Greedy/Q06_Job_Sequencing_With_Deadlines.cs",
+      "input": "2\n0 100\n0 50\n",
+      "expectedOutput": "0 0"
+    },
+    {
+      "name": "Circular array with one kriya has no distinct neighbours",
+      "file": "09_2026_Batch_Latest_Questions/Q05_Circular_Array_Vanished_Kriyas.cs",
+      "input": "1 1\n",
+      "expectedOutput": "0"
+    },
+    {
+      "name": "Longest palindromic substring of a single character",
+      "file": "09_2026_Batch_Latest_Questions/Q01_Longest_Palindromic_Substring.cs",
+      "input": "a\n",
+      "expectedOutput": "a"
+    },
+    {
+      "name": "Perfect-square digit-sum construction for one-digit number",
+      "file": "09_2026_Batch_Latest_Questions/Q03_Perfect_Square_Digit_Sum_Number.cs",
+      "input": "1\n",
+      "expectedOutput": "1"
     }
   ]
 }
