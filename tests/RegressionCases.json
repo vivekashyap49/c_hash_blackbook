@@ -785,6 +785,66 @@
       "file": "06_Doubly_Linked_List/Q12_Remove_Duplicates_From_Sorted_DLL.cs",
       "input": "6\n1 1 2 2 2 3\n",
       "expectedOutput": "1 2 3"
+    },
+    {
+      "name": "Valid nested mixed brackets",
+      "file": "07_Stack_and_Queue/Q01_Valid_Parentheses.cs",
+      "input": "[{()}]\n",
+      "expectedOutput": "true"
+    },
+    {
+      "name": "Next greater element to the right",
+      "file": "07_Stack_and_Queue/Q02_Next_Greater_Element.cs",
+      "input": "4\n4 5 2 10\n",
+      "expectedOutput": "5 10 10 -1"
+    },
+    {
+      "name": "Asteroid collision destroys smaller opposing asteroid",
+      "file": "07_Stack_and_Queue/Q03_Asteroid_Collision.cs",
+      "input": "3\n5 10 -5\n",
+      "expectedOutput": "5 10"
+    },
+    {
+      "name": "Trapping rainwater with two-pointer approach",
+      "file": "07_Stack_and_Queue/Q04_Trapping_Rainwater.cs",
+      "input": "6\n4 2 0 3 2 5\n",
+      "expectedOutput": "9"
+    },
+    {
+      "name": "Array stack overflow, peek, pop and display",
+      "file": "07_Stack_and_Queue/Q05_Implement_Stack_Using_Array.cs",
+      "input": "2\n7\nPUSH 10\nPUSH 20\nPUSH 30\nPEEK\nPOP\nDISPLAY\nPOP\n",
+      "expectedOutput": "PUSHED\nPUSHED\nOVERFLOW\n20\n20\n10\n10"
+    },
+    {
+      "name": "Queue using two stacks preserves FIFO across transfers",
+      "file": "07_Stack_and_Queue/Q07_Implement_Queue_Using_Two_Stacks.cs",
+      "input": "8\nENQUEUE 1\nENQUEUE 2\nFRONT\nDEQUEUE\nENQUEUE 3\nDISPLAY\nDEQUEUE\nDEQUEUE\n",
+      "expectedOutput": "ENQUEUED\nENQUEUED\n1\n1\nENQUEUED\n2 3\n2\n3"
+    },
+    {
+      "name": "Min stack handles duplicate minimum values",
+      "file": "07_Stack_and_Queue/Q08_Implement_Min_Stack.cs",
+      "input": "10\nPUSH 3\nPUSH 2\nPUSH 2\nGETMIN\nPOP\nGETMIN\nPOP\nGETMIN\nTOP\nDISPLAY\n",
+      "expectedOutput": "PUSHED\nPUSHED\nPUSHED\n2\n2\n2\n2\n3\n3\n3"
+    },
+    {
+      "name": "Stock span handles repeated and decreasing prices",
+      "file": "07_Stack_and_Queue/Q09_Stock_Span_Problem.cs",
+      "input": "7\n100 80 60 70 60 75 85\n",
+      "expectedOutput": "1 1 1 2 1 4 6"
+    },
+    {
+      "name": "Next smaller element to the right",
+      "file": "07_Stack_and_Queue/Q10_Next_Smaller_Element.cs",
+      "input": "5\n4 8 5 2 25\n",
+      "expectedOutput": "2 5 2 -1 -1"
+    },
+    {
+      "name": "Stack using two queues follows LIFO order",
+      "file": "07_Stack_and_Queue/Q11_Implement_Stack_Using_Two_Queues.cs",
+      "input": "7\nPUSH 1\nPUSH 2\nTOP\nPOP\nDISPLAY\nPOP\nPOP\n",
+      "expectedOutput": "PUSHED\nPUSHED\n2\n2\n1\n1\nEMPTY"
     }
   ]
 }
