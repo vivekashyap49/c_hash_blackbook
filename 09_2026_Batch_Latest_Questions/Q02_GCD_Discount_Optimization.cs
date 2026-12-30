@@ -1,98 +1,51 @@
-// Q02 - GCD-Based Discount Optimization
-// Blackbook: 2026 Batch Latest Questions, Question 2.
-//
-// The discount equals the GCD of all item prices.
-// It is applied to exactly one item.
-//
-// Important observation:
-// New total = sum of all prices - GCD of all prices.
-// Therefore, every item is an equally good choice.
-// This program chooses the first item (1-based index) as one optimal answer.
-//
-// Input:
-// n
-// p1 p2 ... pn
-//
-// Output:
-// selectedItemIndex minimumTotalCost
-//
-// Example:
-// Input:
-// 3
-// 50 100 150
-// Output:
-// 1 250
-//
-// Any index from 1 to n is optimal; the program chooses index 1.
-
 using System;
 using System.Numerics;
 
-class Program
+// Input: n, n positive prices. Subtract their GCD once; any item is optimal.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
         string[] input = Console.In.ReadToEnd().Split(
-            new char[] { ' ', '\n', '\r', '\t' },
-            StringSplitOptions.RemoveEmptyEntries);
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
 
-        int index = 0;
-        int n;
-
-        if (input.Length == 0 ||
-            !int.TryParse(input[index++], out n) ||
-            n <= 0)
-        {
-            Console.WriteLine("INVALID INPUT");
-            return;
-        }
-
-        if (input.Length - index < n)
+        if (input.Length == 0 || !int.TryParse(input[0], out int n) ||
+            n <= 0 || input.Length - 1 < n)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
         long gcd = 0;
-        // The sum of several valid long prices may exceed long.MaxValue.
-        BigInteger total = BigInteger.Zero;
+        BigInteger total = 0;
 
-        for (int i = 0; i < n; i++)
+        for (int i = 1; i <= n; i++)
         {
-            long price;
-
-            if (!long.TryParse(input[index++], out price) || price <= 0)
+            if (!long.TryParse(input[i], out long price) || price <= 0)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
 
             total += price;
-            gcd = FindGCD(gcd, price);
+
+            // Euclidean algorithm.
+            long a = gcd;
+            long b = price;
+
+            while (b != 0)
+            {
+                long rem = a % b;
+                a = b;
+                b = rem;
+            }
+
+            gcd = a;
         }
 
-        // The GCD is not greater than any positive item price.
-        // So applying it to any one item never makes that price negative.
-        BigInteger minimumTotalCost = total - gcd;
-
-        // All items give the same minimum total. Choose the first item.
-        int selectedItemIndex = 1;
-
-        Console.WriteLine(selectedItemIndex + " " + minimumTotalCost);
-
-        // Time Complexity: O(n * log(maxPrice))
-        // Extra Space: O(n) for input tokens; BigInteger stores the exact total.
-    }
-
-    static long FindGCD(long a, long b)
-    {
-        while (b != 0)
-        {
-            long remainder = a % b;
-            a = b;
-            b = remainder;
-        }
-
-        return a;
+        // Every item is equally optimal; choose index 1.
+        Console.WriteLine("1 " + (total - gcd));
     }
 }
+
+// Time: O(n log(maxPrice)) GCD operations plus BigInteger addition; exact sum avoids overflow.

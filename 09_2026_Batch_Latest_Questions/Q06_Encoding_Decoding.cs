@@ -1,32 +1,12 @@
-// Q06 - Encoding and Decoding
-// Blackbook: 2026 Batch Latest Questions, Question 6.
-//
-// Encoding rule shown by the Blackbook example:
-// Every letter except the last is encoded by putting digit '2'
-// before its alphabetical position.
-// The last letter is encoded using its alphabetical position only.
-//
-// Example:
-// hello -> 28 25 212 212 15
-//
-// Decoding removes the first '2' from every token except the last.
-//
-// Input mode is detected automatically:
-// - A single alphabetic word: encode it.
-// - Space-separated numeric tokens: decode them.
-//
-// Decoding returns lowercase letters because the numeric format
-// does not preserve the original letter case.
-
 using System;
-using System.Collections.Generic;
-using System.Text;
 
-class Program
+// Encode a single English word or decode whitespace-separated numeric tokens.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string input = Console.In.ReadToEnd().Trim();
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
 
         if (input.Length == 0)
         {
@@ -34,111 +14,72 @@ class Program
             return;
         }
 
-        string[] tokens = input.Split(
-            new char[] { ' ', '\n', '\r', '\t' },
-            StringSplitOptions.RemoveEmptyEntries);
+        bool letters = input.Length == 1;
 
-        bool allLetters = tokens.Length == 1;
-        bool allNumbers = true;
-
-        for (int i = 0; i < input.Length; i++)
+        foreach (char ch in input[0])
         {
-            if (!char.IsWhiteSpace(input[i]) &&
-                !IsEnglishLetter(input[i]))
-            {
-                allLetters = false;
-            }
-
-            if (!char.IsWhiteSpace(input[i]) &&
-                (input[i] < '0' || input[i] > '9'))
-            {
-                allNumbers = false;
-            }
+            if (!((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')))
+                letters = false;
         }
 
-        if (allLetters)
+        if (letters)
         {
-            Encode(tokens[0]);
-        }
-        else if (allNumbers)
-        {
-            Decode(tokens);
+            string word = input[0].ToLowerInvariant();
+            string[] answer = new string[word.Length];
+
+            for (int i = 0; i < word.Length; i++)
+            {
+                int pos = word[i] - 'a' + 1;
+
+                // Prefix digit 2, except for the last letter.
+                if (i == word.Length - 1)
+                    answer[i] = pos.ToString();
+                else
+                    answer[i] = "2" + pos;
+            }
+
+            Console.WriteLine(string.Join(" ", answer));
         }
         else
         {
-            Console.WriteLine("INVALID INPUT");
-        }
-    }
+            char[] answer = new char[input.Length];
 
-    static void Encode(string word)
-    {
-        List<string> encodedValues = new List<string>();
-
-        for (int i = 0; i < word.Length; i++)
-        {
-            char letter = char.ToLowerInvariant(word[i]);
-            int position = letter - 'a' + 1;
-
-            if (i == word.Length - 1)
+            for (int i = 0; i < input.Length; i++)
             {
-                // The last letter is not prefixed with digit 2.
-                encodedValues.Add(position.ToString());
-            }
-            else
-            {
-                // Prefix the alphabetical position with the character '2'.
-                encodedValues.Add("2" + position);
-            }
-        }
+                string token = input[i];
 
-        Console.WriteLine(string.Join(" ", encodedValues));
-    }
+                foreach (char ch in token)
+                {
+                    if (ch < '0' || ch > '9')
+                    {
+                        Console.WriteLine("INVALID INPUT");
+                        return;
+                    }
+                }
 
-    static void Decode(string[] encodedValues)
-    {
-        StringBuilder decodedWord = new StringBuilder();
+                if (i != input.Length - 1)
+                {
+                    if (token.Length < 2 || token[0] != '2')
+                    {
+                        Console.WriteLine("INVALID INPUT");
+                        return;
+                    }
 
-        for (int i = 0; i < encodedValues.Length; i++)
-        {
-            string token = encodedValues[i];
-            string positionText;
+                    token = token.Substring(1);
+                }
 
-            if (i == encodedValues.Length - 1)
-            {
-                // The last token is the alphabetical position itself.
-                positionText = token;
-            }
-            else
-            {
-                // Every earlier token must start with the prefix '2'.
-                if (token.Length < 2 || token[0] != '2')
+                if (!int.TryParse(token, out int pos) || pos < 1 || pos > 26)
                 {
                     Console.WriteLine("INVALID INPUT");
                     return;
                 }
 
-                positionText = token.Substring(1);
+                answer[i] = (char)('a' + pos - 1);
             }
 
-            int position;
-
-            if (!int.TryParse(positionText, out position) ||
-                position < 1 || position > 26)
-            {
-                Console.WriteLine("INVALID INPUT");
-                return;
-            }
-
-            char letter = (char)('a' + position - 1);
-            decodedWord.Append(letter);
+            Console.WriteLine(new string(answer));
         }
-
-        Console.WriteLine(decodedWord.ToString());
-    }
-
-    static bool IsEnglishLetter(char ch)
-    {
-        return (ch >= 'A' && ch <= 'Z') ||
-               (ch >= 'a' && ch <= 'z');
     }
 }
+
+// Time: O(n) in input characters; space: O(n).

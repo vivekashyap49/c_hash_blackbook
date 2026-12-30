@@ -1,76 +1,40 @@
-// Q01 - Longest Palindromic Substring
-// Blackbook: 2026 Batch Latest Questions, Question 1.
-//
-// Input: A single string.
-// Output: The longest substring that reads the same forward and backward.
-//
-// Example:
-// Input:
-// babad
-// Output:
-// bab
-//
-// "aba" is also a valid longest answer for this example.
-
 using System;
 
-class Program
+// Input: one string. Print the first longest palindromic substring.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string text = Console.ReadLine();
+        string s = Console.ReadLine() ?? "";
+        int start = 0;
+        int max = 0;
 
-        if (text == null)
-            text = "";
-
-        if (text.Length == 0)
+        // Try odd and even palindromes around each center.
+        for (int i = 0; i < s.Length; i++)
         {
-            Console.WriteLine("");
-            return;
+            for (int type = 0; type <= 1; type++)
+            {
+                int left = i;
+                int right = i + type;
+
+                while (left >= 0 && right < s.Length && s[left] == s[right])
+                {
+                    int length = right - left + 1;
+
+                    if (length > max)
+                    {
+                        start = left;
+                        max = length;
+                    }
+
+                    left--;
+                    right++;
+                }
+            }
         }
 
-        int bestStart = 0;
-        int bestLength = 0;
-
-        // A palindrome can have one middle character (odd length)
-        // or a gap between two middle characters (even length).
-        for (int center = 0; center < text.Length; center++)
-        {
-            ExpandAroundCenter(text, center, center,
-                ref bestStart, ref bestLength);
-
-            ExpandAroundCenter(text, center, center + 1,
-                ref bestStart, ref bestLength);
-        }
-
-        Console.WriteLine(text.Substring(bestStart, bestLength));
-
-        // Time Complexity: O(n * n), because each center can expand O(n) times.
-        // Extra Space: O(1), excluding the returned substring.
-    }
-
-    static void ExpandAroundCenter(
-        string text,
-        int left,
-        int right,
-        ref int bestStart,
-        ref int bestLength)
-    {
-        while (left >= 0 &&
-               right < text.Length &&
-               text[left] == text[right])
-        {
-            left--;
-            right++;
-        }
-
-        // The last matching range is from left + 1 to right - 1.
-        int currentLength = right - left - 1;
-
-        if (currentLength > bestLength)
-        {
-            bestLength = currentLength;
-            bestStart = left + 1;
-        }
+        Console.WriteLine(s.Substring(start, max));
     }
 }
+
+// Time: O(n^2); extra algorithm space: O(1), excluding output.

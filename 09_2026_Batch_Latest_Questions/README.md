@@ -6,7 +6,7 @@ This folder contains all seven questions listed in the 2026 Batch Latest Questio
 
 ## Coding style
 
-- Every `.cs` file has its own `Main()`.
+- Every `.cs` file uses `class Solution` and `static void Main(string[] args)`.
 - Read input from standard input; no sample values are hardcoded.
 - Print only the requested result (except where the Blackbook example specifies labels).
 - Comments explain the approach and complexity.
@@ -210,4 +210,8 @@ Do not compile all seven source files together because each file intentionally c
 - [x] Input and output formats documented with the Blackbook examples.
 - [x] Ambiguous problem statements and edge-case assumptions documented.
 - [x] Static source checks: Main method, balanced braces, standard-input usage, and no unfinished placeholders.
-- [ ] Actual C# compilation and execution: pending. Static checks are not a substitute for running the programs with a C# compiler.
+- [x] Original versions passed the regression suite; fresh verification of the simplified versions is pending.
+
+## Simplified exam-style revision
+
+All seven programs now keep input, logic and output inside Main. Removed unnecessary helpers, preserved the sample-based interpretations and output formats, and retained BigInteger for the GCD-discount total. The numeric token inputs and Q06 use Console.In.ReadToEnd(); finish interactive input with Ctrl+Z then Enter on Windows or Ctrl+D on Unix. Q01, Q03 and Q07 use ordinary line input. The regression suite is unchanged; fresh CI verification is pending.

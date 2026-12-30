@@ -35,11 +35,11 @@ Requested structure: `using System;`, `class Solution`, `static void Main(string
 - [x] 04_Story_Based_PYQs — 28/28 rewritten; CI passed
 - [x] 05_Singly_Linked_List — 20/20 rewritten; CI passed
 - [x] 06_Doubly_Linked_List — 12/12 rewritten; CI passed
-- [x] 07_Stack_and_Queue — 11/11 rewritten; CI pending
-- [x] 08_Greedy — 6/6 rewritten; CI pending
-- [ ] 09_2026_Batch_Latest_Questions — 7 programs
+- [x] 07_Stack_and_Queue — 11/11 rewritten; CI passed
+- [x] 08_Greedy — 6/6 rewritten; CI passed
+- [x] 09_2026_Batch_Latest_Questions — 7/7 rewritten; CI pending
 
-Run #24 below is the verified baseline **before** the simplification pass. Re-run the unchanged regression suite after each rewrite.
+All 148 programs have now been rewritten. [Run #37](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52715350912) passed after simplifying the first eight folders. Fresh CI verification of the complete rewrite is pending. Run #24 below is the verified baseline before simplification.
 
 ## Coding conventions
 - Input is read from standard input using Console.ReadLine() or Console.In.ReadToEnd(), depending on the program.
