@@ -30,7 +30,7 @@ Do not compile every question file together because each file intentionally has 
 Requested structure: `using System;`, `class Solution`, `static void Main(string[] args)`. Keep logic in Main for straightforward problems, use helpers/classes only when justified, assume well-formed exam input, retain essential numeric/domain safeguards and existing output formats.
 
 - [x] 01_Maths — 16/16 rewritten; CI pending
-- [ ] 02_Arrays — 36 programs
+- [x] 02_Arrays — 36/36 rewritten; CI pending
 - [ ] 03_Strings — 12 programs
 - [ ] 04_Story_Based_PYQs — 28 programs
 - [ ] 05_Singly_Linked_List — 20 programs

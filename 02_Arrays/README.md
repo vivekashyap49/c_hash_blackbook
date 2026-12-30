@@ -5,12 +5,12 @@ Source: `DSA BLACKBOOK.pdf`, pages 10–28, questions 17–52 (36 questions).
 ## Coding style
 
 - Every question is a separate, complete C# console program.
-- Each file has its own `Main()`; compile/run one question file at a time.
+- Each file uses `class Solution` and `static void Main(string[] args)`; compile/run one question file at a time.
 - Input is read from standard input. Numbers may be separated by spaces or new lines.
 - No sample values are hardcoded and no extra prompts are printed.
 - The code uses beginner-friendly loops, conditions, arrays, dictionaries and lists.
 - Comments explain the main steps and time/space complexity.
-- `long` is used for sums and products where it helps reduce integer overflow.
+- `long` and `BigInteger` are retained where needed to avoid overflow.
 
 ## Completed questions
 
@@ -101,3 +101,7 @@ Do not compile all 36 files together because each file intentionally contains it
 - Q33 includes a value as many times as it occurs in both arrays.
 - Q35 follows the stated condition: equal numbers of positive and negative values, starting with a positive value. Zero is not part of the stated input.
 - Q48 reads the actual `m` values of the first array; the extra `n` positions are created by the program.
+
+## Simplified exam-style revision
+
+All 36 programs now keep their input parsing, algorithm and output inside Main. Redundant ReadInt, ReadArray and PrintArray methods have been removed. The existing algorithms, input token order, output formats and numeric safeguards are preserved. Input uses Console.In.ReadToEnd().Split(...) so spaces and new lines both work; online judges supply EOF automatically. For interactive input, finish with Ctrl+Z then Enter on Windows or Ctrl+D on Unix. Programs assume well-formed numeric input. Algorithmic auxiliary-space comments exclude input parsing and output storage unless otherwise stated; the token array itself uses memory proportional to input size. The existing regression suite is unchanged. CI verification of this rewrite is pending.
