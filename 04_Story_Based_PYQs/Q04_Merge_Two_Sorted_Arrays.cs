@@ -10,33 +10,18 @@
 
 using System;
 
-class Program
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null)
-                return "";
+        string[] tokens = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int index = 0;
 
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-
-        return tokens[tokenIndex++];
-    }
-
-    static void Main()
-    {
         int m, n;
 
-        if (!int.TryParse(ReadToken(), out m) ||
-            !int.TryParse(ReadToken(), out n) || m < 0 || n < 0)
+        if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out m) ||
+            !int.TryParse((index < tokens.Length ? tokens[index++] : ""), out n) || m < 0 || n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
@@ -47,7 +32,7 @@ class Program
 
         for (int i = 0; i < m; i++)
         {
-            if (!int.TryParse(ReadToken(), out first[i]))
+            if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out first[i]))
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
@@ -62,7 +47,7 @@ class Program
 
         for (int i = 0; i < n; i++)
         {
-            if (!int.TryParse(ReadToken(), out second[i]))
+            if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out second[i]))
             {
                 Console.WriteLine("INVALID INPUT");
                 return;

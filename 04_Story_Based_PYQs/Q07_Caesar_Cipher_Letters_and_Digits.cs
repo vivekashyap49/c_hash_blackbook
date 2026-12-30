@@ -10,19 +10,14 @@
 
 using System;
 
-class Program
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string plainText = Console.ReadLine();
+        string plainText = Console.ReadLine() ?? "";
         string keyLine = Console.ReadLine();
 
-        if (plainText == null)
-            plainText = "";
-
-        long key;
-
-        if (!long.TryParse(keyLine, out key) || key < 0)
+        if (!long.TryParse(keyLine, out long key) || key < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;

@@ -5,24 +5,20 @@
 
 using System;
 
-class Program
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string input = Console.ReadLine();
+        string input = Console.ReadLine() ?? "";
 
-        if (input == null)
-            input = "";
-
-        int starCount = 0;
-        int hashCount = 0;
+        int count = 0;
 
         for (int i = 0; i < input.Length; i++)
         {
             if (input[i] == '*')
-                starCount++;
+                count++;
             else if (input[i] == '#')
-                hashCount++;
+                count--;
             else
             {
                 Console.WriteLine("INVALID INPUT");
@@ -30,7 +26,7 @@ class Program
             }
         }
 
-        Console.WriteLine(starCount - hashCount);
+        Console.WriteLine(count);
 
         // Time Complexity: O(n)
         // Extra Space: O(1)

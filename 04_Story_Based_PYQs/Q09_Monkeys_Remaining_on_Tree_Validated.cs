@@ -10,36 +10,21 @@
 
 using System;
 
-class Program
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null)
-                return "";
+        string[] tokens = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int index = 0;
 
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-
-        return tokens[tokenIndex++];
-    }
-
-    static void Main()
-    {
         long monkeys, bananasPerMonkey, peanutsPerMonkey, bananas, peanuts;
 
-        if (!long.TryParse(ReadToken(), out monkeys) ||
-            !long.TryParse(ReadToken(), out bananasPerMonkey) ||
-            !long.TryParse(ReadToken(), out peanutsPerMonkey) ||
-            !long.TryParse(ReadToken(), out bananas) ||
-            !long.TryParse(ReadToken(), out peanuts) ||
+        if (!long.TryParse((index < tokens.Length ? tokens[index++] : ""), out monkeys) ||
+            !long.TryParse((index < tokens.Length ? tokens[index++] : ""), out bananasPerMonkey) ||
+            !long.TryParse((index < tokens.Length ? tokens[index++] : ""), out peanutsPerMonkey) ||
+            !long.TryParse((index < tokens.Length ? tokens[index++] : ""), out bananas) ||
+            !long.TryParse((index < tokens.Length ? tokens[index++] : ""), out peanuts) ||
             monkeys <= 0 || bananasPerMonkey <= 0 || peanutsPerMonkey <= 0 ||
             bananas < 0 || peanuts < 0)
         {
@@ -63,7 +48,6 @@ class Program
 
         Console.WriteLine("Number of Monkeys left on the Tree:" + monkeysRemaining);
 
-        // Time Complexity: O(1)
-        // Extra Space: O(1), excluding the small input-token buffer.
+        // O(1) arithmetic and auxiliary space.
     }
 }

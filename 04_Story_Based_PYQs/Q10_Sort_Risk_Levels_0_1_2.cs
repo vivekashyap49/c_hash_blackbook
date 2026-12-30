@@ -6,31 +6,15 @@
 
 using System;
 
-class Program
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null)
-                return "";
+        string[] tokens = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int index = 0;
 
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-
-        return tokens[tokenIndex++];
-    }
-
-    static void Main()
-    {
-        int n;
-        if (!int.TryParse(ReadToken(), out n) || n < 0)
+        if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out int n) || n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
@@ -40,7 +24,7 @@ class Program
 
         for (int i = 0; i < n; i++)
         {
-            if (!int.TryParse(ReadToken(), out arr[i]) ||
+            if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out arr[i]) ||
                 arr[i] < 0 || arr[i] > 2)
             {
                 Console.WriteLine("INVALID INPUT");
@@ -56,7 +40,9 @@ class Program
         {
             if (arr[middle] == 0)
             {
-                Swap(arr, low, middle);
+                int temp = arr[low];
+                arr[low] = arr[middle];
+                arr[middle] = temp;
                 low++;
                 middle++;
             }
@@ -66,7 +52,9 @@ class Program
             }
             else
             {
-                Swap(arr, middle, high);
+                int temp = arr[middle];
+                arr[middle] = arr[high];
+                arr[high] = temp;
                 high--;
             }
         }
@@ -77,10 +65,4 @@ class Program
         // Extra Space: O(1)
     }
 
-    static void Swap(int[] arr, int first, int second)
-    {
-        int temporary = arr[first];
-        arr[first] = arr[second];
-        arr[second] = temporary;
-    }
 }

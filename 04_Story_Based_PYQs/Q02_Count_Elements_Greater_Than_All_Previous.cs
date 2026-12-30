@@ -5,31 +5,15 @@
 
 using System;
 
-class Program
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null)
-                return "";
+        string[] tokens = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int index = 0;
 
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-
-        return tokens[tokenIndex++];
-    }
-
-    static void Main()
-    {
-        int n;
-        if (!int.TryParse(ReadToken(), out n) || n <= 0)
+        if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out int n) || n <= 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
@@ -40,8 +24,7 @@ class Program
 
         for (int i = 0; i < n; i++)
         {
-            int value;
-            if (!int.TryParse(ReadToken(), out value))
+            if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out int value))
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
@@ -57,6 +40,6 @@ class Program
         Console.WriteLine(count);
 
         // Time Complexity: O(n)
-        // Extra Space: O(1), excluding the small input-token buffer.
+        // Extra Space: O(1) algorithm space, excluding input tokens.
     }
 }
