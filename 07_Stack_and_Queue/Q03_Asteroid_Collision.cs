@@ -1,82 +1,57 @@
-// Q03 - Asteroid Collision
-// Input: n, followed by n non-zero integers.
-// Positive moves right; negative moves left.
-// Output: Asteroids remaining after all collisions, in their original order.
-
 using System;
 using System.Collections.Generic;
 
-class Program
+// Input: n, n nonzero integers. Print surviving asteroids in order.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string[] tokens = Console.In.ReadToEnd().Split(
-            new char[] { ' ', '\n', '\r', '\t' },
-            StringSplitOptions.RemoveEmptyEntries);
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
 
-        int index = 0;
-        int n;
-
-        if (tokens.Length == 0 || !int.TryParse(tokens[index++], out n) || n < 0)
+        if (input.Length == 0 || !int.TryParse(input[0], out int n) ||
+            n < 0 || input.Length - 1 < n)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        if (tokens.Length - index < n)
-        {
-            Console.WriteLine("INVALID INPUT");
-            return;
-        }
-
-        List<int> survivors = new List<int>();
+        List<int> list = new List<int>();
 
         for (int i = 0; i < n; i++)
         {
-            int asteroid;
-            if (!int.TryParse(tokens[index++], out asteroid) || asteroid == 0)
+            if (!int.TryParse(input[i + 1], out int x) || x == 0)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
 
-            bool destroyed = false;
+            bool alive = true;
 
-            // A collision is possible only when the previous asteroid moves
-            // right (positive) and the current asteroid moves left (negative).
-            while (!destroyed &&
-                   asteroid < 0 &&
-                   survivors.Count > 0 &&
-                   survivors[survivors.Count - 1] > 0)
+            // Only right-moving and left-moving asteroids can collide.
+            while (alive && x < 0 && list.Count > 0 &&
+                   list[list.Count - 1] > 0)
             {
-                int previous = survivors[survivors.Count - 1];
-                long currentSize = -(long)asteroid;
+                int top = list[list.Count - 1];
+                long size = -(long)x;
 
-                if (previous < currentSize)
+                if (top < size)
+                    list.RemoveAt(list.Count - 1);
+                else if (top == size)
                 {
-                    // The previous asteroid is smaller, so it is destroyed.
-                    survivors.RemoveAt(survivors.Count - 1);
-                }
-                else if (previous == currentSize)
-                {
-                    // Both asteroids have the same size; both are destroyed.
-                    survivors.RemoveAt(survivors.Count - 1);
-                    destroyed = true;
+                    list.RemoveAt(list.Count - 1);
+                    alive = false;
                 }
                 else
-                {
-                    // The previous asteroid is larger; current asteroid dies.
-                    destroyed = true;
-                }
+                    alive = false;
             }
 
-            if (!destroyed)
-                survivors.Add(asteroid);
+            if (alive)
+                list.Add(x);
         }
 
-        Console.WriteLine(string.Join(" ", survivors));
-
-        // Time Complexity: O(n). Each asteroid is added and removed at most once.
-        // Extra Space: O(n) for the survivor stack.
+        Console.WriteLine(string.Join(" ", list));
     }
 }
+
+// Time: O(n); space: O(n).

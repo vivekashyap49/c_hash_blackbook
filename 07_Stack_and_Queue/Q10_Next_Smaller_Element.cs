@@ -1,66 +1,47 @@
-// Q10 - Next Smaller Element to the Right
-// Input: n, followed by n integers.
-// Output: For each element, its first strictly smaller element on the right.
-// If no smaller element exists, print -1.
-
 using System;
 using System.Collections.Generic;
 
-class Program
+// Input: n, n integers. Find the next strictly smaller value on the right.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string[] tokens = Console.In.ReadToEnd().Split(
-            new char[] { ' ', '\n', '\r', '\t' },
-            StringSplitOptions.RemoveEmptyEntries);
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
 
-        int index = 0;
-        int n;
-
-        if (tokens.Length == 0 || !int.TryParse(tokens[index++], out n) || n < 0)
+        if (input.Length == 0 || !int.TryParse(input[0], out int n) ||
+            n < 0 || input.Length - 1 < n)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        if (tokens.Length - index < n)
-        {
-            Console.WriteLine("INVALID INPUT");
-            return;
-        }
+        int[] arr = new int[n];
 
-        int[] numbers = new int[n];
         for (int i = 0; i < n; i++)
         {
-            if (!int.TryParse(tokens[index++], out numbers[i]))
+            if (!int.TryParse(input[i + 1], out arr[i]))
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
         }
 
-        int[] answer = new int[n];
-        for (int i = 0; i < n; i++)
-            answer[i] = -1;
+        int[] ans = new int[n];
+        Stack<int> stack = new Stack<int>();
 
-        Stack<int> indices = new Stack<int>();
-
-        for (int i = 0; i < n; i++)
+        // Scan from right to left, keeping useful candidates.
+        for (int i = n - 1; i >= 0; i--)
         {
-            // Current number is the next smaller number for all larger
-            // unresolved elements on top of the stack.
-            while (indices.Count > 0 && numbers[indices.Peek()] > numbers[i])
-            {
-                int previousIndex = indices.Pop();
-                answer[previousIndex] = numbers[i];
-            }
+            while (stack.Count > 0 && stack.Peek() >= arr[i])
+                stack.Pop();
 
-            indices.Push(i);
+            ans[i] = stack.Count == 0 ? -1 : stack.Peek();
+            stack.Push(arr[i]);
         }
 
-        Console.WriteLine(string.Join(" ", answer));
-
-        // Time Complexity: O(n)
-        // Extra Space: O(n)
+        Console.WriteLine(string.Join(" ", ans));
     }
 }
+
+// Time: O(n); space: O(n).

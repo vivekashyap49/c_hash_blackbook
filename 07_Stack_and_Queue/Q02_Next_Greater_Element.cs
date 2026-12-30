@@ -1,72 +1,47 @@
-// Q02 - Next Greater Element to the Right
-// Input: n, followed by n integers.
-// Output: For each element, its first strictly greater element on the right.
-// If no greater element exists, print -1.
-//
-// Example:
-// Input:
-// 4
-// 4 5 2 10
-// Output:
-// 5 10 10 -1
-
 using System;
 using System.Collections.Generic;
 
-class Program
+// Input: n, n integers. Find the next strictly greater value on the right.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string[] tokens = Console.In.ReadToEnd().Split(
-            new char[] { ' ', '\n', '\r', '\t' },
-            StringSplitOptions.RemoveEmptyEntries);
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
 
-        int index = 0;
-        int n;
-
-        if (tokens.Length == 0 || !int.TryParse(tokens[index++], out n) || n < 0)
+        if (input.Length == 0 || !int.TryParse(input[0], out int n) ||
+            n < 0 || input.Length - 1 < n)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        if (tokens.Length - index < n)
-        {
-            Console.WriteLine("INVALID INPUT");
-            return;
-        }
+        int[] arr = new int[n];
 
-        int[] numbers = new int[n];
         for (int i = 0; i < n; i++)
         {
-            if (!int.TryParse(tokens[index++], out numbers[i]))
+            if (!int.TryParse(input[i + 1], out arr[i]))
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
         }
 
-        int[] answer = new int[n];
-        for (int i = 0; i < n; i++)
-            answer[i] = -1;
+        int[] ans = new int[n];
+        Stack<int> stack = new Stack<int>();
 
-        Stack<int> indices = new Stack<int>();
-
-        for (int i = 0; i < n; i++)
+        // Scan from right to left, keeping useful candidates.
+        for (int i = n - 1; i >= 0; i--)
         {
-            // Resolve all earlier elements smaller than the current element.
-            while (indices.Count > 0 && numbers[indices.Peek()] < numbers[i])
-            {
-                int previousIndex = indices.Pop();
-                answer[previousIndex] = numbers[i];
-            }
+            while (stack.Count > 0 && stack.Peek() <= arr[i])
+                stack.Pop();
 
-            indices.Push(i);
+            ans[i] = stack.Count == 0 ? -1 : stack.Peek();
+            stack.Push(arr[i]);
         }
 
-        Console.WriteLine(string.Join(" ", answer));
-
-        // Time Complexity: O(n). Each index is pushed and popped at most once.
-        // Extra Space: O(n) for the answer and stack.
+        Console.WriteLine(string.Join(" ", ans));
     }
 }
+
+// Time: O(n); space: O(n).

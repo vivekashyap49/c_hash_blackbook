@@ -1,80 +1,19 @@
-// Q11 - Implement a Stack Using Two Queues
-// Input:
-// q
-// Then q commands, one command per line:
-// PUSH x
-// POP
-// TOP
-// DISPLAY
-//
-// This version makes PUSH O(n), while POP and TOP are O(1).
-
 using System;
 using System.Collections.Generic;
 
-class StackUsingQueues
+// Input: q, then PUSH x / POP / TOP / DISPLAY.
+class Solution
 {
-    private Queue<int> mainQueue = new Queue<int>();
-    private Queue<int> helperQueue = new Queue<int>();
-
-    public void Push(int value)
+    static void Main(string[] args)
     {
-        // Put the new value first in helperQueue.
-        helperQueue.Enqueue(value);
-
-        // Move older values behind it.
-        while (mainQueue.Count > 0)
-            helperQueue.Enqueue(mainQueue.Dequeue());
-
-        // Swap the queue references.
-        Queue<int> temporary = mainQueue;
-        mainQueue = helperQueue;
-        helperQueue = temporary;
-    }
-
-    public bool Pop(out int value)
-    {
-        value = 0;
-
-        if (mainQueue.Count == 0)
-            return false;
-
-        value = mainQueue.Dequeue();
-        return true;
-    }
-
-    public bool Top(out int value)
-    {
-        value = 0;
-
-        if (mainQueue.Count == 0)
-            return false;
-
-        value = mainQueue.Peek();
-        return true;
-    }
-
-    public string Display()
-    {
-        if (mainQueue.Count == 0)
-            return "EMPTY";
-
-        return string.Join(" ", mainQueue);
-    }
-}
-
-class Program
-{
-    static void Main()
-    {
-        int q;
-        if (!int.TryParse(Console.ReadLine(), out q) || q < 0)
+        if (!int.TryParse(Console.ReadLine(), out int q) || q < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        StackUsingQueues stack = new StackUsingQueues();
+        Queue<int> first = new Queue<int>();
+        Queue<int> second = new Queue<int>();
 
         for (int i = 0; i < q; i++)
         {
@@ -86,9 +25,7 @@ class Program
                 return;
             }
 
-            string[] parts = line.Split(
-                new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
+            string[] parts = line.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
 
             if (parts.Length == 0)
             {
@@ -96,41 +33,48 @@ class Program
                 continue;
             }
 
-            string command = parts[0].ToUpperInvariant();
+            string cmd = parts[0].ToUpperInvariant();
 
-            if (command == "PUSH" && parts.Length == 2)
+            if (cmd == "PUSH" && parts.Length == 2)
             {
-                int value;
-                if (!int.TryParse(parts[1], out value))
+                if (!int.TryParse(parts[1], out int x))
                     Console.WriteLine("INVALID INPUT");
                 else
                 {
-                    stack.Push(value);
+                    // Put the newest value ahead of all older values.
+                    second.Enqueue(x);
+
+                    while (first.Count > 0)
+                        second.Enqueue(first.Dequeue());
+
+                    Queue<int> temp = first;
+                    first = second;
+                    second = temp;
                     Console.WriteLine("PUSHED");
                 }
             }
-            else if (command == "POP" && parts.Length == 1)
+            else if (cmd == "POP" && parts.Length == 1)
             {
-                int value;
-                Console.WriteLine(stack.Pop(out value) ? value.ToString() : "EMPTY");
+                if (first.Count == 0)
+                    Console.WriteLine("EMPTY");
+                else
+                    Console.WriteLine(first.Dequeue());
             }
-            else if (command == "TOP" && parts.Length == 1)
+            else if (cmd == "TOP" && parts.Length == 1)
             {
-                int value;
-                Console.WriteLine(stack.Top(out value) ? value.ToString() : "EMPTY");
+                if (first.Count == 0)
+                    Console.WriteLine("EMPTY");
+                else
+                    Console.WriteLine(first.Peek());
             }
-            else if (command == "DISPLAY" && parts.Length == 1)
+            else if (cmd == "DISPLAY" && parts.Length == 1)
             {
-                Console.WriteLine(stack.Display());
+                Console.WriteLine(first.Count == 0 ? "EMPTY" : string.Join(" ", first));
             }
             else
-            {
                 Console.WriteLine("INVALID COMMAND");
-            }
         }
-
-        // PUSH: O(n)
-        // POP and TOP: O(1)
-        // Extra Space: O(n)
     }
 }
+
+// Push: O(n); Pop/Top: O(1); Display: O(n); space: O(n).

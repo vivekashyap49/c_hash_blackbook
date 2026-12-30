@@ -1,57 +1,40 @@
-// Q01 - Valid Parentheses
-// Input: One line containing brackets: (), {}, and [].
-// Output: true if every bracket is correctly matched; otherwise false.
-// An empty string is considered valid.
-
 using System;
 using System.Collections.Generic;
 
-class Program
+// Input: bracket string. Output true or false.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string input = Console.ReadLine() ?? "";
+        string s = Console.ReadLine() ?? "";
         Stack<char> stack = new Stack<char>();
-        bool isValid = true;
 
-        foreach (char ch in input)
+        foreach (char ch in s)
         {
-            if (ch == '(' || ch == '{' || ch == '[')
-            {
+            if (ch == '(' || ch == '[' || ch == '{')
                 stack.Push(ch);
-            }
-            else if (ch == ')' || ch == '}' || ch == ']')
+            else
             {
                 if (stack.Count == 0)
                 {
-                    isValid = false;
-                    break;
+                    Console.WriteLine("false");
+                    return;
                 }
 
-                char opening = stack.Pop();
+                char open = stack.Pop();
 
-                if ((ch == ')' && opening != '(') ||
-                    (ch == '}' && opening != '{') ||
-                    (ch == ']' && opening != '['))
+                if (!((open == '(' && ch == ')') ||
+                      (open == '[' && ch == ']') ||
+                      (open == '{' && ch == '}')))
                 {
-                    isValid = false;
-                    break;
+                    Console.WriteLine("false");
+                    return;
                 }
-            }
-            else
-            {
-                // The standard problem contains only bracket characters.
-                isValid = false;
-                break;
             }
         }
 
-        if (stack.Count != 0)
-            isValid = false;
-
-        Console.WriteLine(isValid ? "true" : "false");
-
-        // Time Complexity: O(n)
-        // Extra Space: O(n) in the worst case for the stack.
+        Console.WriteLine(stack.Count == 0 ? "true" : "false");
     }
 }
+
+// Time: O(n); space: O(n).

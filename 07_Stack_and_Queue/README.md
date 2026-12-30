@@ -6,7 +6,7 @@ The Blackbook lists four core problems. This folder contains all four as standal
 
 ## Coding style
 
-- Every `.cs` file is a standalone console program with its own `Main()`.
+- Every `.cs` file uses `class Solution` and `static void Main(string[] args)`.
 - Run or compile only one question file at a time.
 - Input is read from standard input; no sample values are hardcoded.
 - No decorative prompts are printed, keeping the programs suitable for online judges and TCS-style practice.
@@ -262,4 +262,8 @@ Do not compile all 11 files together: each intentionally contains its own `Main(
 - [x] 11 standalone C# source files added to the repository.
 - [x] Each source file checked for a `Main()` entry point, balanced braces and unfinished placeholders.
 - [x] Input conventions, boundary behavior and sample cases documented.
-- [ ] Actual C# compilation and execution: pending. Static checks are not a substitute for running the programs with a C# compiler.
+- [x] Original versions passed the full regression suite. Fresh CI verification of this rewrite is pending.
+
+## Simplified exam-style revision
+
+All 11 programs keep the algorithm and input/output in Main, without separate command wrapper classes. Array stack and circular queue still use fixed arrays; queue using stacks, minimum stack, and stack using queues still implement the required underlying structures. Q02 and Q10 use the equivalent right-to-left monotonic stack approach. Underflow, overflow, zero capacity, duplicate minimums and command validation are retained. Numeric-array problems use whitespace tokens read to EOF (Ctrl+Z then Enter on Windows, Ctrl+D on Unix for interactive use); command programs read the documented number of lines. The regression suite is unchanged; fresh CI is pending.

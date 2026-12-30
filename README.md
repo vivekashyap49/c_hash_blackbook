@@ -32,10 +32,10 @@ Requested structure: `using System;`, `class Solution`, `static void Main(string
 - [x] 01_Maths — 16/16 rewritten; CI passed
 - [x] 02_Arrays — 36/36 rewritten; CI passed
 - [x] 03_Strings — 12/12 rewritten; CI passed
-- [x] 04_Story_Based_PYQs — 28/28 rewritten; CI pending
-- [x] 05_Singly_Linked_List — 20/20 rewritten; CI pending
+- [x] 04_Story_Based_PYQs — 28/28 rewritten; CI passed
+- [x] 05_Singly_Linked_List — 20/20 rewritten; CI passed
 - [x] 06_Doubly_Linked_List — 12/12 rewritten; CI pending
-- [ ] 07_Stack_and_Queue — 11 programs
+- [x] 07_Stack_and_Queue — 11/11 rewritten; CI pending
 - [ ] 08_Greedy — 6 programs
 - [ ] 09_2026_Batch_Latest_Questions — 7 programs
 

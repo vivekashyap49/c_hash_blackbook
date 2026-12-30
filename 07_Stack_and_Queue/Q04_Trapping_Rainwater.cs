@@ -1,39 +1,25 @@
-// Q04 - Trapping Rainwater
-// Input: n, followed by n non-negative bar heights.
-// Output: Total units of water trapped between the bars.
-//
-// Two pointers are used to avoid building separate leftMax and rightMax arrays.
-
 using System;
 
-class Program
+// Input: n, n nonnegative heights.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string[] tokens = Console.In.ReadToEnd().Split(
-            new char[] { ' ', '\n', '\r', '\t' },
-            StringSplitOptions.RemoveEmptyEntries);
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
 
-        int index = 0;
-        int n;
-
-        if (tokens.Length == 0 || !int.TryParse(tokens[index++], out n) || n < 0)
+        if (input.Length == 0 || !int.TryParse(input[0], out int n) ||
+            n < 0 || input.Length - 1 < n)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        if (tokens.Length - index < n)
-        {
-            Console.WriteLine("INVALID INPUT");
-            return;
-        }
-
-        int[] height = new int[n];
+        int[] arr = new int[n];
 
         for (int i = 0; i < n; i++)
         {
-            if (!int.TryParse(tokens[index++], out height[i]) || height[i] < 0)
+            if (!int.TryParse(input[i + 1], out arr[i]) || arr[i] < 0)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
@@ -44,33 +30,27 @@ class Program
         int right = n - 1;
         int leftMax = 0;
         int rightMax = 0;
-        long trappedWater = 0;
+        long water = 0;
 
+        // Process the side with the smaller height.
         while (left < right)
         {
-            if (height[left] <= height[right])
+            if (arr[left] <= arr[right])
             {
-                if (height[left] >= leftMax)
-                    leftMax = height[left];
-                else
-                    trappedWater += leftMax - height[left];
-
+                leftMax = Math.Max(leftMax, arr[left]);
+                water += leftMax - arr[left];
                 left++;
             }
             else
             {
-                if (height[right] >= rightMax)
-                    rightMax = height[right];
-                else
-                    trappedWater += rightMax - height[right];
-
+                rightMax = Math.Max(rightMax, arr[right]);
+                water += rightMax - arr[right];
                 right--;
             }
         }
 
-        Console.WriteLine(trappedWater);
-
-        // Time Complexity: O(n)
-        // Extra Space: O(1), excluding the input array.
+        Console.WriteLine(water);
     }
 }
+
+// Time: O(n); extra algorithm space: O(1), excluding input.

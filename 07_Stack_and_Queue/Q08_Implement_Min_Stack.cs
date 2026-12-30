@@ -1,90 +1,19 @@
-// Q08 - Implement a Stack That Can Return Its Minimum in O(1)
-// Input:
-// q
-// Then q commands, one command per line:
-// PUSH x
-// POP
-// TOP
-// GETMIN
-// DISPLAY
-//
-// GETMIN returns the smallest value currently present in the stack.
-
 using System;
 using System.Collections.Generic;
 
-class MinStack
+// Input: q, then PUSH x / POP / TOP / GETMIN / DISPLAY.
+class Solution
 {
-    private Stack<int> values = new Stack<int>();
-    private Stack<int> minimums = new Stack<int>();
-
-    public void Push(int value)
+    static void Main(string[] args)
     {
-        values.Push(value);
-
-        // Store duplicate minimums too, so removing one does not lose the next.
-        if (minimums.Count == 0 || value <= minimums.Peek())
-            minimums.Push(value);
-    }
-
-    public bool Pop(out int value)
-    {
-        value = 0;
-
-        if (values.Count == 0)
-            return false;
-
-        value = values.Pop();
-
-        if (value == minimums.Peek())
-            minimums.Pop();
-
-        return true;
-    }
-
-    public bool Top(out int value)
-    {
-        value = 0;
-
-        if (values.Count == 0)
-            return false;
-
-        value = values.Peek();
-        return true;
-    }
-
-    public bool GetMinimum(out int value)
-    {
-        value = 0;
-
-        if (minimums.Count == 0)
-            return false;
-
-        value = minimums.Peek();
-        return true;
-    }
-
-    public string Display()
-    {
-        if (values.Count == 0)
-            return "EMPTY";
-
-        return string.Join(" ", values);
-    }
-}
-
-class Program
-{
-    static void Main()
-    {
-        int q;
-        if (!int.TryParse(Console.ReadLine(), out q) || q < 0)
+        if (!int.TryParse(Console.ReadLine(), out int q) || q < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        MinStack stack = new MinStack();
+        Stack<int> stack = new Stack<int>();
+        Stack<int> mins = new Stack<int>();
 
         for (int i = 0; i < q; i++)
         {
@@ -96,9 +25,7 @@ class Program
                 return;
             }
 
-            string[] parts = line.Split(
-                new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
+            string[] parts = line.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
 
             if (parts.Length == 0)
             {
@@ -106,45 +33,59 @@ class Program
                 continue;
             }
 
-            string command = parts[0].ToUpperInvariant();
+            string cmd = parts[0].ToUpperInvariant();
 
-            if (command == "PUSH" && parts.Length == 2)
+            if (cmd == "PUSH" && parts.Length == 2)
             {
-                int value;
-                if (!int.TryParse(parts[1], out value))
+                if (!int.TryParse(parts[1], out int x))
                     Console.WriteLine("INVALID INPUT");
                 else
                 {
-                    stack.Push(value);
+                    stack.Push(x);
+
+                    // Keep duplicate minimums as well.
+                    if (mins.Count == 0 || x <= mins.Peek())
+                        mins.Push(x);
+
                     Console.WriteLine("PUSHED");
                 }
             }
-            else if (command == "POP" && parts.Length == 1)
+            else if (cmd == "POP" && parts.Length == 1)
             {
-                int value;
-                Console.WriteLine(stack.Pop(out value) ? value.ToString() : "EMPTY");
+                if (stack.Count == 0)
+                    Console.WriteLine("EMPTY");
+                else
+                {
+                    int x = stack.Pop();
+
+                    if (x == mins.Peek())
+                        mins.Pop();
+
+                    Console.WriteLine(x);
+                }
             }
-            else if (command == "TOP" && parts.Length == 1)
+            else if (cmd == "TOP" && parts.Length == 1)
             {
-                int value;
-                Console.WriteLine(stack.Top(out value) ? value.ToString() : "EMPTY");
+                if (stack.Count == 0)
+                    Console.WriteLine("EMPTY");
+                else
+                    Console.WriteLine(stack.Peek());
             }
-            else if (command == "GETMIN" && parts.Length == 1)
+            else if (cmd == "GETMIN" && parts.Length == 1)
             {
-                int value;
-                Console.WriteLine(stack.GetMinimum(out value) ? value.ToString() : "EMPTY");
+                if (mins.Count == 0)
+                    Console.WriteLine("EMPTY");
+                else
+                    Console.WriteLine(mins.Peek());
             }
-            else if (command == "DISPLAY" && parts.Length == 1)
+            else if (cmd == "DISPLAY" && parts.Length == 1)
             {
-                Console.WriteLine(stack.Display());
+                Console.WriteLine(stack.Count == 0 ? "EMPTY" : string.Join(" ", stack));
             }
             else
-            {
                 Console.WriteLine("INVALID COMMAND");
-            }
         }
-
-        // PUSH, POP, TOP and GETMIN: O(1)
-        // Extra Space: O(n) for values and minimums.
     }
 }
+
+// Push/Pop/Top/GetMin: O(1) amortized; Display: O(n); space: O(n).

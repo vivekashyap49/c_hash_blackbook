@@ -1,40 +1,26 @@
-// Q09 - Stock Span Problem
-// Input: n, followed by n daily stock prices.
-// Output: Span of each day.
-//
-// The span is the number of consecutive days ending today
-// for which the price was less than or equal to today's price.
-
 using System;
 using System.Collections.Generic;
 
-class Program
+// Input: n, n nonnegative stock prices.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string[] tokens = Console.In.ReadToEnd().Split(
-            new char[] { ' ', '\n', '\r', '\t' },
-            StringSplitOptions.RemoveEmptyEntries);
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
 
-        int index = 0;
-        int n;
-
-        if (tokens.Length == 0 || !int.TryParse(tokens[index++], out n) || n < 0)
+        if (input.Length == 0 || !int.TryParse(input[0], out int n) ||
+            n < 0 || input.Length - 1 < n)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        if (tokens.Length - index < n)
-        {
-            Console.WriteLine("INVALID INPUT");
-            return;
-        }
+        int[] arr = new int[n];
 
-        int[] prices = new int[n];
         for (int i = 0; i < n; i++)
         {
-            if (!int.TryParse(tokens[index++], out prices[i]) || prices[i] < 0)
+            if (!int.TryParse(input[i + 1], out arr[i]) || arr[i] < 0)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
@@ -42,23 +28,20 @@ class Program
         }
 
         int[] span = new int[n];
-        Stack<int> indices = new Stack<int>();
+        Stack<int> stack = new Stack<int>();
 
         for (int i = 0; i < n; i++)
         {
-            // Remove previous days whose price is not greater than today's.
-            while (indices.Count > 0 && prices[indices.Peek()] <= prices[i])
-                indices.Pop();
+            // Remove days with prices no greater than today's.
+            while (stack.Count > 0 && arr[stack.Peek()] <= arr[i])
+                stack.Pop();
 
-            // If no greater previous price exists, span includes all days so far.
-            span[i] = indices.Count == 0 ? i + 1 : i - indices.Peek();
-
-            indices.Push(i);
+            span[i] = stack.Count == 0 ? i + 1 : i - stack.Peek();
+            stack.Push(i);
         }
 
         Console.WriteLine(string.Join(" ", span));
-
-        // Time Complexity: O(n). Each day index is pushed and popped at most once.
-        // Extra Space: O(n)
     }
 }
+
+// Time: O(n); space: O(n).
