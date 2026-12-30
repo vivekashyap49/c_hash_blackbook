@@ -1,98 +1,94 @@
-// Q04 - Convert an Array to a Doubly Linked List
-// Input: n, followed by n array elements.
-// Output: The resulting doubly linked list in both directions.
-
 using System;
-using System.Text;
 
+// Input: n, then n array elements. Convert to DLL and print both directions.
 class Node
 {
     public int Data;
     public Node Prev;
     public Node Next;
-    public Node(int data) { Data = data; }
+
+    public Node(int data)
+    {
+        Data = data;
+    }
 }
 
-class Program
+class Solution
 {
-    static string[] tokens;
-    static int tokenIndex;
-
-    static bool ReadInt(out int value)
+    static void Main(string[] args)
     {
-        value = 0;
-        return tokenIndex < tokens.Length &&
-               int.TryParse(tokens[tokenIndex++], out value);
-    }
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int n = int.Parse(input[0]);
 
-    static void Main()
-    {
-        tokens = Console.In.ReadToEnd().Split((char[])null,
-            StringSplitOptions.RemoveEmptyEntries);
-        tokenIndex = 0;
-
-        int n;
-        if (!ReadInt(out n) || n < 0)
+        if (n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        int[] values = new int[n];
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++)
+            arr[i] = int.Parse(input[i + 1]);
+
+        Node head = null;
+        Node tail = null;
+
+        // Build the doubly linked list.
         for (int i = 0; i < n; i++)
         {
-            if (!ReadInt(out values[i]))
-            {
-                Console.WriteLine("INVALID INPUT");
-                return;
-            }
-        }
-
-        Node head = null, tail = null;
-
-        for (int i = 0; i < values.Length; i++)
-        {
-            Node node = new Node(values[i]);
+            int value = arr[i];
+            Node node = new Node(value);
             node.Prev = tail;
 
-            if (head == null) head = node;
-            else tail.Next = node;
+            if (head == null)
+                head = node;
+            else
+                tail.Next = node;
 
             tail = node;
         }
 
-        Console.WriteLine("Forward: " + BuildForward(head));
-        Console.WriteLine("Backward: " + BuildBackward(tail));
-
-        // Time Complexity: O(n)
-        // Extra Space: O(n) for the array and O(n) for the new linked list.
-    }
-
-    static string BuildForward(Node head)
-    {
-        if (head == null) return "EMPTY";
-        StringBuilder result = new StringBuilder();
-
-        while (head != null)
+        Console.Write("Forward: ");
+        if (head == null)
+            Console.WriteLine("EMPTY");
+        else
         {
-            if (result.Length > 0) result.Append(" ");
-            result.Append(head.Data);
-            head = head.Next;
+            Node curr = head;
+
+            while (curr != null)
+            {
+                Console.Write(curr.Data);
+                if (curr.Next != null)
+                    Console.Write(" ");
+
+                curr = curr.Next;
+            }
+
+            Console.WriteLine();
         }
-        return result.ToString();
-    }
 
-    static string BuildBackward(Node tail)
-    {
-        if (tail == null) return "EMPTY";
-        StringBuilder result = new StringBuilder();
+        Console.Write("Backward: ");
 
-        while (tail != null)
+        if (tail == null)
+            Console.WriteLine("EMPTY");
+        else
         {
-            if (result.Length > 0) result.Append(" ");
-            result.Append(tail.Data);
-            tail = tail.Prev;
+            Node curr = tail;
+
+            while (curr != null)
+            {
+                Console.Write(curr.Data);
+                if (curr.Prev != null)
+                    Console.Write(" ");
+
+                curr = curr.Prev;
+            }
+
+            Console.WriteLine();
         }
-        return result.ToString();
     }
 }
+
+// Time: O(n); space: O(n) for the array and list.

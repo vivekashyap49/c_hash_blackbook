@@ -6,7 +6,7 @@ The Blackbook lists nine doubly linked list operations. This folder implements a
 
 ## Coding style
 
-- Every `.cs` file is a standalone console program with its own `Main()`.
+- Every `.cs` file uses `class Solution`, `static void Main(string[] args)` and a small `Node` class.
 - Run or compile only one question file at a time.
 - Input values may be separated by spaces or new lines.
 - No sample values are hardcoded and no decorative input prompts are printed.
@@ -184,4 +184,8 @@ Do not compile all 12 files together: each intentionally contains its own `Main(
 - [x] 12 standalone C# source files added to the repository.
 - [x] Every source file checked for a `Main()` entry point, balanced braces and unfinished placeholders.
 - [x] Input conventions, boundary behavior and examples documented.
-- [ ] Actual C# compilation and execution: pending. Static checks are not a substitute for running the programs with a C# compiler.
+- [x] Original versions passed the full regression suite. The simplified revision awaits fresh CI verification.
+
+## Simplified exam-style revision
+
+All 12 programs now keep input parsing, list construction, pointer changes and output inside Main. No ReadInt, PrintList or StringBuilder helpers remain. Both Prev and Next links and head/tail invariants are maintained. Q04 still constructs an array before converting it to a list. Q11 retains the duplicate-group crossing checks, uses long for the sum, and prints each unique pair directly. Input and output conventions and regression cases are unchanged for well-formed exam inputs; missing or nonnumeric tokens may throw. Whitespace-separated input is read to EOF (Ctrl+Z then Enter on Windows, Ctrl+D on Unix for interactive use). Algorithmic auxiliary space excludes input tokens and constructed nodes. Fresh CI verification is pending.

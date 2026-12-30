@@ -1,54 +1,40 @@
-// Q11 - Find Unique Pairs With a Given Sum in a Sorted Doubly Linked List
-// Input: n, n values in non-decreasing order, then target sum.
-// Output: Each unique value pair on a separate line, or NO PAIR.
-//
-// Two pointers are used: one at the head and one at the tail.
-
 using System;
-using System.Collections.Generic;
 
+// Input: n, n sorted values, then target. Print unique pairs or NO PAIR.
 class Node
 {
     public int Data;
     public Node Prev;
     public Node Next;
-    public Node(int data) { Data = data; }
+
+    public Node(int data)
+    {
+        Data = data;
+    }
 }
 
-class Program
+class Solution
 {
-    static string[] tokens;
-    static int tokenIndex;
-
-    static bool ReadInt(out int value)
+    static void Main(string[] args)
     {
-        value = 0;
-        return tokenIndex < tokens.Length &&
-               int.TryParse(tokens[tokenIndex++], out value);
-    }
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int n = int.Parse(input[0]);
 
-    static void Main()
-    {
-        tokens = Console.In.ReadToEnd().Split((char[])null,
-            StringSplitOptions.RemoveEmptyEntries);
-        tokenIndex = 0;
-
-        int n;
-        if (!ReadInt(out n) || n < 0)
+        if (n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        Node head = null, tail = null;
-        int previousValue = 0;
+        Node head = null;
+        Node tail = null;
 
+        // Build the doubly linked list.
         for (int i = 0; i < n; i++)
         {
-            int value;
-            if (!ReadInt(out value)) { Console.WriteLine("INVALID INPUT"); return; }
-
-            if (i > 0 && value < previousValue)
+            int value = int.Parse(input[i + 1]);
+            if (tail != null && value < tail.Data)
             {
                 Console.WriteLine("INPUT MUST BE SORTED");
                 return;
@@ -56,22 +42,21 @@ class Program
 
             Node node = new Node(value);
             node.Prev = tail;
-            if (head == null) head = node;
-            else tail.Next = node;
-            tail = node;
 
-            previousValue = value;
+            if (head == null)
+                head = node;
+            else
+                tail.Next = node;
+
+            tail = node;
         }
 
-        int target;
-        if (!ReadInt(out target)) { Console.WriteLine("INVALID INPUT"); return; }
-
-        List<string> pairs = new List<string>();
+        int target = int.Parse(input[n + 1]);
         Node left = head;
         Node right = tail;
+        bool found = false;
 
-        // Skipping duplicate groups can make the pointers cross by more
-        // than one node. Sorted values also detect that crossing.
+        // Stop when pointers meet or cross, including across duplicate groups.
         while (left != null && right != null &&
                left != right && left != right.Next &&
                left.Data <= right.Data)
@@ -80,37 +65,34 @@ class Program
 
             if (sum == target)
             {
-                int leftValue = left.Data;
-                int rightValue = right.Data;
-                pairs.Add(leftValue + " " + rightValue);
+                int a = left.Data;
+                int b = right.Data;
+                Console.WriteLine(a + " " + b);
+                found = true;
 
-                // Skip repeated values so each value pair is printed once.
-                while (left != null && left.Data == leftValue)
+                while (left != null && left.Data == a)
                     left = left.Next;
 
-                while (right != null && right.Data == rightValue)
+                while (right != null && right.Data == b)
                     right = right.Prev;
             }
             else if (sum < target)
             {
-                int valueToSkip = left.Data;
-                while (left != null && left.Data == valueToSkip)
+                int a = left.Data;
+                while (left != null && left.Data == a)
                     left = left.Next;
             }
             else
             {
-                int valueToSkip = right.Data;
-                while (right != null && right.Data == valueToSkip)
+                int b = right.Data;
+                while (right != null && right.Data == b)
                     right = right.Prev;
             }
         }
 
-        if (pairs.Count == 0)
+        if (!found)
             Console.WriteLine("NO PAIR");
-        else
-            Console.WriteLine(string.Join(Environment.NewLine, pairs));
-
-        // Time Complexity: O(n)
-        // Extra Space: O(p) for the output pairs; O(1) auxiliary pointer space.
     }
 }
+
+// Time: O(n) including input/output; extra algorithm space: O(1).

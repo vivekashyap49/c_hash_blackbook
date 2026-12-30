@@ -1,62 +1,54 @@
-// Q02 - Delete the First Node With Value X From a Doubly Linked List
-// Input: n, n node values, then target value X.
-// Output: Updated list. If X is absent, the original list is printed.
-
 using System;
-using System.Text;
 
+// Input: n, n values, then x. Delete first matching node.
 class Node
 {
     public int Data;
     public Node Prev;
     public Node Next;
-    public Node(int data) { Data = data; }
+
+    public Node(int data)
+    {
+        Data = data;
+    }
 }
 
-class Program
+class Solution
 {
-    static string[] tokens;
-    static int tokenIndex;
-
-    static bool ReadInt(out int value)
+    static void Main(string[] args)
     {
-        value = 0;
-        return tokenIndex < tokens.Length &&
-               int.TryParse(tokens[tokenIndex++], out value);
-    }
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int n = int.Parse(input[0]);
 
-    static void Main()
-    {
-        tokens = Console.In.ReadToEnd().Split((char[])null,
-            StringSplitOptions.RemoveEmptyEntries);
-        tokenIndex = 0;
-
-        int n;
-        if (!ReadInt(out n) || n < 0)
+        if (n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        Node head = null, tail = null;
+        Node head = null;
+        Node tail = null;
 
+        // Build the doubly linked list.
         for (int i = 0; i < n; i++)
         {
-            int value;
-            if (!ReadInt(out value)) { Console.WriteLine("INVALID INPUT"); return; }
-
+            int value = int.Parse(input[i + 1]);
             Node node = new Node(value);
             node.Prev = tail;
-            if (head == null) head = node;
-            else tail.Next = node;
+
+            if (head == null)
+                head = node;
+            else
+                tail.Next = node;
+
             tail = node;
         }
 
-        int target;
-        if (!ReadInt(out target)) { Console.WriteLine("INVALID INPUT"); return; }
-
+        int x = int.Parse(input[n + 1]);
         Node current = head;
-        while (current != null && current.Data != target)
+
+        while (current != null && current.Data != x)
             current = current.Next;
 
         if (current != null)
@@ -68,26 +60,28 @@ class Program
 
             if (current.Next != null)
                 current.Next.Prev = current.Prev;
+            else
+                tail = current.Prev;
         }
 
-        PrintList(head);
-
-        // Time Complexity: O(n) to find the first matching node.
-        // Deletion after locating the node takes O(1).
-        // Extra Space: O(n) for the input list.
-    }
-
-    static void PrintList(Node head)
-    {
-        if (head == null) { Console.WriteLine("EMPTY"); return; }
-
-        StringBuilder result = new StringBuilder();
-        while (head != null)
+        if (head == null)
+            Console.WriteLine("EMPTY");
+        else
         {
-            if (result.Length > 0) result.Append(" ");
-            result.Append(head.Data);
-            head = head.Next;
+            Node curr = head;
+
+            while (curr != null)
+            {
+                Console.Write(curr.Data);
+                if (curr.Next != null)
+                    Console.Write(" ");
+
+                curr = curr.Next;
+            }
+
+            Console.WriteLine();
         }
-        Console.WriteLine(result.ToString());
     }
 }
+
+// Time: O(n) including input/output; extra algorithm space: O(1).

@@ -1,97 +1,83 @@
-// Q10 - Reverse a Doubly Linked List In Place
-// Input: n, followed by n node values.
-// Output: Reversed list.
-//
-// At each node, swap the roles of Prev and Next.
-// Move using the original Next reference saved before swapping.
-
 using System;
-using System.Text;
 
+// Input: n followed by n values. Reverse in place.
 class Node
 {
     public int Data;
     public Node Prev;
     public Node Next;
-    public Node(int data) { Data = data; }
+
+    public Node(int data)
+    {
+        Data = data;
+    }
 }
 
-class Program
+class Solution
 {
-    static string[] tokens;
-    static int tokenIndex;
-
-    static bool ReadInt(out int value)
+    static void Main(string[] args)
     {
-        value = 0;
-        return tokenIndex < tokens.Length &&
-               int.TryParse(tokens[tokenIndex++], out value);
-    }
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int n = int.Parse(input[0]);
 
-    static void Main()
-    {
-        tokens = Console.In.ReadToEnd().Split((char[])null,
-            StringSplitOptions.RemoveEmptyEntries);
-        tokenIndex = 0;
-
-        int n;
-        if (!ReadInt(out n) || n < 0)
+        if (n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        Node head = null, tail = null;
+        Node head = null;
+        Node tail = null;
 
+        // Build the doubly linked list.
         for (int i = 0; i < n; i++)
         {
-            int value;
-            if (!ReadInt(out value)) { Console.WriteLine("INVALID INPUT"); return; }
-
+            int value = int.Parse(input[i + 1]);
             Node node = new Node(value);
             node.Prev = tail;
-            if (head == null) head = node;
-            else tail.Next = node;
+
+            if (head == null)
+                head = node;
+            else
+                tail.Next = node;
+
             tail = node;
         }
 
-        head = Reverse(head);
-        PrintList(head);
-
-        // Time Complexity: O(n)
-        // Extra Space: O(1) for reversal; O(n) for the input list.
-    }
-
-    static Node Reverse(Node head)
-    {
         Node current = head;
-        Node newHead = null;
+        Node oldHead = head;
 
+        // Swap Prev and Next at every node.
         while (current != null)
         {
-            Node originalNext = current.Next;
-
+            Node next = current.Next;
             current.Next = current.Prev;
-            current.Prev = originalNext;
-
-            newHead = current;
-            current = originalNext;
+            current.Prev = next;
+            current = next;
         }
 
-        return newHead;
-    }
+        head = tail;
+        tail = oldHead;
 
-    static void PrintList(Node head)
-    {
-        if (head == null) { Console.WriteLine("EMPTY"); return; }
-
-        StringBuilder result = new StringBuilder();
-        while (head != null)
+        if (head == null)
+            Console.WriteLine("EMPTY");
+        else
         {
-            if (result.Length > 0) result.Append(" ");
-            result.Append(head.Data);
-            head = head.Next;
+            Node curr = head;
+
+            while (curr != null)
+            {
+                Console.Write(curr.Data);
+                if (curr.Next != null)
+                    Console.Write(" ");
+
+                curr = curr.Next;
+            }
+
+            Console.WriteLine();
         }
-        Console.WriteLine(result.ToString());
     }
 }
+
+// Time: O(n) including input/output; extra algorithm space: O(1).

@@ -1,60 +1,51 @@
-// Q07 - Delete the Kth Element From a Doubly Linked List (1-based)
-// Input: n, n node values, then k.
-// Valid positions: 1 through n.
-// Output: Updated list, or INVALID POSITION.
-
 using System;
-using System.Text;
 
+// Input: n, n values, then 1-based k.
 class Node
 {
     public int Data;
     public Node Prev;
     public Node Next;
-    public Node(int data) { Data = data; }
+
+    public Node(int data)
+    {
+        Data = data;
+    }
 }
 
-class Program
+class Solution
 {
-    static string[] tokens;
-    static int tokenIndex;
-
-    static bool ReadInt(out int value)
+    static void Main(string[] args)
     {
-        value = 0;
-        return tokenIndex < tokens.Length &&
-               int.TryParse(tokens[tokenIndex++], out value);
-    }
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int n = int.Parse(input[0]);
 
-    static void Main()
-    {
-        tokens = Console.In.ReadToEnd().Split((char[])null,
-            StringSplitOptions.RemoveEmptyEntries);
-        tokenIndex = 0;
-
-        int n;
-        if (!ReadInt(out n) || n < 0)
+        if (n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        Node head = null, tail = null;
+        Node head = null;
+        Node tail = null;
 
+        // Build the doubly linked list.
         for (int i = 0; i < n; i++)
         {
-            int value;
-            if (!ReadInt(out value)) { Console.WriteLine("INVALID INPUT"); return; }
-
+            int value = int.Parse(input[i + 1]);
             Node node = new Node(value);
             node.Prev = tail;
-            if (head == null) head = node;
-            else tail.Next = node;
+
+            if (head == null)
+                head = node;
+            else
+                tail.Next = node;
+
             tail = node;
         }
 
-        int k;
-        if (!ReadInt(out k)) { Console.WriteLine("INVALID INPUT"); return; }
+        int k = int.Parse(input[n + 1]);
 
         if (k < 1 || k > n)
         {
@@ -63,35 +54,40 @@ class Program
         }
 
         Node current = head;
-        for (int position = 1; position < k; position++)
+        for (int i = 1; i < k; i++)
             current = current.Next;
 
-        if (current.Prev != null)
-            current.Prev.Next = current.Next;
-        else
-            head = current.Next;
-
-        if (current.Next != null)
-            current.Next.Prev = current.Prev;
-
-        PrintList(head);
-
-        // Time Complexity: O(n) to reach the kth node.
-        // Once found, deletion takes O(1).
-        // Extra Space: O(n) for the input list.
-    }
-
-    static void PrintList(Node head)
-    {
-        if (head == null) { Console.WriteLine("EMPTY"); return; }
-
-        StringBuilder result = new StringBuilder();
-        while (head != null)
+        if (current != null)
         {
-            if (result.Length > 0) result.Append(" ");
-            result.Append(head.Data);
-            head = head.Next;
+            if (current.Prev != null)
+                current.Prev.Next = current.Next;
+            else
+                head = current.Next;
+
+            if (current.Next != null)
+                current.Next.Prev = current.Prev;
+            else
+                tail = current.Prev;
         }
-        Console.WriteLine(result.ToString());
+
+        if (head == null)
+            Console.WriteLine("EMPTY");
+        else
+        {
+            Node curr = head;
+
+            while (curr != null)
+            {
+                Console.Write(curr.Data);
+                if (curr.Next != null)
+                    Console.Write(" ");
+
+                curr = curr.Next;
+            }
+
+            Console.WriteLine();
+        }
     }
 }
+
+// Time: O(n) including input/output; extra algorithm space: O(1).
