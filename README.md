@@ -68,6 +68,13 @@ Do not compile every question file together because each file intentionally has 
 - Simplified longest common prefix (Strings Q56) to a character-by-character scan, avoiding repeated substring copies.
 - Added 7 focused regression cases; the suite now contains 240 cases. Results for this new revision are pending CI. The previous successful run #21 verified 233 cases.
 
+## Additional algorithm review
+
+- Q63 counts only characters required by the target string, using O(k) auxiliary dictionary entries where k is the number of distinct target characters.
+- Q40 prints unique triplets as they are found rather than retaining an O(number of triplets) result list.
+- Q08 Armstrong number now documents its nested-loop multiplication complexity accurately.
+- Added 15 deterministic regression cases, with expected results derived by exhaustive enumeration of triplets, subarrays or substrings. The suite now contains 255 tests. This revision requires a new CI run; the last independently confirmed successful run was #21 (233 tests).
+
 ## Run regression tests on Windows
 
 The test cases are stored in `tests/RegressionCases.json`. Run them with:

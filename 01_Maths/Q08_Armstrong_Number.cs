@@ -55,5 +55,5 @@ class Program
     }
 }
 
-// Time: O(d), where d is the number of digits.
+// Time: O(d^2) multiplications, where d is the number of digits.
 // Space: O(number of digits in the calculated sum).

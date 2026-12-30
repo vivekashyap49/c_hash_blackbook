@@ -3,7 +3,6 @@
 // Prints only the answer for online-judge compatibility.
 
 using System;
-using System.Collections.Generic;
 
 class Program
 {
@@ -49,7 +48,7 @@ class Program
 
         int[] numbers = ReadArray(n);
         Array.Sort(numbers);
-        List<string> triplets = new List<string>();
+        bool foundTriplet = false;
 
         for (int i = 0; i < n - 2; i++)
         {
@@ -66,7 +65,9 @@ class Program
 
                 if (sum == 0)
                 {
-                    triplets.Add(numbers[i] + " " + numbers[left] + " " + numbers[right]);
+                    // Print each unique triplet immediately.
+                    Console.WriteLine(numbers[i] + " " + numbers[left] + " " + numbers[right]);
+                    foundTriplet = true;
                     left++;
                     right--;
 
@@ -89,7 +90,11 @@ class Program
         }
 
         // Each triplet is printed on its own line.
-        // Time: O(n * n) after sorting. Extra space: O(n) for the result.
-        Console.WriteLine(string.Join(Environment.NewLine, triplets));
+        // Preserve the empty-line output when no triplet exists.
+        if (!foundTriplet)
+            Console.WriteLine();
+
+        // Time: O(n * n) after sorting. Extra space: O(1) for the scan,
+        // excluding input and the sorting implementation's working space.
     }
 }

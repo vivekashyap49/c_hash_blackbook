@@ -55,18 +55,17 @@ class Program
         {
             char currentCharacter = s[right];
 
-            // Add the current character to the window.
-            if (windowFrequency.ContainsKey(currentCharacter))
-                windowFrequency[currentCharacter]++;
-            else
-                windowFrequency.Add(currentCharacter, 1);
-
-            // A character is fully matched when its window count reaches
-            // the required count (including duplicates).
-            if (requiredFrequency.ContainsKey(currentCharacter) &&
-                windowFrequency[currentCharacter] == requiredFrequency[currentCharacter])
+            // Count only characters that are required by t.
+            if (requiredFrequency.ContainsKey(currentCharacter))
             {
-                formedCharacters++;
+                if (windowFrequency.ContainsKey(currentCharacter))
+                    windowFrequency[currentCharacter]++;
+                else
+                    windowFrequency.Add(currentCharacter, 1);
+
+                // A character is matched when its required count is reached.
+                if (windowFrequency[currentCharacter] == requiredFrequency[currentCharacter])
+                    formedCharacters++;
             }
 
             // When all required characters are present, try to make
@@ -109,6 +108,6 @@ class Program
             Console.WriteLine(s.Substring(minimumStart, minimumLength));
 
         // Time Complexity: O(n + m) average, where n = s.Length and m = t.Length.
-        // Extra Space: O(k), where k is the number of distinct characters.
+        // Extra Space: O(k), where k is the number of distinct characters in t.
     }
 }
