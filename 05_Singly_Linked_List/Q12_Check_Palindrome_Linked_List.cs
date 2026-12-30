@@ -1,43 +1,26 @@
-// Q12 - Check Whether a Linked List Is a Palindrome
-// Input: n, followed by n integers.
-// Output: true or false.
-//
-// The second half is reversed for comparison and then restored.
-// Therefore, the original linked list structure remains unchanged.
-
 using System;
 
+// Input: n followed by n integers. Check palindrome and restore links.
 class Node
 {
     public int Data;
     public Node Next;
-    public Node(int data) { Data = data; }
+
+    public Node(int data)
+    {
+        Data = data;
+    }
 }
 
-class Program
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null) return null;
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-        return tokens[tokenIndex++];
-    }
-
-    static bool ReadInt(out int value) { return int.TryParse(ReadToken(), out value); }
-
-    static void Main()
-    {
-        int n;
-        if (!ReadInt(out n) || n < 0)
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int index = 0;
+        int n = int.Parse(input[index++]);
+        if (n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
@@ -46,99 +29,73 @@ class Program
         Node head = null;
         Node tail = null;
 
+        // Create the linked list.
         for (int i = 0; i < n; i++)
         {
-            int value;
-            if (!ReadInt(out value))
-            {
-                Console.WriteLine("INVALID INPUT");
-                return;
-            }
-
+            int value = int.Parse(input[index++]);
             Node node = new Node(value);
-            if (head == null) head = node;
-            else tail.Next = node;
+
+            if (head == null)
+                head = node;
+            else
+                tail.Next = node;
+
             tail = node;
         }
 
-        Console.WriteLine(IsPalindrome(head) ? "true" : "false");
-
-        // Time Complexity: O(n)
-        // Extra Space: O(1), excluding the linked list itself.
-    }
-
-    static bool IsPalindrome(Node head)
-    {
         if (head == null || head.Next == null)
-            return true;
+        {
+            Console.WriteLine("true");
+            return;
+        }
 
         Node slow = head;
         Node fast = head;
-        Node previousSlow = null;
 
-        while (fast != null && fast.Next != null)
+        // Find the end of the first half.
+        while (fast.Next != null && fast.Next.Next != null)
         {
-            previousSlow = slow;
             slow = slow.Next;
             fast = fast.Next.Next;
         }
 
-        Node middle = null;
-        Node secondHalfStart;
+        Node second = Reverse(slow.Next);
+        Node a = head;
+        Node b = second;
+        bool palindrome = true;
 
-        if (fast != null)
+        while (b != null)
         {
-            // Odd number of nodes: skip the exact middle node.
-            middle = slow;
-            secondHalfStart = slow.Next;
-        }
-        else
-        {
-            // Even number of nodes: slow is the first node of the second half.
-            secondHalfStart = slow;
-        }
-
-        Node reversedSecondHalf = Reverse(secondHalfStart);
-        Node left = head;
-        Node right = reversedSecondHalf;
-        bool isPalindrome = true;
-
-        while (right != null)
-        {
-            if (left.Data != right.Data)
+            if (a.Data != b.Data)
             {
-                isPalindrome = false;
+                palindrome = false;
                 break;
             }
 
-            left = left.Next;
-            right = right.Next;
+            a = a.Next;
+            b = b.Next;
         }
 
-        // Restore the second half so this check does not mutate the input list.
-        Node restoredSecondHalf = Reverse(reversedSecondHalf);
-
-        if (middle != null)
-            middle.Next = restoredSecondHalf;
-        else
-            previousSlow.Next = restoredSecondHalf;
-
-        return isPalindrome;
+        // Restore the list after comparing both halves.
+        slow.Next = Reverse(second);
+        Console.WriteLine(palindrome ? "true" : "false");
     }
 
     static Node Reverse(Node head)
     {
-        Node previous = null;
-        Node current = head;
+        Node prev = null;
+        Node curr = head;
 
-        while (current != null)
+        while (curr != null)
         {
-            Node nextNode = current.Next;
-            current.Next = previous;
-            previous = current;
-            current = nextNode;
+            Node next = curr.Next;
+            curr.Next = prev;
+            prev = curr;
+            curr = next;
         }
 
-        return previous;
+        return prev;
     }
 }
+
+// Time: O(n); extra algorithm space: O(1).

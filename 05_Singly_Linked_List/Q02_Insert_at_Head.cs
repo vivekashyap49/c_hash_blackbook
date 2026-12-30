@@ -1,44 +1,26 @@
-// Q02 - Insert a Node at the Head
-// Input: n, n list values, then the new value.
-// Output: Updated linked list.
-
 using System;
-using System.Collections.Generic;
 
+// Input: n, n values, then the new value.
 class Node
 {
     public int Data;
     public Node Next;
-    public Node(int data) { Data = data; }
+
+    public Node(int data)
+    {
+        Data = data;
+    }
 }
 
-class Program
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null) return null;
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-        return tokens[tokenIndex++];
-    }
-
-    static bool ReadInt(out int value)
-    {
-        return int.TryParse(ReadToken(), out value);
-    }
-
-    static void Main()
-    {
-        int n;
-        if (!ReadInt(out n) || n < 0)
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int index = 0;
+        int n = int.Parse(input[index++]);
+        if (n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
@@ -47,43 +29,43 @@ class Program
         Node head = null;
         Node tail = null;
 
+        // Create the linked list.
         for (int i = 0; i < n; i++)
         {
-            int value;
-            if (!ReadInt(out value))
-            {
-                Console.WriteLine("INVALID INPUT");
-                return;
-            }
-
+            int value = int.Parse(input[index++]);
             Node node = new Node(value);
-            if (head == null) head = node;
-            else tail.Next = node;
+
+            if (head == null)
+                head = node;
+            else
+                tail.Next = node;
+
             tail = node;
         }
 
-        int newValue;
-        if (!ReadInt(out newValue))
+        Node nodeToInsert = new Node(int.Parse(input[index++]));
+        nodeToInsert.Next = head;
+        head = nodeToInsert;
+
+        // Traverse and print the list.
+        if (head == null)
+            Console.WriteLine("EMPTY");
+        else
         {
-            Console.WriteLine("INVALID INPUT");
-            return;
+            Node current = head;
+
+            while (current != null)
+            {
+                Console.Write(current.Data);
+                if (current.Next != null)
+                    Console.Write(" ");
+
+                current = current.Next;
+            }
+
+            Console.WriteLine();
         }
-
-        Node newHead = new Node(newValue);
-        newHead.Next = head;
-        head = newHead;
-
-        PrintList(head);
-
-        // Time Complexity: O(n) to read the original list; O(1) insertion.
-        // Extra Space: O(n) for the list.
-    }
-
-    static void PrintList(Node head)
-    {
-        if (head == null) { Console.WriteLine("EMPTY"); return; }
-        List<int> values = new List<int>();
-        while (head != null) { values.Add(head.Data); head = head.Next; }
-        Console.WriteLine(string.Join(" ", values));
     }
 }
+
+// Time: O(n); extra algorithm space: O(1).

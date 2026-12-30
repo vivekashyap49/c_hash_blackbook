@@ -1,42 +1,26 @@
-// Q04 - Insert at the Kth Position (1-based)
-// Input: n, n list values, then position k and value x.
-// Valid positions are 1 through n + 1.
-// Output: Updated list, or INVALID POSITION.
-
 using System;
-using System.Collections.Generic;
 
+// Input: n, n values, then 1-based k and new value.
 class Node
 {
     public int Data;
     public Node Next;
-    public Node(int data) { Data = data; }
+
+    public Node(int data)
+    {
+        Data = data;
+    }
 }
 
-class Program
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null) return null;
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-        return tokens[tokenIndex++];
-    }
-
-    static bool ReadInt(out int value) { return int.TryParse(ReadToken(), out value); }
-
-    static void Main()
-    {
-        int n;
-        if (!ReadInt(out n) || n < 0)
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int index = 0;
+        int n = int.Parse(input[index++]);
+        if (n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
@@ -45,29 +29,24 @@ class Program
         Node head = null;
         Node tail = null;
 
+        // Create the linked list.
         for (int i = 0; i < n; i++)
         {
-            int value;
-            if (!ReadInt(out value))
-            {
-                Console.WriteLine("INVALID INPUT");
-                return;
-            }
-
+            int value = int.Parse(input[index++]);
             Node node = new Node(value);
-            if (head == null) head = node;
-            else tail.Next = node;
+
+            if (head == null)
+                head = node;
+            else
+                tail.Next = node;
+
             tail = node;
         }
 
-        int k, x;
-        if (!ReadInt(out k) || !ReadInt(out x))
-        {
-            Console.WriteLine("INVALID INPUT");
-            return;
-        }
+        int k = int.Parse(input[index++]);
+        int x = int.Parse(input[index++]);
 
-        if (k < 1 || k > n + 1)
+        if (k < 1 || k > (long)n + 1)
         {
             Console.WriteLine("INVALID POSITION");
             return;
@@ -82,25 +61,33 @@ class Program
         }
         else
         {
-            Node current = head;
-            for (int position = 1; position < k - 1; position++)
-                current = current.Next;
+            Node prev = head;
+            for (int i = 1; i < k - 1; i++)
+                prev = prev.Next;
 
-            newNode.Next = current.Next;
-            current.Next = newNode;
+            newNode.Next = prev.Next;
+            prev.Next = newNode;
         }
 
-        PrintList(head);
+        // Traverse and print the list.
+        if (head == null)
+            Console.WriteLine("EMPTY");
+        else
+        {
+            Node current = head;
 
-        // Time Complexity: O(n) to find the position.
-        // Extra Space: O(n) for the list; insertion itself uses O(1).
-    }
+            while (current != null)
+            {
+                Console.Write(current.Data);
+                if (current.Next != null)
+                    Console.Write(" ");
 
-    static void PrintList(Node head)
-    {
-        if (head == null) { Console.WriteLine("EMPTY"); return; }
-        List<int> values = new List<int>();
-        while (head != null) { values.Add(head.Data); head = head.Next; }
-        Console.WriteLine(string.Join(" ", values));
+                current = current.Next;
+            }
+
+            Console.WriteLine();
+        }
     }
 }
+
+// Time: O(n); extra algorithm space: O(1).

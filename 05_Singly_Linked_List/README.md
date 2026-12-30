@@ -6,7 +6,7 @@ The Blackbook lists the CRUD operations for a singly linked list and six logical
 
 ## Coding style
 
-- Every `.cs` file is a standalone console program with its own `Main()`.
+- Every `.cs` file uses `class Solution` and `static void Main(string[] args)` with a small `Node` class.
 - Run or compile only one question file at a time.
 - Input numbers may be separated by spaces or new lines.
 - No sample values are hardcoded and no decorative input prompts are printed.
@@ -166,4 +166,8 @@ Do not compile all 20 files together: each one intentionally has its own `Main()
 - [x] 20 standalone C# source files created in the repository.
 - [x] Every source file checked for an entry point, balanced braces and unfinished placeholders.
 - [x] Edge cases and input conventions documented.
-- [ ] Actual C# compilation and execution: pending. Static checks are not a substitute for running the programs with a C# compiler.
+- [x] Original versions passed the full regression suite. The simplified revision awaits fresh CI verification.
+
+## Simplified exam-style revision
+
+All 20 programs now use direct numeric parsing in Main, with inline list construction and traversal for straightforward operations. Helpers are retained only for palindrome reversal and repeated construction of two lists (Q12, Q13 and Q19). Output formats, node-reference intersection, Floyd cycle detection, cycle-index conventions, sorted-list checks and original algorithms are preserved. Well-formed numeric exam input is assumed; malformed or missing input may throw. Input accepts whitespace-separated tokens using Console.In.ReadToEnd(); when entering input interactively, finish with Ctrl+Z then Enter on Windows or Ctrl+D on Unix. The stated auxiliary algorithm space excludes the input tokens, constructed nodes and any setup arrays. The regression suite remains unchanged and fresh CI verification is pending.

@@ -1,43 +1,26 @@
-// Q18 - Remove Duplicates From a Sorted Linked List
-// Input: n, followed by n integers in non-decreasing order.
-// Output: List containing each distinct value once.
-//
-// Example: 1 1 2 3 3 becomes 1 2 3.
-
 using System;
-using System.Collections.Generic;
 
+// Input: n followed by n sorted integers.
 class Node
 {
     public int Data;
     public Node Next;
-    public Node(int data) { Data = data; }
+
+    public Node(int data)
+    {
+        Data = data;
+    }
 }
 
-class Program
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null) return null;
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-        return tokens[tokenIndex++];
-    }
-
-    static bool ReadInt(out int value) { return int.TryParse(ReadToken(), out value); }
-
-    static void Main()
-    {
-        int n;
-        if (!ReadInt(out n) || n < 0)
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int index = 0;
+        int n = int.Parse(input[index++]);
+        if (n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
@@ -45,52 +28,56 @@ class Program
 
         Node head = null;
         Node tail = null;
-        int previousValue = int.MinValue;
 
+        // Create the linked list.
         for (int i = 0; i < n; i++)
         {
-            int value;
-            if (!ReadInt(out value))
-            {
-                Console.WriteLine("INVALID INPUT");
-                return;
-            }
-
-            if (i > 0 && value < previousValue)
+            int value = int.Parse(input[index++]);
+            if (tail != null && value < tail.Data)
             {
                 Console.WriteLine("INPUT MUST BE SORTED");
                 return;
             }
 
             Node node = new Node(value);
-            if (head == null) head = node;
-            else tail.Next = node;
-            tail = node;
 
-            previousValue = value;
-        }
-
-        Node current = head;
-
-        while (current != null && current.Next != null)
-        {
-            if (current.Data == current.Next.Data)
-                current.Next = current.Next.Next;
+            if (head == null)
+                head = node;
             else
-                current = current.Next;
+                tail.Next = node;
+
+            tail = node;
         }
 
-        PrintList(head);
+        Node curr = head;
 
-        // Time Complexity: O(n)
-        // Extra Space: O(n) for the input list; duplicate removal uses O(1).
-    }
+        while (curr != null && curr.Next != null)
+        {
+            if (curr.Data == curr.Next.Data)
+                curr.Next = curr.Next.Next;
+            else
+                curr = curr.Next;
+        }
 
-    static void PrintList(Node head)
-    {
-        if (head == null) { Console.WriteLine("EMPTY"); return; }
-        List<int> values = new List<int>();
-        while (head != null) { values.Add(head.Data); head = head.Next; }
-        Console.WriteLine(string.Join(" ", values));
+        // Traverse and print the list.
+        if (head == null)
+            Console.WriteLine("EMPTY");
+        else
+        {
+            Node current = head;
+
+            while (current != null)
+            {
+                Console.Write(current.Data);
+                if (current.Next != null)
+                    Console.Write(" ");
+
+                current = current.Next;
+            }
+
+            Console.WriteLine();
+        }
     }
 }
+
+// Time: O(n); extra algorithm space: O(1).

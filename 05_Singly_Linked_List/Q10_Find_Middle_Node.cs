@@ -1,43 +1,26 @@
-// Q10 - Find the Middle Node
-// Input: n, followed by n integers.
-// Output: Value of the middle node.
-//
-// If n is even, this solution returns the SECOND middle node.
-// Example: 1 -> 2 -> 3 -> 4 returns 3.
-
 using System;
 
+// Input: n followed by n integers. Return the second middle for even n.
 class Node
 {
     public int Data;
     public Node Next;
-    public Node(int data) { Data = data; }
+
+    public Node(int data)
+    {
+        Data = data;
+    }
 }
 
-class Program
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null) return null;
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-        return tokens[tokenIndex++];
-    }
-
-    static bool ReadInt(out int value) { return int.TryParse(ReadToken(), out value); }
-
-    static void Main()
-    {
-        int n;
-        if (!ReadInt(out n) || n < 0)
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int index = 0;
+        int n = int.Parse(input[index++]);
+        if (n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
@@ -46,40 +29,35 @@ class Program
         Node head = null;
         Node tail = null;
 
+        // Create the linked list.
         for (int i = 0; i < n; i++)
         {
-            int value;
-            if (!ReadInt(out value))
-            {
-                Console.WriteLine("INVALID INPUT");
-                return;
-            }
-
+            int value = int.Parse(input[index++]);
             Node node = new Node(value);
-            if (head == null) head = node;
-            else tail.Next = node;
-            tail = node;
-        }
 
-        if (head == null)
-        {
-            Console.WriteLine("EMPTY");
-            return;
+            if (head == null)
+                head = node;
+            else
+                tail.Next = node;
+
+            tail = node;
         }
 
         Node slow = head;
         Node fast = head;
 
-        // Slow moves one step; fast moves two steps.
+        // Fast moves twice as quickly as slow.
         while (fast != null && fast.Next != null)
         {
             slow = slow.Next;
             fast = fast.Next.Next;
         }
 
-        Console.WriteLine(slow.Data);
-
-        // Time Complexity: O(n)
-        // Extra Space: O(1)
+        if (slow == null)
+            Console.WriteLine("EMPTY");
+        else
+            Console.WriteLine(slow.Data);
     }
 }
+
+// Time: O(n); extra algorithm space: O(1).
