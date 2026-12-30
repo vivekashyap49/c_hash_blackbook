@@ -70,8 +70,11 @@ class Program
         Node left = head;
         Node right = tail;
 
+        // Skipping duplicate groups can make the pointers cross by more
+        // than one node. Sorted values also detect that crossing.
         while (left != null && right != null &&
-               left != right && left != right.Next)
+               left != right && left != right.Next &&
+               left.Data <= right.Data)
         {
             long sum = (long)left.Data + right.Data;
 

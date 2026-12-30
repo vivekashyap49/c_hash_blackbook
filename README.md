@@ -26,7 +26,7 @@ Or copy only the selected question's code into Program.cs in a console project a
 Do not compile every question file together because each file intentionally has its own entry point.
 
 ## Coding conventions
-- Input is read from standard input using Console.ReadLine().
+- Input is read from standard input using Console.ReadLine() or Console.In.ReadToEnd(), depending on the program.
 - Output is written to standard output. No decorative prompts are printed, keeping solutions suitable for online judges and TCS NQT-style practice.
 - Every solution is a complete, independent C# program.
 - Code is beginner-friendly and includes comments explaining the logic and time/space complexity.
@@ -45,21 +45,28 @@ Do not compile every question file together because each file intentionally has 
 - [x] 2026 Batch Latest Questions — 7/7 programs added
 - [ ] Original PDF upload
 
-## Repository-wide static audit — 29 December 2026
+## Repository-wide verification — 30 December 2026
 
 - [x] All 148 C# source files across the 9 topic folders were inspected.
 - [x] No unmatched braces, parentheses, or brackets were detected by the source-structure check.
 - [x] Every inspected file contains a `Main()` entry point.
 - [x] Every inspected file contains standard-input and console-output calls.
 - [x] No common unfinished markers such as `TODO`, `NotImplementedException`, or `your code here` were detected.
-- [x] All 148 C# source files compiled successfully, one at a time, using the .NET 11 SDK in [GitHub Actions run #19](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52608015109). Result: 148 passed, 0 failed.
-- [x] All 148 C# source files have at least one end-to-end input/output regression case; all 148 passed in [GitHub Actions run #19](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52608015109).
-- [x] The regression suite now contains 213 cases: 148 baseline cases (one per source file) plus 65 additional boundary and edge-case tests. All 213 passed in [GitHub Actions run #19](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52608015109).
+- [x] All 148 C# source files compiled successfully, one at a time, using the .NET 11 SDK in [GitHub Actions run #21](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52662815605). Result: 148 passed, 0 failed.
+- [x] All 148 C# source files have at least one end-to-end input/output regression case; all 148 passed in [GitHub Actions run #21](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52662815605).
+- [x] The last successful run contained 233 cases: 148 baseline cases plus 85 additional tests. All 233 passed in [GitHub Actions run #21](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52662815605).
 - [ ] Continue adding randomized/property-based tests, stress tests, and problem-specific boundary cases. Passing a finite set of regression cases is not a complete correctness proof.
 - [x] Began algorithm-level review of Maths, Arrays, Strings, Story-Based PYQs, Singly/Doubly Linked Lists, Stack/Queue and Greedy and 2026 latest-question solutions. Fixed Q37 Pascal's Triangle overflow by using `BigInteger`; the change passed the 148-file CI compilation.
 - [ ] Original `DSA BLACKBOOK.pdf` upload remains pending. The 2.3 MB source PDF is available in the ChatGPT conversation, but the connected GitHub write route available here does not provide a direct binary-file upload operation.
 
-**Audit scope:** Structural inspection, individual compilation, and 213 runtime regression cases are complete. Every source file has at least one passing case; broader randomized and stress testing remains pending.
+**Audit scope:** At run #21, structural inspection, individual compilation, and 233 runtime regression cases passed. Every source file has at least one passing case; broader randomized and stress testing remains pending.
+
+## Follow-up correctness improvements
+
+- Corrected duplicate-group pointer crossing in DLL pair search (Q11).
+- Used BigInteger in maximum product subarray (Arrays Q47) to avoid Int64 overflow.
+- Simplified longest common prefix (Strings Q56) to a character-by-character scan, avoiding repeated substring copies.
+- Added 7 focused regression cases; the suite now contains 240 cases. Results for this new revision are pending CI. The previous successful run #21 verified 233 cases.
 
 ## Run regression tests on Windows
 

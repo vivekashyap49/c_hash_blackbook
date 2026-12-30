@@ -56,25 +56,33 @@ class Program
         for (int i = 0; i < n; i++)
             words[i] = ReadToken();
 
-        string prefix = words[0];
+        // Compare characters at the same position in every word.
+        // Stop at the first mismatch or when any word ends.
+        int prefixLength = 0;
 
-        // Compare the current prefix with each remaining word.
-        for (int i = 1; i < n; i++)
+        for (int position = 0; position < words[0].Length; position++)
         {
-            while (prefix.Length > 0 &&
-                   words[i].IndexOf(prefix, StringComparison.Ordinal) != 0)
+            char expected = words[0][position];
+            bool allMatch = true;
+
+            for (int i = 1; i < n; i++)
             {
-                // Remove the last character until the prefix matches.
-                prefix = prefix.Substring(0, prefix.Length - 1);
+                if (position >= words[i].Length || words[i][position] != expected)
+                {
+                    allMatch = false;
+                    break;
+                }
             }
 
-            if (prefix.Length == 0)
+            if (!allMatch)
                 break;
+
+            prefixLength++;
         }
 
-        Console.WriteLine(prefix);
+        Console.WriteLine(words[0].Substring(0, prefixLength));
 
-        // Time Complexity: O(n * m + m * m) in the worst case, including prefix copies.
-        // Extra Space: O(n * m) for storing the input strings.
+        // Time: O(n * m), where m is the shortest word length plus one.
+        // Extra space: O(1) for the scan, excluding input and output.
     }
 }

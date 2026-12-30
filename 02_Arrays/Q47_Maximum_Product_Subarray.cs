@@ -3,7 +3,7 @@
 // Prints only the answer for online-judge compatibility.
 
 using System;
-using System.Collections.Generic;
+using System.Numerics;
 
 class Program
 {
@@ -48,33 +48,34 @@ class Program
         if (n <= 0) { Console.WriteLine(0); return; }
 
         int[] numbers = ReadArray(n);
-        long maximumEndingHere = numbers[0];
-        long minimumEndingHere = numbers[0];
-        long answer = numbers[0];
+        BigInteger maximumEndingHere = numbers[0];
+        BigInteger minimumEndingHere = numbers[0];
+        BigInteger answer = numbers[0];
 
         for (int i = 1; i < n; i++)
         {
-            long value = numbers[i];
+            BigInteger value = numbers[i];
 
             // A negative number swaps the roles of maximum and minimum products.
             if (value < 0)
             {
-                long temporary = maximumEndingHere;
+                BigInteger temporary = maximumEndingHere;
                 maximumEndingHere = minimumEndingHere;
                 minimumEndingHere = temporary;
             }
 
-            long productWithMaximum = maximumEndingHere * value;
-            long productWithMinimum = minimumEndingHere * value;
+            BigInteger productWithMaximum = maximumEndingHere * value;
+            BigInteger productWithMinimum = minimumEndingHere * value;
 
-            maximumEndingHere = Math.Max(value, productWithMaximum);
-            minimumEndingHere = Math.Min(value, productWithMinimum);
+            maximumEndingHere = BigInteger.Max(value, productWithMaximum);
+            minimumEndingHere = BigInteger.Min(value, productWithMinimum);
 
             if (maximumEndingHere > answer)
                 answer = maximumEndingHere;
         }
 
-        // Time: O(n). Extra space: O(1), excluding the input array.
+        // O(n) arithmetic operations. BigInteger prevents product overflow.
+        // Extra memory depends on the number of digits in the products.
         Console.WriteLine(answer);
     }
 }
