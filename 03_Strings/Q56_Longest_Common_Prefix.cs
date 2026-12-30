@@ -1,88 +1,50 @@
-// Q56 - Longest Common Prefix
-// Input:
-// First line: n, the number of strings.
-// Next n tokens: the strings.
-// Output: The longest prefix common to every string, or an empty line.
-//
-// The strings are read as tokens, so they can be separated by spaces or new lines.
-
 using System;
 
-class Program
+// Input n followed by n words, separated by whitespace.
+class Solution
 {
-    static string[] inputTokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= inputTokens.Length)
-        {
-            string line = Console.ReadLine();
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
 
-            if (line == null)
-                return "";
+        int n = int.Parse(input[0]);
 
-            inputTokens = line.Split(
-                new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries
-            );
-
-            tokenIndex = 0;
-        }
-
-        string value = inputTokens[tokenIndex];
-        tokenIndex++;
-        return value;
-    }
-
-    static void Main()
-    {
-        int n;
-
-        if (!int.TryParse(ReadToken(), out n) || n < 0)
+        if (n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
-
         if (n == 0)
         {
             Console.WriteLine("");
             return;
         }
 
-        string[] words = new string[n];
+        string first = input[1];
+        int length = 0;
 
-        for (int i = 0; i < n; i++)
-            words[i] = ReadToken();
-
-        // Compare characters at the same position in every word.
-        // Stop at the first mismatch or when any word ends.
-        int prefixLength = 0;
-
-        for (int position = 0; position < words[0].Length; position++)
+        for (int i = 0; i < first.Length; i++)
         {
-            char expected = words[0][position];
-            bool allMatch = true;
+            bool match = true;
 
-            for (int i = 1; i < n; i++)
+            for (int j = 2; j <= n; j++)
             {
-                if (position >= words[i].Length || words[i][position] != expected)
+                if (i >= input[j].Length || first[i] != input[j][i])
                 {
-                    allMatch = false;
+                    match = false;
                     break;
                 }
             }
 
-            if (!allMatch)
+            if (!match)
                 break;
 
-            prefixLength++;
+            length++;
         }
 
-        Console.WriteLine(words[0].Substring(0, prefixLength));
-
-        // Time: O(n * m), where m is the shortest word length plus one.
-        // Extra space: O(1) for the scan, excluding input and output.
+        Console.WriteLine(first.Substring(0, length));
     }
 }
+
+// Time: O(n * m), m is shortest word length plus one; O(1) extra space excluding input and output.

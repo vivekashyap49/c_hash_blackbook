@@ -1,27 +1,13 @@
-// Q57 - Isomorphic Strings
-// Input:
-// First line: string s.
-// Second line: string t.
-// Output: true if the strings are isomorphic; otherwise false.
-//
-// Each character in s must always map to the same character in t.
-// Two different characters in s cannot map to the same character in t.
-
 using System;
 using System.Collections.Generic;
 
-class Program
+// Read two strings on separate lines; check one-to-one character mapping.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string s = Console.ReadLine();
-        string t = Console.ReadLine();
-
-        if (s == null)
-            s = "";
-
-        if (t == null)
-            t = "";
+        string s = Console.ReadLine() ?? "";
+        string t = Console.ReadLine() ?? "";
 
         if (s.Length != t.Length)
         {
@@ -29,47 +15,27 @@ class Program
             return;
         }
 
-        Dictionary<char, char> forwardMap = new Dictionary<char, char>();
-        Dictionary<char, char> reverseMap = new Dictionary<char, char>();
-        bool isIsomorphic = true;
+        Dictionary<char, char> map1 = new Dictionary<char, char>();
+        Dictionary<char, char> map2 = new Dictionary<char, char>();
 
         for (int i = 0; i < s.Length; i++)
         {
-            char firstCharacter = s[i];
-            char secondCharacter = t[i];
+            char a = s[i];
+            char b = t[i];
 
-            // Check whether this character from s was mapped before.
-            if (forwardMap.ContainsKey(firstCharacter))
+            if ((map1.ContainsKey(a) && map1[a] != b) ||
+                (map2.ContainsKey(b) && map2[b] != a))
             {
-                if (forwardMap[firstCharacter] != secondCharacter)
-                {
-                    isIsomorphic = false;
-                    break;
-                }
-            }
-            else
-            {
-                forwardMap.Add(firstCharacter, secondCharacter);
+                Console.WriteLine("false");
+                return;
             }
 
-            // Check the reverse mapping to prevent two characters mapping to one.
-            if (reverseMap.ContainsKey(secondCharacter))
-            {
-                if (reverseMap[secondCharacter] != firstCharacter)
-                {
-                    isIsomorphic = false;
-                    break;
-                }
-            }
-            else
-            {
-                reverseMap.Add(secondCharacter, firstCharacter);
-            }
+            map1[a] = b;
+            map2[b] = a;
         }
 
-        Console.WriteLine(isIsomorphic ? "true" : "false");
-
-        // Time Complexity: O(n) average
-        // Extra Space: O(n) for the character mappings.
+        Console.WriteLine("true");
     }
 }
+
+// Time: O(n) average; space: O(k) for distinct characters.

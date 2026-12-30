@@ -1,68 +1,34 @@
-// Q55 - Largest Odd Number in a String
-// Input: One line containing a non-negative integer as a string.
-// Output: The largest-valued odd-number substring without leading zeroes.
-//
-// Do not convert the complete string to int or long.
-// The number can be much larger than the range of built-in integer types.
-
 using System;
 
-class Program
+// Find the largest odd-number substring without leading zeroes.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string number = Console.ReadLine();
+        string s = Console.ReadLine() ?? "";
 
-        if (number == null)
-            number = "";
-
-        // Check that the input contains only decimal digits.
-        for (int i = 0; i < number.Length; i++)
+        foreach (char ch in s)
         {
-            if (number[i] < '0' || number[i] > '9')
+            if (ch < '0' || ch > '9')
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
         }
 
-        int lastOddIndex = -1;
+        int right = s.Length - 1;
 
-        // The largest possible odd substring ends at the last odd digit.
-        for (int i = number.Length - 1; i >= 0; i--)
-        {
-            int digit = number[i] - '0';
+        // Remove even digits from the end.
+        while (right >= 0 && (s[right] - '0') % 2 == 0)
+            right--;
 
-            if (digit % 2 != 0)
-            {
-                lastOddIndex = i;
-                break;
-            }
-        }
+        int left = 0;
 
-        if (lastOddIndex == -1)
-        {
-            // No odd digit means no odd-number substring exists.
-            Console.WriteLine("");
-            return;
-        }
+        while (left <= right && s[left] == '0')
+            left++;
 
-        // Take the longest prefix that ends at the last odd digit.
-        string answer = number.Substring(0, lastOddIndex + 1);
-
-        // Remove leading zeroes without converting the number to an integer.
-        int firstNonZeroIndex = 0;
-
-        while (firstNonZeroIndex < answer.Length &&
-               answer[firstNonZeroIndex] == '0')
-        {
-            firstNonZeroIndex++;
-        }
-
-        answer = answer.Substring(firstNonZeroIndex);
-        Console.WriteLine(answer);
-
-        // Time Complexity: O(n)
-        // Extra Space: O(n) for the resulting substring.
+        Console.WriteLine(s.Substring(left, right - left + 1));
     }
 }
+
+// Time: O(n); space: O(n) for the output.

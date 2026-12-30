@@ -1,79 +1,41 @@
-// Q60 - Sort Characters by Frequency
-// Input: One line containing the string.
-// Output: Unique characters in [character, character, ...] format.
-// Sort by decreasing frequency. If frequencies are equal, sort alphabetically.
-//
-// Example: tree -> [e, r, t]
-
 using System;
 using System.Collections.Generic;
 
-class Program
+// Print unique characters by descending frequency, breaking ties alphabetically.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string input = Console.ReadLine();
+        string s = Console.ReadLine() ?? "";
+        Dictionary<char, int> freq = new Dictionary<char, int>();
 
-        if (input == null)
-            input = "";
-
-        Dictionary<char, int> frequency = new Dictionary<char, int>();
-
-        // Count how many times each character appears.
-        for (int i = 0; i < input.Length; i++)
+        foreach (char ch in s)
         {
-            char character = input[i];
-
-            if (frequency.ContainsKey(character))
-                frequency[character]++;
+            if (freq.ContainsKey(ch))
+                freq[ch]++;
             else
-                frequency.Add(character, 1);
+                freq[ch] = 1;
         }
 
-        // Copy the unique characters into an array.
-        char[] uniqueCharacters = new char[frequency.Count];
-        int index = 0;
+        char[] arr = new char[freq.Count];
+        freq.Keys.CopyTo(arr, 0);
 
-        foreach (char character in frequency.Keys)
+        for (int i = 0; i < arr.Length; i++)
         {
-            uniqueCharacters[index] = character;
-            index++;
-        }
-
-        // Sort the characters:
-        // 1. Higher frequency comes first.
-        // 2. If frequencies are equal, smaller character comes first.
-        for (int i = 0; i < uniqueCharacters.Length; i++)
-        {
-            for (int j = i + 1; j < uniqueCharacters.Length; j++)
+            for (int j = i + 1; j < arr.Length; j++)
             {
-                char firstCharacter = uniqueCharacters[i];
-                char secondCharacter = uniqueCharacters[j];
-
-                bool shouldSwap = false;
-
-                if (frequency[secondCharacter] > frequency[firstCharacter])
+                if (freq[arr[j]] > freq[arr[i]] ||
+                    (freq[arr[j]] == freq[arr[i]] && arr[j] < arr[i]))
                 {
-                    shouldSwap = true;
-                }
-                else if (frequency[secondCharacter] == frequency[firstCharacter] &&
-                         secondCharacter < firstCharacter)
-                {
-                    shouldSwap = true;
-                }
-
-                if (shouldSwap)
-                {
-                    char temporary = uniqueCharacters[i];
-                    uniqueCharacters[i] = uniqueCharacters[j];
-                    uniqueCharacters[j] = temporary;
+                    char temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
                 }
             }
         }
 
-        Console.WriteLine("[" + string.Join(", ", uniqueCharacters) + "]");
-
-        // Time Complexity: O(n + k * k), where k is the number of unique characters.
-        // Extra Space: O(k) for the frequency table and result array.
+        Console.WriteLine("[" + string.Join(", ", arr) + "]");
     }
 }
+
+// Time: O(n + k^2); space: O(k), where k is the number of distinct characters.

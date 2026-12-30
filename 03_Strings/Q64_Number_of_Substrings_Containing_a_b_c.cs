@@ -1,62 +1,37 @@
-// Q64 - Number of Substrings Containing All Three Characters
-// Input: One line containing a string made only of 'a', 'b' and 'c'.
-// Output: Number of substrings that contain at least one a, one b and one c.
-//
-// We remember the most recent position of a, b and c.
-// At each index, all starting positions up to the earliest of these
-// three positions create valid substrings ending at the current index.
-
 using System;
 
-class Program
+// Count substrings containing a, b and c; input contains only these characters.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string s = Console.ReadLine();
+        string s = Console.ReadLine() ?? "";
 
-        if (s == null)
-            s = "";
-
-        int lastA = -1;
-        int lastB = -1;
-        int lastC = -1;
-
-        long totalSubstrings = 0;
+        int a = -1;
+        int b = -1;
+        int c = -1;
+        long count = 0;
 
         for (int i = 0; i < s.Length; i++)
         {
-            char currentCharacter = s[i];
-
-            if (currentCharacter == 'a')
-            {
-                lastA = i;
-            }
-            else if (currentCharacter == 'b')
-            {
-                lastB = i;
-            }
-            else if (currentCharacter == 'c')
-            {
-                lastC = i;
-            }
+            if (s[i] == 'a')
+                a = i;
+            else if (s[i] == 'b')
+                b = i;
+            else if (s[i] == 'c')
+                c = i;
             else
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
 
-            // If any character has not appeared yet, no valid substring
-            // can end at this position.
-            int earliestLastPosition = Math.Min(lastA, Math.Min(lastB, lastC));
-
-            if (earliestLastPosition != -1)
-                totalSubstrings = totalSubstrings + earliestLastPosition + 1;
+            // Any start at or before the earliest last position is valid.
+            count += Math.Min(a, Math.Min(b, c)) + 1;
         }
 
-        Console.WriteLine(totalSubstrings);
-
-        // long is used because the answer can be larger than an int.
-        // Time Complexity: O(n)
-        // Extra Space: O(1)
+        Console.WriteLine(count);
     }
 }
+
+// Time: O(n); extra space: O(1).

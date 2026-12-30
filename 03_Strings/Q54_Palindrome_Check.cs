@@ -1,41 +1,24 @@
-// Q54 - Palindrome Check
-// Input: One line containing the string.
-// Output: true if it is a palindrome; otherwise false.
-//
-// This solution checks the string exactly as given.
-// It is case-sensitive and does not remove spaces or punctuation.
-
 using System;
 
-class Program
+// Check if the input string is a palindrome (case-sensitive).
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string input = Console.ReadLine();
+        string s = Console.ReadLine() ?? "";
+        bool palindrome = true;
 
-        if (input == null)
-            input = "";
-
-        int left = 0;
-        int right = input.Length - 1;
-        bool isPalindrome = true;
-
-        // Compare the first and last characters, moving towards the centre.
-        while (left < right)
+        for (int i = 0; i < s.Length / 2; i++)
         {
-            if (input[left] != input[right])
+            if (s[i] != s[s.Length - 1 - i])
             {
-                isPalindrome = false;
+                palindrome = false;
                 break;
             }
-
-            left++;
-            right--;
         }
 
-        Console.WriteLine(isPalindrome ? "true" : "false");
-
-        // Time Complexity: O(n)
-        // Extra Space: O(1)
+        Console.WriteLine(palindrome ? "true" : "false");
     }
 }
+
+// Time: O(n); extra space: O(1).

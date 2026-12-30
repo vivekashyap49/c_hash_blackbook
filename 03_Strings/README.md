@@ -5,8 +5,8 @@ Source: `DSA BLACKBOOK.pdf`, questions 53–64 (12 questions).
 ## Coding style
 
 - Every question is a separate, complete C# console program.
-- Each file has its own `Main()`; compile/run one question file at a time.
-- Input is read from standard input using `Console.ReadLine()`.
+- Every file uses `class Solution` and `static void Main(string[] args)`; run one file at a time.
+- Read strings using `Console.ReadLine()`; Q56 reads whitespace-separated words using `Console.In.ReadToEnd()`.
 - No sample values are hardcoded and no unnecessary prompts are printed.
 - Comments explain the important steps and time/space complexity.
 - The solutions use beginner-friendly loops, conditions, arrays, dictionaries and sliding windows.
@@ -54,3 +54,7 @@ Do not compile all 12 files together because each file intentionally contains it
 - Q60: Characters are sorted by decreasing frequency. Equal-frequency characters are sorted in ascending character order. Output is shown as a bracketed list.
 - Q63: Character frequencies are respected, so repeated characters in `t` must also appear the required number of times in the selected window.
 - Q64: The input must contain only `a`, `b` and `c`. A `long` stores the answer because the substring count can exceed the range of `int`.
+
+## Simplified exam-style revision
+
+All 12 programs keep input, logic and output in Main, use shorter variable names, and retain the original output formatting and algorithms. Q56 preserves whitespace-separated input; finish input with Ctrl+Z then Enter on Windows or Ctrl+D on Unix when running interactively. Other questions use ordinary line input. Valid exam input is assumed, so malformed numeric input in Q56/Q62 may throw. The regression suite is unchanged; fresh CI verification is pending.

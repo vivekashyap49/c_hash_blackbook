@@ -1,27 +1,13 @@
-// Q59 - Valid Anagram
-// Input:
-// First line: string s.
-// Second line: string t.
-// Output: true if t is an anagram of s; otherwise false.
-//
-// Anagrams contain exactly the same characters with the same frequencies.
-// This solution is case-sensitive.
-
 using System;
 using System.Collections.Generic;
 
-class Program
+// Read two strings and check if their character frequencies match.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string s = Console.ReadLine();
-        string t = Console.ReadLine();
-
-        if (s == null)
-            s = "";
-
-        if (t == null)
-            t = "";
+        string s = Console.ReadLine() ?? "";
+        string t = Console.ReadLine() ?? "";
 
         if (s.Length != t.Length)
         {
@@ -29,39 +15,29 @@ class Program
             return;
         }
 
-        Dictionary<char, int> frequency = new Dictionary<char, int>();
+        Dictionary<char, int> freq = new Dictionary<char, int>();
 
-        // Count every character in the first string.
-        for (int i = 0; i < s.Length; i++)
+        foreach (char ch in s)
         {
-            char character = s[i];
-
-            if (frequency.ContainsKey(character))
-                frequency[character]++;
+            if (freq.ContainsKey(ch))
+                freq[ch]++;
             else
-                frequency.Add(character, 1);
+                freq[ch] = 1;
         }
 
-        // Use the second string to reduce those character counts.
-        for (int i = 0; i < t.Length; i++)
+        foreach (char ch in t)
         {
-            char character = t[i];
-
-            if (!frequency.ContainsKey(character))
+            if (!freq.ContainsKey(ch) || freq[ch] == 0)
             {
                 Console.WriteLine("false");
                 return;
             }
 
-            frequency[character]--;
-
-            if (frequency[character] == 0)
-                frequency.Remove(character);
+            freq[ch]--;
         }
 
-        Console.WriteLine(frequency.Count == 0 ? "true" : "false");
-
-        // Time Complexity: O(n) average
-        // Extra Space: O(k), where k is the number of distinct characters.
+        Console.WriteLine("true");
     }
 }
+
+// Time: O(n) average; space: O(k) for distinct characters.

@@ -31,7 +31,7 @@ Requested structure: `using System;`, `class Solution`, `static void Main(string
 
 - [x] 01_Maths — 16/16 rewritten; CI pending
 - [x] 02_Arrays — 36/36 rewritten; CI pending
-- [ ] 03_Strings — 12 programs
+- [x] 03_Strings — 12/12 rewritten; CI pending
 - [ ] 04_Story_Based_PYQs — 28 programs
 - [ ] 05_Singly_Linked_List — 20 programs
 - [ ] 06_Doubly_Linked_List — 12 programs

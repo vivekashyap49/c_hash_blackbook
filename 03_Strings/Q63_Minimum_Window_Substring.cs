@@ -1,113 +1,78 @@
-// Q63 - Minimum Window Substring
-// Input:
-// First line: string s.
-// Second line: string t.
-// Output: The smallest substring of s that contains every character of t,
-// including repeated characters. Print an empty line if no such window exists.
-//
-// Example: s = ADOBECODEBANC, t = ABC -> BANC
-
 using System;
 using System.Collections.Generic;
 
-class Program
+// Read s and t; find the smallest substring of s containing every character of t.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string s = Console.ReadLine();
-        string t = Console.ReadLine();
+        string s = Console.ReadLine() ?? "";
+        string t = Console.ReadLine() ?? "";
 
-        if (s == null)
-            s = "";
-
-        if (t == null)
-            t = "";
-
-        if (s.Length == 0 || t.Length == 0 || t.Length > s.Length)
+        if (t.Length == 0 || t.Length > s.Length)
         {
             Console.WriteLine("");
             return;
         }
 
-        Dictionary<char, int> requiredFrequency = new Dictionary<char, int>();
+        Dictionary<char, int> need = new Dictionary<char, int>();
+        Dictionary<char, int> window = new Dictionary<char, int>();
 
-        // Count how many times every character is needed from t.
-        for (int i = 0; i < t.Length; i++)
+        foreach (char ch in t)
         {
-            char character = t[i];
-
-            if (requiredFrequency.ContainsKey(character))
-                requiredFrequency[character]++;
+            if (need.ContainsKey(ch))
+                need[ch]++;
             else
-                requiredFrequency.Add(character, 1);
+                need[ch] = 1;
         }
 
-        Dictionary<char, int> windowFrequency = new Dictionary<char, int>();
-
-        int requiredCharacters = requiredFrequency.Count;
-        int formedCharacters = 0;
-
         int left = 0;
-        int minimumLength = int.MaxValue;
-        int minimumStart = 0;
+        int matched = 0;
+        int start = 0;
+        int min = int.MaxValue;
 
         for (int right = 0; right < s.Length; right++)
         {
-            char currentCharacter = s[right];
+            char ch = s[right];
 
-            // Count only characters that are required by t.
-            if (requiredFrequency.ContainsKey(currentCharacter))
+            if (need.ContainsKey(ch))
             {
-                if (windowFrequency.ContainsKey(currentCharacter))
-                    windowFrequency[currentCharacter]++;
+                if (window.ContainsKey(ch))
+                    window[ch]++;
                 else
-                    windowFrequency.Add(currentCharacter, 1);
+                    window[ch] = 1;
 
-                // A character is matched when its required count is reached.
-                if (windowFrequency[currentCharacter] == requiredFrequency[currentCharacter])
-                    formedCharacters++;
+                if (window[ch] == need[ch])
+                    matched++;
             }
 
-            // When all required characters are present, try to make
-            // the window smaller by moving its left side.
-            while (formedCharacters == requiredCharacters)
+            // Shrink the window while every required count is satisfied.
+            while (matched == need.Count)
             {
-                int currentLength = right - left + 1;
+                int length = right - left + 1;
 
-                if (currentLength < minimumLength)
+                if (length < min)
                 {
-                    minimumLength = currentLength;
-                    minimumStart = left;
+                    min = length;
+                    start = left;
                 }
 
-                char leftCharacter = s[left];
+                char old = s[left];
 
-                if (requiredFrequency.ContainsKey(leftCharacter))
+                if (need.ContainsKey(old))
                 {
-                    windowFrequency[leftCharacter]--;
+                    window[old]--;
 
-                    // The window is no longer valid if a required count
-                    // drops below the required frequency.
-                    if (windowFrequency[leftCharacter] <
-                        requiredFrequency[leftCharacter])
-                    {
-                        formedCharacters--;
-                    }
-
-                    if (windowFrequency[leftCharacter] == 0)
-                        windowFrequency.Remove(leftCharacter);
+                    if (window[old] < need[old])
+                        matched--;
                 }
 
                 left++;
             }
         }
 
-        if (minimumLength == int.MaxValue)
-            Console.WriteLine("");
-        else
-            Console.WriteLine(s.Substring(minimumStart, minimumLength));
-
-        // Time Complexity: O(n + m) average, where n = s.Length and m = t.Length.
-        // Extra Space: O(k), where k is the number of distinct characters in t.
+        Console.WriteLine(min == int.MaxValue ? "" : s.Substring(start, min));
     }
 }
+
+// Time: O(n + m) average; space: O(k) for distinct characters in t.

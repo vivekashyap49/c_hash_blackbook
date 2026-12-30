@@ -1,51 +1,30 @@
-// Q61 - Longest Substring Without Repeating Characters
-// Input: One line containing the string.
-// Output: Length of the longest substring that has no repeated characters.
-//
-// A substring must be continuous. We use a sliding window and remember
-// the most recent index of every character.
-
 using System;
 using System.Collections.Generic;
 
-class Program
+// Find the longest substring with no repeated character.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string input = Console.ReadLine();
-
-        if (input == null)
-            input = "";
-
-        Dictionary<char, int> lastSeenIndex = new Dictionary<char, int>();
+        string s = Console.ReadLine() ?? "";
+        Dictionary<char, int> last = new Dictionary<char, int>();
 
         int left = 0;
-        int maximumLength = 0;
+        int max = 0;
 
-        for (int right = 0; right < input.Length; right++)
+        for (int right = 0; right < s.Length; right++)
         {
-            char currentCharacter = input[right];
+            char ch = s[right];
 
-            // If this character is already inside the current window,
-            // move the left side just after its previous occurrence.
-            if (lastSeenIndex.ContainsKey(currentCharacter) &&
-                lastSeenIndex[currentCharacter] >= left)
-            {
-                left = lastSeenIndex[currentCharacter] + 1;
-            }
+            if (last.ContainsKey(ch) && last[ch] >= left)
+                left = last[ch] + 1;
 
-            // Update the most recent position of this character.
-            lastSeenIndex[currentCharacter] = right;
-
-            int currentLength = right - left + 1;
-
-            if (currentLength > maximumLength)
-                maximumLength = currentLength;
+            last[ch] = right;
+            max = Math.Max(max, right - left + 1);
         }
 
-        Console.WriteLine(maximumLength);
-
-        // Time Complexity: O(n) average
-        // Extra Space: O(k), where k is the number of distinct characters.
+        Console.WriteLine(max);
     }
 }
+
+// Time: O(n) average; space: O(k) for distinct characters.

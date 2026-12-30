@@ -1,42 +1,27 @@
-// Q53 - Reverse a String
-// Input: One line containing the string.
-// Output: The reversed string.
-//
-// C# strings cannot be changed character by character because strings are immutable.
-// We convert the string to a char array, then reverse that array using two pointers.
-
 using System;
 
-class Program
+// Reverse the input string.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string input = Console.ReadLine();
-
-        if (input == null)
-            input = "";
-
-        char[] characters = input.ToCharArray();
+        string s = Console.ReadLine() ?? "";
+        char[] arr = s.ToCharArray();
 
         int left = 0;
-        int right = characters.Length - 1;
+        int right = arr.Length - 1;
 
         while (left < right)
         {
-            // Swap the characters at the two ends.
-            char temporary = characters[left];
-            characters[left] = characters[right];
-            characters[right] = temporary;
-
+            char temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
             left++;
             right--;
         }
 
-        string reversedString = new string(characters);
-        Console.WriteLine(reversedString);
-
-        // Time Complexity: O(n)
-        // Extra Space: O(n) for converting the immutable string to char[].
-        // The reversal itself uses O(1) extra space.
+        Console.WriteLine(new string(arr));
     }
 }
+
+// Time: O(n); space: O(n) for the character array.
