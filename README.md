@@ -25,6 +25,22 @@ Or copy only the selected question's code into Program.cs in a console project a
 
 Do not compile every question file together because each file intentionally has its own entry point.
 
+## Beginner-style simplification pass
+
+Requested structure: `using System;`, `class Solution`, `static void Main(string[] args)`. Keep logic in Main for straightforward problems, use helpers/classes only when justified, assume well-formed exam input, retain essential numeric/domain safeguards and existing output formats.
+
+- [x] 01_Maths — 16/16 rewritten; CI pending
+- [ ] 02_Arrays — 36 programs
+- [ ] 03_Strings — 12 programs
+- [ ] 04_Story_Based_PYQs — 28 programs
+- [ ] 05_Singly_Linked_List — 20 programs
+- [ ] 06_Doubly_Linked_List — 12 programs
+- [ ] 07_Stack_and_Queue — 11 programs
+- [ ] 08_Greedy — 6 programs
+- [ ] 09_2026_Batch_Latest_Questions — 7 programs
+
+Run #24 below is the verified baseline **before** the simplification pass. Re-run the unchanged regression suite after each rewrite.
+
 ## Coding conventions
 - Input is read from standard input using Console.ReadLine() or Console.In.ReadToEnd(), depending on the program.
 - Output is written to standard output. No decorative prompts are printed, keeping solutions suitable for online judges and TCS NQT-style practice.

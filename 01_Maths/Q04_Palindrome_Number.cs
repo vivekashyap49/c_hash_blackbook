@@ -1,40 +1,22 @@
 using System;
 
-class Program
+// Check whether an integer is a palindrome.
+class Solution
 {
-    // Q4. Check whether an integer reads the same forward and backward.
-    // Input: one 32-bit integer n. Output: true or false.
-    static void Main()
+    static void Main(string[] args)
     {
-        string? input = Console.ReadLine();
+        int n = int.Parse(Console.ReadLine());
+        long num = n;
+        long reverse = 0;
 
-        if (!int.TryParse(input, out int n))
+        while (num > 0)
         {
-            Console.WriteLine("Invalid input");
-            return;
+            reverse = reverse * 10 + num % 10;
+            num /= 10;
         }
 
-        // Negative numbers are not palindromes.
-        if (n < 0)
-        {
-            Console.WriteLine("false");
-            return;
-        }
-
-        long original = n;
-        long remaining = n;
-        long reversed = 0;
-
-        while (remaining > 0)
-        {
-            long digit = remaining % 10;
-            reversed = reversed * 10 + digit;
-            remaining = remaining / 10;
-        }
-
-        Console.WriteLine(original == reversed ? "true" : "false");
+        Console.WriteLine(n == reverse ? "true" : "false");
     }
 }
 
-// Time: O(d), where d is the number of digits.
-// Space: O(1).
+// Time: O(d); space: O(1).

@@ -1,42 +1,30 @@
 using System;
 using System.Collections.Generic;
 
-class Program
+// Print primes from 1 to n.
+class Solution
 {
-    // Q14. Print every prime number in the inclusive range [1, n].
-    // Input: one integer n. Output example: [2, 3, 5, 7].
-    static void Main()
+    static void Main(string[] args)
     {
-        string? input = Console.ReadLine();
-
-        if (!int.TryParse(input, out int n) || n < 0)
+        int n = int.Parse(Console.ReadLine());
+        if (n < 0)
         {
             Console.WriteLine("Invalid input");
-            return;
-        }
-
-        if (n < 2)
-        {
-            Console.WriteLine("[]");
             return;
         }
 
         bool[] isPrime = new bool[n + 1];
 
         for (int i = 2; i <= n; i++)
-        {
             isPrime[i] = true;
-        }
 
-        // Sieve of Eratosthenes.
+        // Mark multiples of each prime.
         for (int i = 2; i <= n / i; i++)
         {
             if (isPrime[i])
             {
-                for (long j = (long)i * i; j <= n; j = j + i)
-                {
+                for (long j = (long)i * i; j <= n; j += i)
                     isPrime[(int)j] = false;
-                }
             }
         }
 
@@ -45,14 +33,11 @@ class Program
         for (int i = 2; i <= n; i++)
         {
             if (isPrime[i])
-            {
                 primes.Add(i);
-            }
         }
 
         Console.WriteLine("[" + string.Join(", ", primes) + "]");
     }
 }
 
-// Time: O(n log log n).
-// Space: O(n).
+// Time: O(n log log n); space: O(n).

@@ -1,16 +1,14 @@
 using System;
-using System.Collections.Generic;
 
-class Program
+// Count primes in each inclusive range L to R.
+class Solution
 {
-    // Q16. Count primes in each inclusive range [L, R].
-    // Input: q, followed by q pairs L R. Spaces and line breaks are accepted.
-    // Output: one prime count for each range.
-    static Queue<string> tokens = new Queue<string>();
-
-    static void Main()
+    static void Main(string[] args)
     {
-        if (!TryReadInt(out int q) || q < 0)
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int q = int.Parse(input[0]);
+        if (q < 0)
         {
             Console.WriteLine("Invalid input");
             return;
@@ -18,109 +16,54 @@ class Program
 
         int[] left = new int[q];
         int[] right = new int[q];
-        int maximumRight = 2;
+        int max = 2;
 
         for (int i = 0; i < q; i++)
         {
-            if (!TryReadInt(out left[i]) || !TryReadInt(out right[i]))
-            {
-                Console.WriteLine("Invalid input");
-                return;
-            }
-
-            if (right[i] > maximumRight)
-            {
-                maximumRight = right[i];
-            }
+            left[i] = int.Parse(input[2 * i + 1]);
+            right[i] = int.Parse(input[2 * i + 2]);
+            if (right[i] > max)
+                max = right[i];
         }
 
-        bool[] isPrime = BuildSieve(maximumRight);
+        bool[] isPrime = new bool[max + 1];
 
-        // prefix[i] = number of primes from 1 through i.
-        int[] prefix = new int[maximumRight + 1];
-
-        for (int i = 1; i <= maximumRight; i++)
-        {
-            prefix[i] = prefix[i - 1];
-
-            if (i >= 2 && isPrime[i])
-            {
-                prefix[i]++;
-            }
-        }
-
-        for (int i = 0; i < q; i++)
-        {
-            if (left[i] > right[i])
-            {
-                Console.WriteLine("Invalid range");
-                continue;
-            }
-
-            int start = Math.Max(2, left[i]);
-
-            if (start > right[i])
-            {
-                Console.WriteLine(0);
-            }
-            else
-            {
-                int count = prefix[right[i]] - prefix[start - 1];
-                Console.WriteLine(count);
-            }
-        }
-    }
-
-    // Reads integer tokens even when input values share a line.
-    static bool TryReadInt(out int value)
-    {
-        while (tokens.Count == 0)
-        {
-            string? line = Console.ReadLine();
-
-            if (line == null)
-            {
-                value = 0;
-                return false;
-            }
-
-            string[] parts = line.Split(
-                new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries
-            );
-
-            for (int i = 0; i < parts.Length; i++)
-            {
-                tokens.Enqueue(parts[i]);
-            }
-        }
-
-        return int.TryParse(tokens.Dequeue(), out value);
-    }
-
-    static bool[] BuildSieve(int limit)
-    {
-        bool[] isPrime = new bool[limit + 1];
-
-        for (int i = 2; i <= limit; i++)
-        {
+        for (int i = 2; i <= max; i++)
             isPrime[i] = true;
-        }
 
-        for (int i = 2; i <= limit / i; i++)
+        // Mark multiples of each prime.
+        for (int i = 2; i <= max / i; i++)
         {
             if (isPrime[i])
             {
-                for (long j = (long)i * i; j <= limit; j = j + i)
-                {
+                for (long j = (long)i * i; j <= max; j += i)
                     isPrime[(int)j] = false;
-                }
             }
         }
 
-        return isPrime;
+        // prefix[i] is the number of primes from 1 through i.
+        int[] prefix = new int[max + 1];
+
+        for (int i = 1; i <= max; i++)
+        {
+            prefix[i] = prefix[i - 1];
+            if (isPrime[i])
+                prefix[i]++;
+        }
+
+        for (int i = 0; i < q; i++)
+        {
+            int l = Math.Max(2, left[i]);
+            int r = right[i];
+
+            if (left[i] > r)
+                Console.WriteLine("Invalid range");
+            else if (l > r)
+                Console.WriteLine(0);
+            else
+                Console.WriteLine(prefix[r] - prefix[l - 1]);
+        }
     }
 }
 
-// Time: O(M log log M + q), where M is the largest right endpoint.
-// Space: O(M + q).
+// Time: O(M log log M + q); space: O(M + q).

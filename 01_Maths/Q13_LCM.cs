@@ -1,20 +1,14 @@
 using System;
-using System.Collections.Generic;
 
-class Program
+// Find LCM of two 32-bit integers (same or separate lines).
+class Solution
 {
-    // Q13. Find the Least Common Multiple of two integers.
-    // Input: two 32-bit integers, same line or separate lines.
-    // Output: non-negative LCM.
-    static Queue<string> tokens = new Queue<string>();
-
-    static void Main()
+    static void Main(string[] args)
     {
-        if (!TryReadInt(out int a) || !TryReadInt(out int b))
-        {
-            Console.WriteLine("Invalid input");
-            return;
-        }
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        long a = Math.Abs((long)int.Parse(input[0]));
+        long b = Math.Abs((long)int.Parse(input[1]));
 
         if (a == 0 || b == 0)
         {
@@ -22,51 +16,20 @@ class Program
             return;
         }
 
-        long x = Math.Abs((long)a);
-        long y = Math.Abs((long)b);
-        long first = x;
-        long second = y;
+        long x = a;
+        long y = b;
 
-        // Find GCD using Euclid's algorithm.
-        while (second != 0)
+        while (y != 0)
         {
-            long remainder = first % second;
-            first = second;
-            second = remainder;
+            long temp = x % y;
+            x = y;
+            y = temp;
         }
 
-        // Divide before multiplying to reduce overflow risk.
-        long lcm = (x / first) * y;
-
+        // Divide before multiplying to avoid overflow.
+        long lcm = (a / x) * b;
         Console.WriteLine(lcm);
-    }
-
-    static bool TryReadInt(out int value)
-    {
-        while (tokens.Count == 0)
-        {
-            string? line = Console.ReadLine();
-
-            if (line == null)
-            {
-                value = 0;
-                return false;
-            }
-
-            string[] parts = line.Split(
-                new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries
-            );
-
-            for (int i = 0; i < parts.Length; i++)
-            {
-                tokens.Enqueue(parts[i]);
-            }
-        }
-
-        return int.TryParse(tokens.Dequeue(), out value);
     }
 }
 
-// Time: O(log(min(a, b))).
-// Space: O(1), excluding the small input-token queue.
+// Time: O(log(min(a, b))); space: O(1) apart from input.

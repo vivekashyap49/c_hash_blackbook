@@ -1,59 +1,36 @@
 using System;
 using System.Numerics;
 
-class Program
+// Check whether a number is an Armstrong number.
+class Solution
 {
-    // Q8. Check whether n equals the sum of its digits raised
-    // to the power of the number of digits.
-    // Input: one non-negative integer n. Output: true or false.
-    static void Main()
+    static void Main(string[] args)
     {
-        string? input = Console.ReadLine();
-
-        if (!long.TryParse(input, out long n))
-        {
-            Console.WriteLine("Invalid input");
-            return;
-        }
-
+        long n = long.Parse(Console.ReadLine());
         if (n < 0)
         {
             Console.WriteLine("false");
             return;
         }
 
-        long remaining = n;
-        int digitCount = 0;
+        int digits = n.ToString().Length;
+        long num = n;
+        BigInteger sum = 0;
 
-        // Count digits. Zero has exactly one digit.
-        do
+        while (num > 0)
         {
-            digitCount++;
-            remaining = remaining / 10;
+            int digit = (int)(num % 10);
+            BigInteger power = 1;
+
+            for (int i = 0; i < digits; i++)
+                power *= digit;
+
+            sum += power;
+            num /= 10;
         }
-        while (remaining > 0);
-
-        remaining = n;
-        BigInteger sum = BigInteger.Zero;
-
-        do
-        {
-            int digit = (int)(remaining % 10);
-            BigInteger power = BigInteger.One;
-
-            for (int i = 0; i < digitCount; i++)
-            {
-                power = power * digit;
-            }
-
-            sum = sum + power;
-            remaining = remaining / 10;
-        }
-        while (remaining > 0);
 
         Console.WriteLine(sum == n ? "true" : "false");
     }
 }
 
-// Time: O(d^2) multiplications, where d is the number of digits.
-// Space: O(number of digits in the calculated sum).
+// Time: O(d^2) multiplications; space depends on the calculated digits.

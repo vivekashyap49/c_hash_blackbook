@@ -1,37 +1,24 @@
 using System;
 
-class Program
+// Count odd digits.
+class Solution
 {
-    // Q2. Count odd digits in an integer.
-    // Input: one 32-bit integer n. Output: count of odd digits.
-    static void Main()
+    static void Main(string[] args)
     {
-        string? input = Console.ReadLine();
+        int n = int.Parse(Console.ReadLine());
+        long num = Math.Abs((long)n);
+        int count = 0;
 
-        if (!int.TryParse(input, out int n))
+        while (num > 0)
         {
-            Console.WriteLine("Invalid input");
-            return;
+            if ((num % 10) % 2 != 0)
+                count++;
+
+            num /= 10;
         }
 
-        long remaining = Math.Abs((long)n);
-        int oddCount = 0;
-
-        while (remaining > 0)
-        {
-            long digit = remaining % 10;
-
-            if (digit % 2 != 0)
-            {
-                oddCount++;
-            }
-
-            remaining = remaining / 10;
-        }
-
-        Console.WriteLine(oddCount);
+        Console.WriteLine(count);
     }
 }
 
-// Time: O(d), where d is the number of digits.
-// Space: O(1).
+// Time: O(d); space: O(1).

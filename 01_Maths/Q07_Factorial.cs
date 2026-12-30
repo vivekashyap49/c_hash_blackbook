@@ -1,31 +1,25 @@
 using System;
 using System.Numerics;
 
-class Program
+// Calculate n factorial.
+class Solution
 {
-    // Q7. Calculate n factorial (n!).
-    // Input: one non-negative integer n. Output: n!.
-    static void Main()
+    static void Main(string[] args)
     {
-        string? input = Console.ReadLine();
-
-        if (!int.TryParse(input, out int n) || n < 0)
+        int n = int.Parse(Console.ReadLine());
+        if (n < 0)
         {
             Console.WriteLine("Invalid input");
             return;
         }
 
-        // BigInteger stores factorial values without fixed-width overflow.
-        BigInteger factorial = BigInteger.One;
+        BigInteger factorial = 1;
 
-        for (int i = 2; i <= n; i++)
-        {
-            factorial = factorial * i;
-        }
+        for (long i = 2; i <= n; i++)
+            factorial *= i;
 
         Console.WriteLine(factorial);
     }
 }
 
-// Time: O(n) multiplications.
-// Space: O(number of digits in n!).
+// Time: O(n) multiplications; space depends on the digits of n!.

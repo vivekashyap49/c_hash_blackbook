@@ -1,62 +1,26 @@
 using System;
-using System.Collections.Generic;
+using System.Numerics;
 
-class Program
+// Find GCD of two integers (same or separate lines).
+class Solution
 {
-    // Q12. Find the Greatest Common Divisor of two integers.
-    // Input: two integers. They may be on the same line or separate lines.
-    // Output: non-negative GCD.
-    static Queue<string> tokens = new Queue<string>();
-
-    static void Main()
+    static void Main(string[] args)
     {
-        if (!TryReadLong(out long a) || !TryReadLong(out long b))
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        BigInteger a = BigInteger.Abs(long.Parse(input[0]));
+        BigInteger b = BigInteger.Abs(long.Parse(input[1]));
+
+        // Euclidean algorithm; BigInteger also handles long.MinValue.
+        while (b != 0)
         {
-            Console.WriteLine("Invalid input");
-            return;
+            BigInteger temp = a % b;
+            a = b;
+            b = temp;
         }
 
-        // Convert to unsigned magnitudes safely, even for long.MinValue.
-        ulong x = a < 0 ? (ulong)(-(a + 1)) + 1 : (ulong)a;
-        ulong y = b < 0 ? (ulong)(-(b + 1)) + 1 : (ulong)b;
-
-        // Euclidean algorithm.
-        while (y != 0)
-        {
-            ulong remainder = x % y;
-            x = y;
-            y = remainder;
-        }
-
-        Console.WriteLine(x);
-    }
-
-    static bool TryReadLong(out long value)
-    {
-        while (tokens.Count == 0)
-        {
-            string? line = Console.ReadLine();
-
-            if (line == null)
-            {
-                value = 0;
-                return false;
-            }
-
-            string[] parts = line.Split(
-                new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries
-            );
-
-            for (int i = 0; i < parts.Length; i++)
-            {
-                tokens.Enqueue(parts[i]);
-            }
-        }
-
-        return long.TryParse(tokens.Dequeue(), out value);
+        Console.WriteLine(a);
     }
 }
 
-// Time: O(log(min(a, b))).
-// Space: O(1), excluding the small input-token queue.
+// Time: O(log(min(|a|, |b|))) divisions for nonzero inputs.

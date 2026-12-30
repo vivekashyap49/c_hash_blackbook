@@ -1,37 +1,25 @@
 using System;
 
-class Program
+// Reverse a number, preserving its sign.
+class Solution
 {
-    // Q3. Reverse the digits of an integer. The sign is preserved.
-    // Input: one 32-bit integer n. Output: reversed number.
-    static void Main()
+    static void Main(string[] args)
     {
-        string? input = Console.ReadLine();
+        int n = int.Parse(Console.ReadLine());
+        long num = Math.Abs((long)n);
+        long reverse = 0;
 
-        if (!int.TryParse(input, out int n))
+        while (num > 0)
         {
-            Console.WriteLine("Invalid input");
-            return;
-        }
-
-        long remaining = Math.Abs((long)n);
-        long reversed = 0;
-
-        while (remaining > 0)
-        {
-            long digit = remaining % 10;
-            reversed = reversed * 10 + digit;
-            remaining = remaining / 10;
+            reverse = reverse * 10 + num % 10;
+            num /= 10;
         }
 
         if (n < 0)
-        {
-            reversed = -reversed;
-        }
+            reverse = -reverse;
 
-        Console.WriteLine(reversed);
+        Console.WriteLine(reverse);
     }
 }
 
-// Time: O(d), where d is the number of digits.
-// Space: O(1).
+// Time: O(d); space: O(1).
