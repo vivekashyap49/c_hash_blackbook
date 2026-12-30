@@ -3,48 +3,16 @@
 // Prints only the answer for online-judge compatibility.
 
 using System;
-using System.Collections.Generic;
 
-class Program
+class Solution
 {
-    // Reads integers separated by spaces or new lines.
-    static string[] inputTokens = new string[0];
-    static int tokenIndex = 0;
-
-    static int ReadInt()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= inputTokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null)
-                throw new InvalidOperationException("Not enough input was provided.");
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int inputIndex = 0;
 
-            inputTokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-
-        int value = int.Parse(inputTokens[tokenIndex]);
-        tokenIndex++;
-        return value;
-    }
-
-    static int[] ReadArray(int size)
-    {
-        int[] array = new int[size];
-        for (int i = 0; i < size; i++)
-            array[i] = ReadInt();
-        return array;
-    }
-
-    static void PrintArray(int[] array)
-    {
-        Console.WriteLine(string.Join(" ", array));
-    }
-
-    static void Main()
-    {
-        int n = ReadInt();
+        int n = int.Parse(input[inputIndex++]);
         if (n < 0) { Console.WriteLine("INVALID INPUT"); return; }
 
         int[,] matrix = new int[n, n];
@@ -52,7 +20,7 @@ class Program
         for (int row = 0; row < n; row++)
         {
             for (int column = 0; column < n; column++)
-                matrix[row, column] = ReadInt();
+                matrix[row, column] = int.Parse(input[inputIndex++]);
         }
 
         // Step 1: Transpose the matrix.
