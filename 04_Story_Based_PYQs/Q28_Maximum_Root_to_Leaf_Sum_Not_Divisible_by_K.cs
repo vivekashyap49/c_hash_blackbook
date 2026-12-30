@@ -1,86 +1,56 @@
-// Q28 - Maximum Root-to-Leaf Path Sum Not Divisible by K
-// Input:
-// N
-// N positive node values (nodes are numbered 1 to N)
-// N-1 edges, each containing two node numbers u and v
-// K (positive divisor)
-// Output: Maximum root-to-leaf path sum that is NOT divisible by K.
-// If no such path exists, print -1.
-//
-// The tree is rooted at node 1.
-// An iterative DFS is used to avoid recursion-depth problems for N up to 100,000.
-
 using System;
 using System.Collections.Generic;
 
+// Input: N, N positive node values, N-1 undirected edges, and K. Root is node 1.
 class State
 {
     public int Node;
-    public int Parent;
-    public long PathSum;
+    public long Sum;
 
-    public State(int node, int parent, long pathSum)
+    public State(int node, long sum)
     {
         Node = node;
-        Parent = parent;
-        PathSum = pathSum;
+        Sum = sum;
     }
 }
 
-class Program
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null)
-                return "";
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int index = 0;
+        int n = int.Parse(input[index++]);
 
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-
-        return tokens[tokenIndex++];
-    }
-
-    static void Main()
-    {
-        int n;
-
-        if (!int.TryParse(ReadToken(), out n) || n <= 0 || n > 100000)
+        if (n <= 0 || n > 100000)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        long[] values = new long[n + 1];
+        long[] a = new long[n + 1];
+        List<int>[] graph = new List<int>[n + 1];
 
         for (int i = 1; i <= n; i++)
         {
-            if (!long.TryParse(ReadToken(), out values[i]) || values[i] <= 0)
+            a[i] = long.Parse(input[index++]);
+
+            if (a[i] <= 0)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
-        }
 
-        List<int>[] graph = new List<int>[n + 1];
-
-        for (int i = 1; i <= n; i++)
             graph[i] = new List<int>();
+        }
 
         for (int i = 0; i < n - 1; i++)
         {
-            int u, v;
+            int u = int.Parse(input[index++]);
+            int v = int.Parse(input[index++]);
 
-            if (!int.TryParse(ReadToken(), out u) ||
-                !int.TryParse(ReadToken(), out v) ||
-                u < 1 || u > n || v < 1 || v > n || u == v)
+            if (u < 1 || u > n || v < 1 || v > n || u == v)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
@@ -90,69 +60,47 @@ class Program
             graph[v].Add(u);
         }
 
-        long k;
-
-        if (!long.TryParse(ReadToken(), out k) || k <= 0)
+        long k = long.Parse(input[index++]);
+        if (k <= 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        // Each stack item stores the current node, its parent and path sum.
+        // Iterative DFS avoids stack overflow on deep trees.
         Stack<State> stack = new Stack<State>();
-
         bool[] visited = new bool[n + 1];
 
-        stack.Push(new State(1, 0, values[1]));
+        stack.Push(new State(1, a[1]));
         visited[1] = true;
-
         int visitedCount = 0;
-        long maximumValidSum = -1;
+        long max = -1;
 
         while (stack.Count > 0)
         {
-            State state = stack.Pop();
-
-            int node = state.Node;
-            int parent = state.Parent;
-            long pathSum = state.PathSum;
-
+            State current = stack.Pop();
             visitedCount++;
+            bool leaf = true;
 
-            int childrenFound = 0;
-
-            for (int i = 0; i < graph[node].Count; i++)
+            foreach (int next in graph[current.Node])
             {
-                int nextNode = graph[node][i];
-
-                if (nextNode == parent || visited[nextNode])
+                if (visited[next])
                     continue;
 
-                visited[nextNode] = true;
-                childrenFound++;
-
-                long newPathSum = pathSum + values[nextNode];
-
-                stack.Push(new State(nextNode, node, newPathSum));
+                leaf = false;
+                visited[next] = true;
+                stack.Push(new State(next, current.Sum + a[next]));
             }
 
-            // A node with no unvisited child is a leaf in this traversal.
-            if (childrenFound == 0 && pathSum % k != 0)
-            {
-                if (pathSum > maximumValidSum)
-                    maximumValidSum = pathSum;
-            }
+            if (leaf && current.Sum % k != 0)
+                max = Math.Max(max, current.Sum);
         }
 
         if (visitedCount != n)
-        {
             Console.WriteLine("INVALID INPUT");
-            return;
-        }
-
-        Console.WriteLine(maximumValidSum);
-
-        // Time Complexity: O(N) for a tree with N nodes and N-1 edges.
-        // Extra Space: O(N) for the adjacency lists, visited array and DFS stack.
+        else
+            Console.WriteLine(max);
     }
 }
+
+// Time: O(n); space: O(n).

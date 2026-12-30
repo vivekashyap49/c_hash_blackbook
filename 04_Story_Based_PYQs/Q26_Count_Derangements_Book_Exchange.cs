@@ -1,49 +1,29 @@
-// Q26 - Count Book Exchanges (Derangements)
-// Input: Number of books/students N (1 <= N <= 1,000,000).
-// Output: Number of ways in which nobody receives their own book,
-// modulo 100000007.
-//
-// This is the derangement recurrence:
-// D(0) = 1, D(1) = 0
-// D(n) = (n - 1) * (D(n - 1) + D(n - 2))
-
 using System;
 
-class Program
+// Input: N from 1 through 1000000. Modulus is 100000007.
+class Solution
 {
-    const long MOD = 100000007;
-
-    static void Main()
+    static void Main(string[] args)
     {
-        int n;
-
-        if (!int.TryParse(Console.ReadLine(), out n) ||
-            n < 1 || n > 1000000)
+        if (!int.TryParse(Console.ReadLine(), out int n) || n < 1 || n > 1000000)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        if (n == 1)
-        {
-            Console.WriteLine(0);
-            return;
-        }
-
-        long previousTwo = 1; // D(0)
-        long previousOne = 0; // D(1)
+        const long MOD = 100000007;
+        long a = 1; // D(0)
+        long b = 0; // D(1)
 
         for (int i = 2; i <= n; i++)
         {
-            long current = ((i - 1) * (previousOne + previousTwo)) % MOD;
-
-            previousTwo = previousOne;
-            previousOne = current;
+            long c = (i - 1) * (a + b) % MOD;
+            a = b;
+            b = c;
         }
 
-        Console.WriteLine(previousOne);
-
-        // Time Complexity: O(n)
-        // Extra Space: O(1)
+        Console.WriteLine(b);
     }
 }
+
+// Time: O(n); space: O(1).

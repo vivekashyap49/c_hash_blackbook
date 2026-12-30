@@ -1,44 +1,28 @@
-// Q04 - Merge Two Sorted Arrays
-// Input:
-// m n
-// m integers of the first sorted array
-// n integers of the second sorted array
-// Output: The merged sorted array.
-//
-// We fill the first array from the back so that its original values
-// are not overwritten before they are used.
-
 using System;
 
+// Input: m n, then m values of first sorted array and n of second.
 class Solution
 {
     static void Main(string[] args)
     {
-        string[] tokens = Console.In.ReadToEnd().Split(
+        string[] input = Console.In.ReadToEnd().Split(
             (char[])null, StringSplitOptions.RemoveEmptyEntries);
-        int index = 0;
-
-        int m, n;
-
-        if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out m) ||
-            !int.TryParse((index < tokens.Length ? tokens[index++] : ""), out n) || m < 0 || n < 0)
+        int m = int.Parse(input[0]);
+        int n = int.Parse(input[1]);
+        if (m < 0 || n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        int[] first = new int[m + n];
-        int[] second = new int[n];
+        int[] a = new int[m + n];
+        int[] b = new int[n];
+        int index = 2;
 
         for (int i = 0; i < m; i++)
         {
-            if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out first[i]))
-            {
-                Console.WriteLine("INVALID INPUT");
-                return;
-            }
-
-            if (i > 0 && first[i] < first[i - 1])
+            a[i] = int.Parse(input[index++]);
+            if (i > 0 && a[i] < a[i - 1])
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
@@ -47,34 +31,29 @@ class Solution
 
         for (int i = 0; i < n; i++)
         {
-            if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out second[i]))
-            {
-                Console.WriteLine("INVALID INPUT");
-                return;
-            }
-
-            if (i > 0 && second[i] < second[i - 1])
+            b[i] = int.Parse(input[index++]);
+            if (i > 0 && b[i] < b[i - 1])
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
         }
 
-        int firstIndex = m - 1;
-        int secondIndex = n - 1;
-        int writeIndex = m + n - 1;
+        int left = m - 1;
+        int right = n - 1;
+        int pos = m + n - 1;
 
-        while (secondIndex >= 0)
+        // Fill the first array from the back.
+        while (right >= 0)
         {
-            if (firstIndex >= 0 && first[firstIndex] > second[secondIndex])
-                first[writeIndex--] = first[firstIndex--];
+            if (left >= 0 && a[left] > b[right])
+                a[pos--] = a[left--];
             else
-                first[writeIndex--] = second[secondIndex--];
+                a[pos--] = b[right--];
         }
 
-        Console.WriteLine(string.Join(" ", first));
-
-        // Time Complexity: O(m + n)
-        // Extra Space: O(n) for the second array.
+        Console.WriteLine(string.Join(" ", a));
     }
 }
+
+// Time: O(m+n); extra algorithm space: O(1), excluding the arrays.

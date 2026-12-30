@@ -1,70 +1,34 @@
-// Q12 - Count Sundays in N Days
-// Input:
-// First line: starting day (sun, mon, tue, wed, thu, fri or sat).
-// Second line: number of days.
-// Output: Number of Sundays in those N days.
-
 using System;
 
-class Program
+// Input: starting weekday, then N on the next line.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string startDay = Console.ReadLine();
-        string daysLine = Console.ReadLine();
+        string day = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
+        string[] shortNames = { "sun", "mon", "tue", "wed", "thu", "fri", "sat" };
+        string[] fullNames = { "sunday", "monday", "tuesday", "wednesday",
+                               "thursday", "friday", "saturday" };
 
-        if (startDay == null || daysLine == null)
+        int start = Array.IndexOf(shortNames, day);
+        if (start == -1)
+            start = Array.IndexOf(fullNames, day);
+
+        if (!int.TryParse(Console.ReadLine(), out int n) || n < 0 || start == -1)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        startDay = startDay.Trim().ToLowerInvariant();
+        // Include day 0 and day N, matching the Blackbook sample.
+        int firstSunday = (7 - start) % 7;
+        int count = 0;
 
-        string[] shortDayNames = {
-            "sun", "mon", "tue", "wed", "thu", "fri", "sat"
-        };
+        if (firstSunday <= n)
+            count = 1 + (n - firstSunday) / 7;
 
-        string[] fullDayNames = {
-            "sunday", "monday", "tuesday", "wednesday",
-            "thursday", "friday", "saturday"
-        };
-
-        int startingIndex = -1;
-
-        for (int i = 0; i < shortDayNames.Length; i++)
-        {
-            if (startDay == shortDayNames[i] || startDay == fullDayNames[i])
-            {
-                startingIndex = i;
-                break;
-            }
-        }
-
-        int numberOfDays;
-
-        if (startingIndex == -1 ||
-            !int.TryParse(daysLine, out numberOfDays) ||
-            numberOfDays < 0)
-        {
-            Console.WriteLine("INVALID INPUT");
-            return;
-        }
-
-        // Find how many days we must move forward to reach the first Sunday.
-        int daysUntilSunday = (7 - startingIndex) % 7;
-        int sundayCount = 0;
-
-        // The Blackbook sample (mon, 13 -> 2) treats the starting day
-        // as day 0 and includes day N in the counting range.
-        if (daysUntilSunday <= numberOfDays)
-        {
-            sundayCount = 1 + (numberOfDays - daysUntilSunday) / 7;
-        }
-
-        Console.WriteLine(sundayCount);
-
-        // Time Complexity: O(1)
-        // Extra Space: O(1)
+        Console.WriteLine(count);
     }
 }
+
+// Time and space: O(1).

@@ -1,70 +1,49 @@
-// Q27 - Count Fake-Palindrome Substrings
-// Input: One uppercase string containing only A-Z.
-// Output: Number of substrings whose characters can be rearranged into a palindrome.
-//
-// A string can be rearranged into a palindrome when at most one character
-// has an odd frequency.
-//
-// We use a 26-bit mask to store which character frequencies are odd.
-
 using System;
 using System.Collections.Generic;
 
-class Program
+// Input: uppercase A-Z string. Count substrings that can form a palindrome.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string input = Console.ReadLine();
+        string s = Console.ReadLine() ?? "";
+        Dictionary<int, long> freq = new Dictionary<int, long>();
 
-        if (input == null)
-            input = "";
-
-        Dictionary<int, long> previousMasks = new Dictionary<int, long>();
-
-        // Before reading any characters, every frequency is even.
-        previousMasks[0] = 1;
-
+        freq[0] = 1;
         int mask = 0;
-        long answer = 0;
+        long count = 0;
 
-        for (int i = 0; i < input.Length; i++)
+        foreach (char ch in s)
         {
-            char current = input[i];
-
-            if (current < 'A' || current > 'Z')
+            if (ch < 'A' || ch > 'Z')
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
 
-            int bit = current - 'A';
+            // Each bit records whether a character count is odd.
+            mask ^= 1 << (ch - 'A');
 
-            // Toggle this character's parity.
-            mask = mask ^ (1 << bit);
+            if (freq.ContainsKey(mask))
+                count += freq[mask];
 
-            // Case 1: all character counts are even.
-            if (previousMasks.ContainsKey(mask))
-                answer += previousMasks[mask];
-
-            // Case 2: exactly one character has an odd count.
+            // At most one character may have odd frequency.
             for (int j = 0; j < 26; j++)
             {
-                int otherMask = mask ^ (1 << j);
+                int other = mask ^ (1 << j);
 
-                if (previousMasks.ContainsKey(otherMask))
-                    answer += previousMasks[otherMask];
+                if (freq.ContainsKey(other))
+                    count += freq[other];
             }
 
-            // Save this prefix mask for future substrings.
-            if (previousMasks.ContainsKey(mask))
-                previousMasks[mask]++;
+            if (freq.ContainsKey(mask))
+                freq[mask]++;
             else
-                previousMasks.Add(mask, 1);
+                freq[mask] = 1;
         }
 
-        Console.WriteLine(answer);
-
-        // Time Complexity: O(26 * n), which is efficient for n <= 200,000.
-        // Extra Space: O(n) for the prefix-mask frequency dictionary.
+        Console.WriteLine(count);
     }
 }
+
+// Time: O(26*n) average; space: O(n).

@@ -2,7 +2,7 @@
 
 Source: `DSA BLACKBOOK.pdf`, pages 35–56, questions Q1–Q28 (28 programs).
 
-Every question is implemented as a separate, beginner-friendly C# console program. Each file has its own `Main()`; compile or run only one question file at a time.
+Every question is implemented as a separate, beginner-friendly C# console program. Each program uses `class Solution` and `static void Main(string[] args)`; compile or run only one question file at a time.
 
 ## Completed questions
 
@@ -104,4 +104,8 @@ Do not compile all files together: every question file intentionally has its own
 - [x] All 28 source files created and present in the repository.
 - [x] Each file checked for a `Main()`, balanced braces and unfinished placeholders.
 - [x] Known ambiguous or inconsistent source examples documented above.
-- [ ] Actual C# compilation and execution: pending, because this environment has no `dotnet`, `csc` or `mcs` compiler installed.
+- [x] Original versions passed GitHub Actions run #31; the simplified revision awaits fresh CI verification.
+
+## Simplified exam-style revision
+
+All 28 programs use the requested Solution/Main structure. Unnecessary input helper methods have been removed; ordinary numeric input is assumed well-formed unless an explicit validation check is retained. For whitespace-token input, `Console.In.ReadToEnd()` accepts both spaces and newlines; finish interactive input with Ctrl+Z then Enter (Windows) or Ctrl+D (Unix). Text-line questions continue using `Console.ReadLine()`, including Q18's blank-line termination. Q28 retains a small State class for iterative DFS. Q06/Q09 cap consumption without overflowing the combined portion count. Q15 computes from half the wheel count and checks physical feasibility. Q21 counts boxes without overflowing an end index. Source-specific conventions and output strings remain unchanged. Complexity comments describe algorithm memory separately from input-token storage. The original regression suite is unchanged; fresh CI verification is pending.

@@ -1,61 +1,32 @@
-// Q25 - Count Handshakes in a Meeting
-// Input:
-// T (number of test cases), followed by T values of N.
-// Values may be separated by spaces or new lines.
-// Output: Number of unique handshakes for each test case.
-//
-// Every pair of different people shakes hands exactly once.
-// Formula: N * (N - 1) / 2
-
 using System;
 
-class Program
+// Input: T followed by T values of N (1 <= N < 1000000).
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null)
-                return "";
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int t = int.Parse(input[0]);
 
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-
-        return tokens[tokenIndex++];
-    }
-
-    static void Main()
-    {
-        int testCases;
-
-        if (!int.TryParse(ReadToken(), out testCases) || testCases < 0)
+        if (t < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        for (int i = 0; i < testCases; i++)
+        for (int i = 1; i <= t; i++)
         {
-            long people;
-
-            if (!long.TryParse(ReadToken(), out people) ||
-                people <= 0 || people >= 1000000)
+            long n = long.Parse(input[i]);
+            if (n <= 0 || n >= 1000000)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
 
-            long handshakes = people * (people - 1) / 2;
-            Console.WriteLine(handshakes);
+            Console.WriteLine(n * (n - 1) / 2);
         }
-
-        // Time Complexity: O(T)
-        // Extra Space: O(1), excluding the small input-token buffer.
     }
 }
+
+// Time: O(T); extra algorithm space: O(1).

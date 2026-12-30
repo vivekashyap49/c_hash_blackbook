@@ -1,22 +1,11 @@
-// Q17 - Washing Machine Time Estimate
-// Input: One integer weight in grams.
-// Output:
-// 0       -> Time Estimated: 0 minutes
-// 1-2000  -> Time Estimated: 25 minutes
-// 2001-4000 -> Time Estimated: 35 minutes
-// 4001-7000 -> Time Estimated: 45 minutes
-// Above 7000 -> OVERLOADED
-// Negative or non-integer input -> INVALID INPUT
-
 using System;
 
-class Program
+// Input: weight in grams. Invalid input and overload have separate outputs.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        int weight;
-
-        if (!int.TryParse(Console.ReadLine(), out weight) || weight < 0)
+        if (!int.TryParse(Console.ReadLine(), out int weight) || weight < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
@@ -28,20 +17,18 @@ class Program
             return;
         }
 
-        int minutes;
-
+        int time;
         if (weight == 0)
-            minutes = 0;
+            time = 0;
         else if (weight <= 2000)
-            minutes = 25;
+            time = 25;
         else if (weight <= 4000)
-            minutes = 35;
+            time = 35;
         else
-            minutes = 45;
+            time = 45;
 
-        Console.WriteLine("Time Estimated: " + minutes + " minutes");
-
-        // Time Complexity: O(1)
-        // Extra Space: O(1)
+        Console.WriteLine("Time Estimated: " + time + " minutes");
     }
 }
+
+// Time and space: O(1).

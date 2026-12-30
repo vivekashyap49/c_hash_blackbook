@@ -1,100 +1,63 @@
-// Q24 - Count Subsets With a Given Sum
-// Input:
-// T (number of test cases)
-// For each test case:
-// n
-// n integers
-// target sum
-// Output: Number of subsets with the target sum, modulo 1,000,000,007.
-//
-// Every array position is a separate item. Equal values at different positions
-// are treated as different choices.
-
 using System;
 
-class Program
+// Input: T; for each case n, n positive integers, and target sum.
+class Solution
 {
-    const long MOD = 1000000007;
-
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null)
-                return "";
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int index = 0;
+        int t = int.Parse(input[index++]);
+        const long MOD = 1000000007;
 
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-
-        return tokens[tokenIndex++];
-    }
-
-    static void Main()
-    {
-        int testCases;
-
-        if (!int.TryParse(ReadToken(), out testCases) || testCases < 0)
+        if (t < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        for (int test = 0; test < testCases; test++)
+        for (int test = 0; test < t; test++)
         {
-            int n;
-
-            if (!int.TryParse(ReadToken(), out n) || n < 0 || n > 1000)
+            int n = int.Parse(input[index++]);
+            if (n < 0 || n > 1000)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
 
-            int[] numbers = new int[n];
+            int[] a = new int[n];
 
             for (int i = 0; i < n; i++)
             {
-                if (!int.TryParse(ReadToken(), out numbers[i]) ||
-                    numbers[i] <= 0 || numbers[i] > 1000)
+                a[i] = int.Parse(input[index++]);
+                if (a[i] < 1 || a[i] > 1000)
                 {
                     Console.WriteLine("INVALID INPUT");
                     return;
                 }
             }
 
-            int target;
-
-            if (!int.TryParse(ReadToken(), out target) ||
-                target < 1 || target > 1000)
+            int target = int.Parse(input[index++]);
+            if (target < 1 || target > 1000)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
 
-            // dp[sum] stores how many subsets form this sum.
             long[] dp = new long[target + 1];
-            dp[0] = 1; // One way to make sum 0: choose no elements.
+            dp[0] = 1;
 
-            for (int i = 0; i < n; i++)
+            foreach (int value in a)
             {
-                int value = numbers[i];
-
-                // Go backwards so each array element is used at most once.
+                // Backward traversal prevents reusing the same item.
                 for (int sum = target; sum >= value; sum--)
-                {
                     dp[sum] = (dp[sum] + dp[sum - value]) % MOD;
-                }
             }
 
             Console.WriteLine(dp[target]);
         }
-
-        // Time Complexity: O(T * n * target) across all test cases.
-        // Extra Space: O(target) for the DP array in each test case.
     }
 }
+
+// Time: O(T*n*target); DP space: O(target).

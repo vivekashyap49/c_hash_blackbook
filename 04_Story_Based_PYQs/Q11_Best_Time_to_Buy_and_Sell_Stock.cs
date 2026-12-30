@@ -1,64 +1,38 @@
-// Q11 - Best Time to Buy and Sell Stock
-// Input: n, followed by n daily stock prices.
-// Output: Maximum profit from one buy followed by one later sell.
-// If no profit is possible, output 0.
-
 using System;
 
-class Program
+// Input: n, then n non-negative stock prices.
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null)
-                return "";
-
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-
-        return tokens[tokenIndex++];
-    }
-
-    static void Main()
-    {
-        int n;
-        if (!int.TryParse(ReadToken(), out n) || n <= 0)
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int n = int.Parse(input[0]);
+        if (n <= 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        long minimumPrice = long.MaxValue;
-        long maximumProfit = 0;
+        long min = long.MaxValue;
+        long profit = 0;
 
-        for (int i = 0; i < n; i++)
+        for (int i = 1; i <= n; i++)
         {
-            long price;
-            if (!long.TryParse(ReadToken(), out price) || price < 0)
+            long price = long.Parse(input[i]);
+
+            if (price < 0)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
 
-            if (price < minimumPrice)
-                minimumPrice = price;
-
-            long profit = price - minimumPrice;
-
-            if (profit > maximumProfit)
-                maximumProfit = profit;
+            min = Math.Min(min, price);
+            profit = Math.Max(profit, price - min);
         }
 
-        Console.WriteLine(maximumProfit);
-
-        // Time Complexity: O(n)
-        // Extra Space: O(1)
+        Console.WriteLine(profit);
     }
 }
+
+// Time: O(n); extra algorithm space: O(1).

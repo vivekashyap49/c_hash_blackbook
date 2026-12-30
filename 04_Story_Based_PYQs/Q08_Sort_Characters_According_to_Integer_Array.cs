@@ -1,24 +1,14 @@
-// Q08 - Sort One Array According to Another Array
-// Input:
-// n
-// n integers of array a
-// n single-character tokens of array b
-// Output: Characters of b in ascending order of their corresponding a values.
-// As required by the Blackbook, print a space after every character and no newline.
-//
-// If two values in a are equal, their original character order is preserved.
-
 using System;
 
+// Input: n, n integer keys, then n single-character tokens.
 class Solution
 {
     static void Main(string[] args)
     {
-        string[] tokens = Console.In.ReadToEnd().Split(
+        string[] input = Console.In.ReadToEnd().Split(
             (char[])null, StringSplitOptions.RemoveEmptyEntries);
-        int index = 0;
-
-        if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out int n) || n < 0)
+        int n = int.Parse(input[0]);
+        if (n < 0)
         {
             Console.Write("INVALID INPUT");
             return;
@@ -28,49 +18,40 @@ class Solution
         char[] b = new char[n];
 
         for (int i = 0; i < n; i++)
-        {
-            if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out a[i]))
-            {
-                Console.Write("INVALID INPUT");
-                return;
-            }
-        }
+            a[i] = int.Parse(input[i + 1]);
 
         for (int i = 0; i < n; i++)
         {
-            string token = (index < tokens.Length ? tokens[index++] : "");
-
+            string token = input[n + i + 1];
             if (token.Length != 1)
             {
                 Console.Write("INVALID INPUT");
                 return;
             }
-
             b[i] = token[0];
         }
 
-        // Stable insertion sort: move each (a[i], b[i]) pair together.
+        // Stable insertion sort: move each key and character together.
         for (int i = 1; i < n; i++)
         {
-            int keyValue = a[i];
-            char keyCharacter = b[i];
+            int key = a[i];
+            char ch = b[i];
             int j = i - 1;
 
-            while (j >= 0 && a[j] > keyValue)
+            while (j >= 0 && a[j] > key)
             {
                 a[j + 1] = a[j];
                 b[j + 1] = b[j];
                 j--;
             }
 
-            a[j + 1] = keyValue;
-            b[j + 1] = keyCharacter;
+            a[j + 1] = key;
+            b[j + 1] = ch;
         }
 
-        for (int i = 0; i < n; i++)
-            Console.Write(b[i] + " ");
-
-        // Time Complexity: O(n^2) for insertion sort.
-        // Extra Space: O(n) for the input arrays; sorting itself uses O(1).
+        foreach (char ch in b)
+            Console.Write(ch + " ");
     }
 }
+
+// Time: O(n^2); extra algorithm space: O(1), excluding input arrays.

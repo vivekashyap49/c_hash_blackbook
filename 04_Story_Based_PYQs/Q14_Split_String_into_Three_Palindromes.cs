@@ -1,24 +1,12 @@
-// Q14 - Split a String Into Exactly Three Palindromes
-// Input: One lowercase string.
-// Output: Three palindromic substrings, one per line.
-// If no valid split exists, print Impossible.
-//
-// We try the shortest possible first palindrome.
-// For that first split, we try the shortest possible second palindrome.
-// This follows the left-to-right rule in the Blackbook.
-
 using System;
 
-class Program
+// Input: one lowercase string of length at most 1000.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string word = Console.ReadLine();
-
-        if (word == null)
-            word = "";
-
-        int n = word.Length;
+        string s = Console.ReadLine() ?? "";
+        int n = s.Length;
 
         if (n < 3 || n > 1000)
         {
@@ -26,54 +14,46 @@ class Program
             return;
         }
 
-        for (int i = 0; i < n; i++)
+        foreach (char ch in s)
         {
-            if (word[i] < 'a' || word[i] > 'z')
+            if (ch < 'a' || ch > 'z')
             {
                 Console.WriteLine("Impossible");
                 return;
             }
         }
 
-        // palindrome[left, right] tells whether word[left..right] is a palindrome.
-        bool[,] palindrome = new bool[n, n];
+        // pal[i,j] is true if s from i through j is a palindrome.
+        bool[,] pal = new bool[n, n];
 
         for (int length = 1; length <= n; length++)
         {
-            for (int left = 0; left + length <= n; left++)
+            for (int i = 0; i + length <= n; i++)
             {
-                int right = left + length - 1;
-
-                if (word[left] == word[right] &&
-                    (length <= 2 || palindrome[left + 1, right - 1]))
-                {
-                    palindrome[left, right] = true;
-                }
+                int j = i + length - 1;
+                pal[i, j] = s[i] == s[j] && (length <= 2 || pal[i + 1, j - 1]);
             }
         }
 
-        // i is the end position (exclusive) of the first substring.
-        for (int i = 1; i <= n - 2; i++)
+        for (int i = 1; i < n - 1; i++)
         {
-            if (!palindrome[0, i - 1])
+            if (!pal[0, i - 1])
                 continue;
 
-            // j is the end position (exclusive) of the second substring.
-            for (int j = i + 1; j <= n - 1; j++)
+            for (int j = i + 1; j < n; j++)
             {
-                if (palindrome[i, j - 1] && palindrome[j, n - 1])
+                if (pal[i, j - 1] && pal[j, n - 1])
                 {
-                    Console.WriteLine(word.Substring(0, i));
-                    Console.WriteLine(word.Substring(i, j - i));
-                    Console.WriteLine(word.Substring(j));
+                    Console.WriteLine(s.Substring(0, i));
+                    Console.WriteLine(s.Substring(i, j - i));
+                    Console.WriteLine(s.Substring(j));
                     return;
                 }
             }
         }
 
         Console.WriteLine("Impossible");
-
-        // Time Complexity: O(n^2) to build the palindrome table and search splits.
-        // Extra Space: O(n^2) for the palindrome table.
     }
 }
+
+// Time: O(n^2); space: O(n^2).

@@ -1,74 +1,35 @@
-// Q23 - Check Whether an Array Is Special
-// Input: n, followed by n integers.
-// Output: true if every adjacent pair has different parity; otherwise false.
-//
-// Even and odd values must alternate.
-// A one-element array is special because it has no adjacent pair to violate the rule.
-
 using System;
 
-class Program
+// Input: n followed by n integers; adjacent values must have different parity.
+class Solution
 {
-    static string[] tokens = new string[0];
-    static int tokenIndex = 0;
-
-    static string ReadToken()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= tokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null)
-                return "";
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int n = int.Parse(input[0]);
 
-            tokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-
-        return tokens[tokenIndex++];
-    }
-
-    static void Main()
-    {
-        int n;
-
-        if (!int.TryParse(ReadToken(), out n) || n <= 0)
+        if (n <= 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        int previous;
-        if (!int.TryParse(ReadToken(), out previous))
+        int prev = int.Parse(input[1]);
+        bool special = true;
+
+        for (int i = 2; i <= n; i++)
         {
-            Console.WriteLine("INVALID INPUT");
-            return;
+            int current = int.Parse(input[i]);
+
+            if ((prev % 2 == 0) == (current % 2 == 0))
+                special = false;
+
+            prev = current;
         }
 
-        bool isSpecial = true;
-
-        for (int i = 1; i < n; i++)
-        {
-            int current;
-
-            if (!int.TryParse(ReadToken(), out current))
-            {
-                Console.WriteLine("INVALID INPUT");
-                return;
-            }
-
-            bool previousIsEven = previous % 2 == 0;
-            bool currentIsEven = current % 2 == 0;
-
-            if (previousIsEven == currentIsEven)
-                isSpecial = false;
-
-            previous = current;
-        }
-
-        Console.WriteLine(isSpecial ? "true" : "false");
-
-        // Time Complexity: O(n)
-        // Extra Space: O(1)
+        Console.WriteLine(special ? "true" : "false");
     }
 }
+
+// Time: O(n); extra algorithm space: O(1).

@@ -1,64 +1,40 @@
-// Q21 - Maximum Number of Aqua Curtains in One Box
-// Input:
-// First line: string containing only 'a' and 'b'.
-// Second line: positive integer L (box size).
-// Output: Maximum number of 'a' characters in any box.
-//
-// The last box may contain fewer than L characters and must also be checked.
-
 using System;
 
-class Program
+// Input: a/b string and positive box size on next line.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string curtains = Console.ReadLine();
-        string lengthLine = Console.ReadLine();
+        string s = Console.ReadLine() ?? "";
 
-        if (curtains == null || lengthLine == null)
+        if (!int.TryParse(Console.ReadLine(), out int size) || size <= 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        int boxSize;
+        int count = 0;
+        int max = 0;
 
-        if (!int.TryParse(lengthLine, out boxSize) || boxSize <= 0)
+        for (int i = 0; i < s.Length; i++)
         {
-            Console.WriteLine("INVALID INPUT");
-            return;
-        }
-
-        for (int i = 0; i < curtains.Length; i++)
-        {
-            if (curtains[i] != 'a' && curtains[i] != 'b')
+            if (s[i] == 'a')
+                count++;
+            else if (s[i] != 'b')
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
+
+            max = Math.Max(max, count);
+
+            // Reset at the end of each box.
+            if ((i + 1) % size == 0)
+                count = 0;
         }
 
-        int maximumA = 0;
-
-        // Process each box separately. The final partial box is included.
-        for (int start = 0; start < curtains.Length; start += boxSize)
-        {
-            int countA = 0;
-            int end = Math.Min(start + boxSize, curtains.Length);
-
-            for (int i = start; i < end; i++)
-            {
-                if (curtains[i] == 'a')
-                    countA++;
-            }
-
-            if (countA > maximumA)
-                maximumA = countA;
-        }
-
-        Console.WriteLine(maximumA);
-
-        // Time Complexity: O(n)
-        // Extra Space: O(1)
+        Console.WriteLine(max);
     }
 }
+
+// Time: O(n); extra space: O(1).

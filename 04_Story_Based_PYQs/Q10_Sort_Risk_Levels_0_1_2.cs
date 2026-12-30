@@ -1,31 +1,26 @@
-// Q10 - Sort Items by Risk Level (0, 1 and 2)
-// Input: n, followed by n integers. Every value must be 0, 1 or 2.
-// Output: The array sorted in ascending order.
-//
-// Dutch National Flag algorithm uses three pointers.
-
 using System;
 
+// Input: n followed by n values (0, 1 or 2).
 class Solution
 {
     static void Main(string[] args)
     {
-        string[] tokens = Console.In.ReadToEnd().Split(
+        string[] input = Console.In.ReadToEnd().Split(
             (char[])null, StringSplitOptions.RemoveEmptyEntries);
-        int index = 0;
-
-        if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out int n) || n < 0)
+        int n = int.Parse(input[0]);
+        if (n < 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        int[] arr = new int[n];
+        int[] a = new int[n];
 
         for (int i = 0; i < n; i++)
         {
-            if (!int.TryParse((index < tokens.Length ? tokens[index++] : ""), out arr[i]) ||
-                arr[i] < 0 || arr[i] > 2)
+            a[i] = int.Parse(input[i + 1]);
+
+            if (a[i] < 0 || a[i] > 2)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
@@ -33,36 +28,33 @@ class Solution
         }
 
         int low = 0;
-        int middle = 0;
+        int mid = 0;
         int high = n - 1;
 
-        while (middle <= high)
+        // Dutch national flag: zeros left, ones middle, twos right.
+        while (mid <= high)
         {
-            if (arr[middle] == 0)
+            if (a[mid] == 0)
             {
-                int temp = arr[low];
-                arr[low] = arr[middle];
-                arr[middle] = temp;
+                int temp = a[low];
+                a[low] = a[mid];
+                a[mid] = temp;
                 low++;
-                middle++;
+                mid++;
             }
-            else if (arr[middle] == 1)
-            {
-                middle++;
-            }
+            else if (a[mid] == 1)
+                mid++;
             else
             {
-                int temp = arr[middle];
-                arr[middle] = arr[high];
-                arr[high] = temp;
+                int temp = a[high];
+                a[high] = a[mid];
+                a[mid] = temp;
                 high--;
             }
         }
 
-        Console.WriteLine(string.Join(" ", arr));
-
-        // Time Complexity: O(n)
-        // Extra Space: O(1)
+        Console.WriteLine(string.Join(" ", a));
     }
-
 }
+
+// Time: O(n); extra algorithm space: O(1).

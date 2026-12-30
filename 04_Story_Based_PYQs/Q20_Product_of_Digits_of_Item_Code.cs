@@ -1,41 +1,34 @@
-// Q20 - Product of Digits of an Item Code
-// Input: A non-negative integer written as a string.
-// Output: Product of all its digits.
-//
-// BigInteger is used so the product does not overflow for long input values.
-
 using System;
 using System.Numerics;
 
-class Program
+// Input: non-negative integer written as a digit string.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        string number = Console.ReadLine();
+        string s = Console.ReadLine() ?? "";
 
-        if (number == null || number.Length == 0)
+        if (s.Length == 0)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        BigInteger product = BigInteger.One;
+        BigInteger product = 1;
 
-        for (int i = 0; i < number.Length; i++)
+        foreach (char ch in s)
         {
-            if (number[i] < '0' || number[i] > '9')
+            if (ch < '0' || ch > '9')
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
 
-            int digit = number[i] - '0';
-            product = product * digit;
+            product *= ch - '0';
         }
 
         Console.WriteLine(product);
-
-        // Time Complexity: O(d), where d is the number of digits.
-        // Extra Space: Depends on the size of the BigInteger result.
     }
 }
+
+// Time: O(d) multiplications; memory depends on product size.
