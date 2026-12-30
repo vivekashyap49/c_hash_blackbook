@@ -3,49 +3,17 @@
 // Prints only the answer for online-judge compatibility.
 
 using System;
-using System.Collections.Generic;
 
-class Program
+class Solution
 {
-    // Reads integers separated by spaces or new lines.
-    static string[] inputTokens = new string[0];
-    static int tokenIndex = 0;
-
-    static int ReadInt()
+    static void Main(string[] args)
     {
-        while (tokenIndex >= inputTokens.Length)
-        {
-            string line = Console.ReadLine();
-            if (line == null)
-                throw new InvalidOperationException("Not enough input was provided.");
+        string[] input = Console.In.ReadToEnd().Split(
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
+        int inputIndex = 0;
 
-            inputTokens = line.Split(new char[] { ' ', '\t' },
-                StringSplitOptions.RemoveEmptyEntries);
-            tokenIndex = 0;
-        }
-
-        int value = int.Parse(inputTokens[tokenIndex]);
-        tokenIndex++;
-        return value;
-    }
-
-    static int[] ReadArray(int size)
-    {
-        int[] array = new int[size];
-        for (int i = 0; i < size; i++)
-            array[i] = ReadInt();
-        return array;
-    }
-
-    static void PrintArray(int[] array)
-    {
-        Console.WriteLine(string.Join(" ", array));
-    }
-
-    static void Main()
-    {
-        int m = ReadInt();
-        int n = ReadInt();
+        int m = int.Parse(input[inputIndex++]);
+        int n = int.Parse(input[inputIndex++]);
 
         if (m < 0 || n < 0)
         {
@@ -58,9 +26,11 @@ class Program
         int[] first = new int[m + n];
 
         for (int i = 0; i < m; i++)
-            first[i] = ReadInt();
+            first[i] = int.Parse(input[inputIndex++]);
 
-        int[] second = ReadArray(n);
+        int[] second = new int[n];
+        for (int readIndex = 0; readIndex < second.Length; readIndex++)
+            second[readIndex] = int.Parse(input[inputIndex++]);
 
         int firstIndex = m - 1;
         int secondIndex = n - 1;
@@ -85,6 +55,6 @@ class Program
 
         // The final sorted array is stored in first.
         // Time: O(m + n). Extra space: O(n) for the second input array.
-        PrintArray(first);
+        Console.WriteLine(string.Join(" ", first));
     }
 }
