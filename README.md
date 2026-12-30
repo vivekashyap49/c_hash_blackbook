@@ -34,9 +34,9 @@ Requested structure: `using System;`, `class Solution`, `static void Main(string
 - [x] 03_Strings — 12/12 rewritten; CI passed
 - [x] 04_Story_Based_PYQs — 28/28 rewritten; CI passed
 - [x] 05_Singly_Linked_List — 20/20 rewritten; CI passed
-- [x] 06_Doubly_Linked_List — 12/12 rewritten; CI pending
+- [x] 06_Doubly_Linked_List — 12/12 rewritten; CI passed
 - [x] 07_Stack_and_Queue — 11/11 rewritten; CI pending
-- [ ] 08_Greedy — 6 programs
+- [x] 08_Greedy — 6/6 rewritten; CI pending
 - [ ] 09_2026_Batch_Latest_Questions — 7 programs
 
 Run #24 below is the verified baseline **before** the simplification pass. Re-run the unchanged regression suite after each rewrite.

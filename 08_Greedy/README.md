@@ -6,7 +6,7 @@ The Blackbook lists three Greedy problems. All three are implemented below as st
 
 ## Coding style
 
-- Every `.cs` file is a complete, standalone C# console program with its own `Main()`.
+- Every `.cs` file uses `class Solution` and `static void Main(string[] args)`.
 - Input is read from standard input; sample values are not hardcoded.
 - No decorative prompts are printed, so the solutions are suitable for online judges and TCS NQT-style practice.
 - Comments explain the greedy choice and time/space complexity.
@@ -175,4 +175,8 @@ Do not compile all six files together because each intentionally contains its ow
 - [x] 3 additional standard greedy problems added.
 - [x] Every source file checked for a `Main()` entry point, balanced braces and unfinished placeholders.
 - [x] Sample cases and input formats documented.
-- [ ] Actual C# compilation and execution: pending. Static checks are not a substitute for running the programs with a C# compiler.
+- [x] Original versions passed the regression suite; fresh verification of the simplified versions is pending.
+
+## Simplified exam-style revision
+
+All six programs use the requested Solution/Main structure. Shorter variables and direct loops remove redundant counters and branches. Activity, Item and Job classes are retained to keep related fields together when sorting. The greedy strategies, time complexities and output conventions remain unchanged. Jump Game retains long arithmetic to avoid overflow, and knapsack uses invariant culture for decimal input/output and rejects non-finite numeric inputs. Token-count checks use long arithmetic for combined lengths. Whitespace-separated input is read to EOF (Ctrl+Z then Enter on Windows, Ctrl+D on Unix for interactive use). Algorithmic space excludes input-token storage. Existing regression tests are unchanged; fresh CI verification is pending.

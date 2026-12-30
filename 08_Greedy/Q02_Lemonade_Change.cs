@@ -1,100 +1,58 @@
-// Q02 - Lemonade Change
-// Blackbook question.
-//
-// Each lemonade costs $5.
-// Customers pay in order using only $5, $10, or $20 bills.
-// Return true if correct change can be given to every customer.
-//
-// Input:
-// n
-// b1 b2 ... bn
-//
-// Output: true or false
-//
-// Example:
-// Input:
-// 5
-// 5 5 5 10 20
-// Output:
-// true
-
 using System;
 
-class Program
+// Input: n, then n bills of 5, 10 or 20. Each lemonade costs 5.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
         string[] input = Console.In.ReadToEnd().Split(
-            new char[] { ' ', '\n', '\r', '\t' },
-            StringSplitOptions.RemoveEmptyEntries);
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
 
-        int index = 0;
-        int n;
-
-        if (input.Length == 0 ||
-            !int.TryParse(input[index++], out n) ||
-            n < 0)
+        if (input.Length == 0 || !int.TryParse(input[0], out int n) ||
+            n < 0 || input.Length - 1 < n)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        if (input.Length - index < n)
+        int five = 0;
+        int ten = 0;
+
+        for (int i = 1; i <= n; i++)
         {
-            Console.WriteLine("INVALID INPUT");
-            return;
-        }
-
-        int fiveDollarBills = 0;
-        int tenDollarBills = 0;
-        bool canGiveChange = true;
-
-        for (int i = 0; i < n; i++)
-        {
-            int bill;
-
-            if (!int.TryParse(input[index++], out bill))
+            if (!int.TryParse(input[i], out int bill))
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
 
             if (bill == 5)
-            {
-                // No change is needed.
-                fiveDollarBills++;
-            }
+                five++;
             else if (bill == 10)
             {
-                // Give one $5 bill as change.
-                if (fiveDollarBills > 0)
+                if (five == 0)
                 {
-                    fiveDollarBills--;
-                    tenDollarBills++;
+                    Console.WriteLine("false");
+                    return;
                 }
-                else
-                {
-                    canGiveChange = false;
-                    break;
-                }
+
+                five--;
+                ten++;
             }
             else if (bill == 20)
             {
-                // Prefer one $10 and one $5 bill.
-                // Keep smaller bills when possible for future customers.
-                if (tenDollarBills > 0 && fiveDollarBills > 0)
+                // Prefer a ten and a five over three fives.
+                if (ten > 0 && five > 0)
                 {
-                    tenDollarBills--;
-                    fiveDollarBills--;
+                    ten--;
+                    five--;
                 }
-                else if (fiveDollarBills >= 3)
-                {
-                    fiveDollarBills -= 3;
-                }
+                else if (five >= 3)
+                    five -= 3;
                 else
                 {
-                    canGiveChange = false;
-                    break;
+                    Console.WriteLine("false");
+                    return;
                 }
             }
             else
@@ -104,9 +62,8 @@ class Program
             }
         }
 
-        Console.WriteLine(canGiveChange ? "true" : "false");
-
-        // Time Complexity: O(n), one pass through the customers.
-        // Extra Space: O(1), only two counters are maintained.
+        Console.WriteLine("true");
     }
 }
+
+// Time: O(n); extra algorithm space: O(1).

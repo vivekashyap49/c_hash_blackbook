@@ -1,49 +1,16 @@
-// Q01 - Assign Cookies
-// Blackbook question.
-//
-// Input:
-// n m
-// g1 g2 ... gn
-// s1 s2 ... sm
-//
-// n = number of children
-// m = number of cookies
-// gi = minimum cookie size required by child i
-// si = size of cookie i
-//
-// Output: Maximum number of children who can receive a suitable cookie.
-//
-// Example:
-// Input:
-// 3 2
-// 1 2 3
-// 1 1
-// Output:
-// 1
-
 using System;
 
-class Program
+// Input: n m, n greed factors, m cookie sizes.
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
         string[] input = Console.In.ReadToEnd().Split(
-            new char[] { ' ', '\n', '\r', '\t' },
-            StringSplitOptions.RemoveEmptyEntries);
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
 
-        int index = 0;
-        int n, m;
-
-        if (input.Length < 2 ||
-            !int.TryParse(input[index++], out n) ||
-            !int.TryParse(input[index++], out m) ||
-            n < 0 || m < 0)
-        {
-            Console.WriteLine("INVALID INPUT");
-            return;
-        }
-
-        if (input.Length - index < n + m)
+        if (input.Length < 2 || !int.TryParse(input[0], out int n) ||
+            !int.TryParse(input[1], out int m) ||
+            n < 0 || m < 0 || input.Length - 2 < (long)n + m)
         {
             Console.WriteLine("INVALID INPUT");
             return;
@@ -54,7 +21,7 @@ class Program
 
         for (int i = 0; i < n; i++)
         {
-            if (!int.TryParse(input[index++], out greed[i]) || greed[i] < 0)
+            if (!int.TryParse(input[i + 2], out greed[i]) || greed[i] < 0)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
@@ -63,40 +30,27 @@ class Program
 
         for (int i = 0; i < m; i++)
         {
-            if (!int.TryParse(input[index++], out cookies[i]) || cookies[i] < 0)
+            if (!int.TryParse(input[n + i + 2], out cookies[i]) || cookies[i] < 0)
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
         }
 
-        // Give smaller cookies to children with smaller greed factors first.
         Array.Sort(greed);
         Array.Sort(cookies);
 
         int child = 0;
-        int cookie = 0;
-        int satisfiedChildren = 0;
 
-        while (child < n && cookie < m)
+        // Give the smallest suitable cookie to the next child.
+        for (int i = 0; i < m && child < n; i++)
         {
-            if (cookies[cookie] >= greed[child])
-            {
-                // This cookie is sufficient for this child.
-                satisfiedChildren++;
+            if (cookies[i] >= greed[child])
                 child++;
-                cookie++;
-            }
-            else
-            {
-                // This cookie is too small, so try the next cookie.
-                cookie++;
-            }
         }
 
-        Console.WriteLine(satisfiedChildren);
-
-        // Time Complexity: O(n log n + m log m) for sorting.
-        // Extra Space: O(n + m) for the two input arrays.
+        Console.WriteLine(child);
     }
 }
+
+// Time: O(n log n + m log m); space: O(n+m) for input arrays.

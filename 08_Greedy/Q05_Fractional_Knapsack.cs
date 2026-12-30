@@ -1,26 +1,7 @@
-// Q05 - Fractional Knapsack (Additional Greedy Practice)
-// You can take a complete item or a fraction of an item.
-//
-// Input:
-// n capacity
-// weight1 value1
-// weight2 value2
-// ...
-//
-// Output: Maximum total value, printed with two decimal places.
-//
-// Example:
-// Input:
-// 3 50
-// 10 60
-// 20 100
-// 30 120
-// Output:
-// 240.00
-
 using System;
 using System.Globalization;
 
+// Input: n capacity, then n weight/value pairs. Fractions are allowed.
 class Item
 {
     public double Weight;
@@ -28,85 +9,62 @@ class Item
     public double Ratio;
 }
 
-class Program
+class Solution
 {
-    static void Main()
+    static void Main(string[] args)
     {
         string[] input = Console.In.ReadToEnd().Split(
-            new char[] { ' ', '\n', '\r', '\t' },
-            StringSplitOptions.RemoveEmptyEntries);
+            (char[])null, StringSplitOptions.RemoveEmptyEntries);
 
-        int index = 0;
-        int n;
-        double capacity;
-
-        if (input.Length < 2 ||
-            !int.TryParse(input[index++], out n) ||
-            !double.TryParse(input[index++], NumberStyles.Float,
-                CultureInfo.InvariantCulture, out capacity) ||
-            n < 0 || capacity < 0)
+        if (input.Length < 2 || !int.TryParse(input[0], out int n) ||
+            !double.TryParse(input[1], NumberStyles.Float,
+                CultureInfo.InvariantCulture, out double capacity) ||
+            n < 0 || capacity < 0 || !double.IsFinite(capacity) ||
+            input.Length - 2 < 2L * n)
         {
             Console.WriteLine("INVALID INPUT");
             return;
         }
 
-        if (input.Length - index < 2 * n)
-        {
-            Console.WriteLine("INVALID INPUT");
-            return;
-        }
-
-        Item[] items = new Item[n];
+        Item[] arr = new Item[n];
+        int index = 2;
 
         for (int i = 0; i < n; i++)
         {
-            double weight, value;
-
             if (!double.TryParse(input[index++], NumberStyles.Float,
-                    CultureInfo.InvariantCulture, out weight) ||
+                    CultureInfo.InvariantCulture, out double weight) ||
                 !double.TryParse(input[index++], NumberStyles.Float,
-                    CultureInfo.InvariantCulture, out value) ||
-                weight <= 0 || value < 0)
+                    CultureInfo.InvariantCulture, out double value) ||
+                weight <= 0 || value < 0 ||
+                !double.IsFinite(weight) || !double.IsFinite(value))
             {
                 Console.WriteLine("INVALID INPUT");
                 return;
             }
 
-            items[i] = new Item();
-            items[i].Weight = weight;
-            items[i].Value = value;
-            items[i].Ratio = value / weight;
+            arr[i] = new Item();
+            arr[i].Weight = weight;
+            arr[i].Value = value;
+            arr[i].Ratio = value / weight;
         }
 
-        // Take items with the highest value per unit of weight first.
-        Array.Sort(items, delegate(Item a, Item b)
-        {
-            return b.Ratio.CompareTo(a.Ratio);
-        });
+        // Highest value per unit weight first.
+        Array.Sort(arr, (a, b) => b.Ratio.CompareTo(a.Ratio));
 
-        double totalValue = 0.0;
-        double remainingCapacity = capacity;
+        double total = 0;
 
-        for (int i = 0; i < n && remainingCapacity > 0; i++)
+        foreach (Item item in arr)
         {
-            if (items[i].Weight <= remainingCapacity)
-            {
-                // The complete item fits.
-                totalValue += items[i].Value;
-                remainingCapacity -= items[i].Weight;
-            }
-            else
-            {
-                // Only a fraction of this item can fit.
-                double fraction = remainingCapacity / items[i].Weight;
-                totalValue += items[i].Value * fraction;
-                remainingCapacity = 0;
-            }
+            if (capacity <= 0)
+                break;
+
+            double take = Math.Min(capacity, item.Weight);
+            total += item.Value * (take / item.Weight);
+            capacity -= take;
         }
 
-        Console.WriteLine(totalValue.ToString("F2", CultureInfo.InvariantCulture));
-
-        // Time Complexity: O(n log n) for sorting.
-        // Extra Space: O(n) for storing the items.
+        Console.WriteLine(total.ToString("F2", CultureInfo.InvariantCulture));
     }
 }
+
+// Time: O(n log n); space: O(n).
