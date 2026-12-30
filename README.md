@@ -52,28 +52,34 @@ Do not compile every question file together because each file intentionally has 
 - [x] Every inspected file contains a `Main()` entry point.
 - [x] Every inspected file contains standard-input and console-output calls.
 - [x] No common unfinished markers such as `TODO`, `NotImplementedException`, or `your code here` were detected.
-- [x] All 148 C# source files compiled successfully, one at a time, using the .NET 11 SDK in [GitHub Actions run #21](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52662815605). Result: 148 passed, 0 failed.
-- [x] All 148 C# source files have at least one end-to-end input/output regression case; all 148 passed in [GitHub Actions run #21](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52662815605).
-- [x] The last successful run contained 233 cases: 148 baseline cases plus 85 additional tests. All 233 passed in [GitHub Actions run #21](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52662815605).
+- [x] All 148 C# source files compiled successfully, one at a time, using the .NET 11 SDK in [GitHub Actions run #22](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52669093735). Result: 148 passed, 0 failed.
+- [x] All 148 C# source files have at least one end-to-end input/output regression case; all 148 passed in [GitHub Actions run #22](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52669093735).
+- [x] The last successful run contained 240 cases: 148 baseline cases plus 92 additional tests. All 240 passed in [GitHub Actions run #22](https://github.com/vivekashyap49/c_hash_blackbook/actions/runs/52669093735).
 - [ ] Continue adding randomized/property-based tests, stress tests, and problem-specific boundary cases. Passing a finite set of regression cases is not a complete correctness proof.
 - [x] Began algorithm-level review of Maths, Arrays, Strings, Story-Based PYQs, Singly/Doubly Linked Lists, Stack/Queue and Greedy and 2026 latest-question solutions. Fixed Q37 Pascal's Triangle overflow by using `BigInteger`; the change passed the 148-file CI compilation.
 - [ ] Original `DSA BLACKBOOK.pdf` upload remains pending. The 2.3 MB source PDF is available in the ChatGPT conversation, but the connected GitHub write route available here does not provide a direct binary-file upload operation.
 
-**Audit scope:** At run #21, structural inspection, individual compilation, and 233 runtime regression cases passed. Every source file has at least one passing case; broader randomized and stress testing remains pending.
+**Audit scope:** At run #22, structural inspection, individual compilation, and 240 runtime regression cases passed. Every source file has at least one passing case; broader randomized and stress testing remains pending.
 
 ## Follow-up correctness improvements
 
 - Corrected duplicate-group pointer crossing in DLL pair search (Q11).
 - Used BigInteger in maximum product subarray (Arrays Q47) to avoid Int64 overflow.
 - Simplified longest common prefix (Strings Q56) to a character-by-character scan, avoiding repeated substring copies.
-- Added 7 focused regression cases; the suite now contains 240 cases. Results for this new revision are pending CI. The previous successful run #21 verified 233 cases.
+- Added 7 focused regression cases; the suite now contains 240 cases. All 240 passed in run #22.
 
 ## Additional algorithm review
 
 - Q63 counts only characters required by the target string, using O(k) auxiliary dictionary entries where k is the number of distinct target characters.
 - Q40 prints unique triplets as they are found rather than retaining an O(number of triplets) result list.
 - Q08 Armstrong number now documents its nested-loop multiplication complexity accurately.
-- Added 15 deterministic regression cases, with expected results derived by exhaustive enumeration of triplets, subarrays or substrings. The suite now contains 255 tests. This revision requires a new CI run; the last independently confirmed successful run was #21 (233 tests).
+- Added 15 deterministic regression cases, with expected results derived by exhaustive enumeration of triplets, subarrays or substrings. The suite now contains 255 tests. This revision requires a new CI run; the last independently confirmed successful run was #22 (240 tests).
+
+## Numeric boundary and stress review
+
+- Latest Questions Q02 now uses BigInteger for the sum and final cost; the GCD of individual positive Int64 prices remains Int64.
+- Added 9 tests, including 1,000-element subset counting modulo 1,000,000,007 and a 65,536-character fake-palindrome input whose answer exceeds Int32.
+- Total: 264 regression cases. The new revision is pending CI; run #22 verified all 240 cases in its revision.
 
 ## Run regression tests on Windows
 

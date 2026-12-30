@@ -26,6 +26,7 @@
 // Any index from 1 to n is optimal; the program chooses index 1.
 
 using System;
+using System.Numerics;
 
 class Program
 {
@@ -53,7 +54,8 @@ class Program
         }
 
         long gcd = 0;
-        long total = 0;
+        // The sum of several valid long prices may exceed long.MaxValue.
+        BigInteger total = BigInteger.Zero;
 
         for (int i = 0; i < n; i++)
         {
@@ -71,7 +73,7 @@ class Program
 
         // The GCD is not greater than any positive item price.
         // So applying it to any one item never makes that price negative.
-        long minimumTotalCost = total - gcd;
+        BigInteger minimumTotalCost = total - gcd;
 
         // All items give the same minimum total. Choose the first item.
         int selectedItemIndex = 1;
@@ -79,7 +81,7 @@ class Program
         Console.WriteLine(selectedItemIndex + " " + minimumTotalCost);
 
         // Time Complexity: O(n * log(maxPrice))
-        // Extra Space: O(n) for input tokens; O(1) auxiliary space.
+        // Extra Space: O(n) for input tokens; BigInteger stores the exact total.
     }
 
     static long FindGCD(long a, long b)
